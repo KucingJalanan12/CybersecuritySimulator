@@ -1,0 +1,181 @@
+const storedConfidence = Number.parseInt(
+  localStorage.getItem("userConfidence") || "",
+  10
+);
+
+const appState = {
+  userConfidence: storedConfidence >= 1 && storedConfidence <= 10
+    ? storedConfidence
+    : 5
+};
+
+// Dynamic helper labels for 1-10 confidence slider
+const ratingDescriptionsId = {
+  1: "Sering bingung bedain yang asli & palsu",
+  2: "Masih sering ragu kalau dapat pesan aneh",
+  3: "Agak waspada, tapi kadang masih kecolongan",
+  4: "Lumayan tahu ciri penipuan dasar",
+  5: "Cukup hati-hati di internet",
+  6: "Lebih teliti dibanding kebanyakan orang",
+  7: "Paham trik-trik penipuan umum",
+  8: "Sangat teliti",
+  9: "Hampir mustahil tertipu",
+  10: "Ahli siber, selalu sadar tiap jebakan!"
+};
+
+const ratingDescriptionsEn = {
+  1: "Can't distinguish real messages from fake.",
+  2: "Still hesitant when getting strange messages",
+  3: "Careful, but still get tricked sometimes",
+  4: "Know some basic scam tactics",
+  5: "Moderately careful on the internet",
+  6: "More perceptive than most",
+  7: "Aware of common scams",
+  8: "Very thorough",
+  9: "Almost impossible to trick",
+  10: "Cyber expert, I see all scams!"
+};
+
+//Onboarding screen and personal rating
+const slider = document.getElementById("confidence-slider");
+const ratingValue = document.getElementById("rating-value");
+const ratingLabel = document.getElementById("rating-label");
+
+const startButton = document.getElementById("btn-start");
+if (startButton) {
+  startButton.addEventListener("click", () => {
+    window.location.href = "rating.html";
+  });
+}
+
+const languageButton = document.getElementById("lang-change");
+if (languageButton) {
+  languageButton.addEventListener("click", () => {
+    const currentLanguage = window.location.pathname.includes("/en/")
+      ? "en"
+      : "id";
+    const targetLanguage = currentLanguage === "en" ? "id" : "en";
+
+    window.location.href = `../${targetLanguage}/index.html`;
+  });
+}
+
+if (slider && ratingValue && ratingLabel) {
+  const currentLanguage = window.location.pathname.includes("/en/")
+    ? "en"
+    : "id";
+  const descriptions = currentLanguage === "en"
+    ? ratingDescriptionsEn
+    : ratingDescriptionsId;
+
+  const applyRating = () => {
+    slider.value = appState.userConfidence;
+    ratingValue.textContent = appState.userConfidence;
+    ratingLabel.textContent = descriptions[appState.userConfidence];
+  };
+
+  applyRating();
+  window.addEventListener("pageshow", () => {
+    const storedValue = Number.parseInt(
+      localStorage.getItem("userConfidence") || "",
+      10
+    );
+    appState.userConfidence = storedValue >= 1 && storedValue <= 10
+      ? storedValue
+      : 5;
+    applyRating();
+  });
+
+  slider.addEventListener("input", (e) => {
+    const val = parseInt(e.target.value, 10);
+    appState.userConfidence = val;
+    ratingValue.textContent = val;
+    ratingLabel.textContent = descriptions[val];
+  });
+
+  slider.addEventListener("change", (e) => {
+    const val = parseInt(e.target.value, 10);
+    if (val >= 1 && val <= 10) {
+      appState.userConfidence = val;
+      localStorage.setItem("userConfidence", val);
+    }
+  });
+}
+
+const confirmRatingButton = document.getElementById("btn-confirm-rating");
+if (confirmRatingButton) {
+  confirmRatingButton.addEventListener("click", () => {
+    localStorage.setItem("userConfidence", appState.userConfidence);
+    window.location.href = "home.html";
+  });
+}
+
+//Scenario Selection Screen
+const displayedRating = document.getElementById("display-user-rating");
+if (displayedRating) {
+  displayedRating.textContent = appState.userConfidence;
+}
+
+//const ScenariosEn = [
+//  {
+//    id: 1,
+//    title: "Gojek Chat",
+//    icon: "🛵",
+//  }
+//]
+
+
+
+const scenarios = [
+  { id: 1, icon: "🛵", firstAttemptCorrect: null, secret: false },
+  { id: 2, icon: "🏫", firstAttemptCorrect: null, secret: false },
+  { id: 3, icon: "🎓", firstAttemptCorrect: null, secret: false },
+  { id: 4, icon: "💬", firstAttemptCorrect: null, secret: false },
+  { id: 5, icon: "📱", firstAttemptCorrect: null, secret: false },
+  { id: 6, icon: "📄", firstAttemptCorrect: null, secret: false },
+  { id: 7, icon: "📶", firstAttemptCorrect: null, secret: false },
+  { id: 8, icon: "💸", firstAttemptCorrect: null, secret: false },
+  { id: 9, icon: "🌐", firstAttemptCorrect: null, secret: true },
+  { id: 10, icon: "🎬", firstAttemptCorrect: null, secret: true }
+];
+
+const scenariosEn = [
+  { id: 1, }
+]
+
+const scenariosId = [
+  { id: 1, title: "Chat Driver Ojol"},
+  { id: 2, title: "Email dari Sekolah"},
+  { id: 3, title: "Info Beasiswa & Lomba"},
+  { id: 4, title: "Chat dari Teman Lama"},
+  { id: 5, title: "Bayar Pakai QRIS"},
+  { id: 6, title: "Kiriman Dokumen WA"},
+  { id: 7, title: "Wi-Fi Gratis di Kafe"},
+  { id: 8, title: "Notifikasi Transfer"},
+  { id: 9, title: "Verifikasi Halaman Web"},
+  { id: 10, title: "Iklan Online"}
+]
+
+function renderScenarioGrid() {
+  const grid = document.getElementById("scenario-grid");
+  grid.innerHTML = "";
+
+  scenariosData.forEach((item, index) => {
+    const isDone = item.firstAttemptCorrect !== null;
+    const card = document.createElement("button");
+    card.className = `scenario-card ${isDone ? "completed" : ""}`;
+    card.setAttribute("aria-label", `Skenario ${index + 1}: ${item.title}`);
+
+    card.innerHTML = `
+      <span class="card-number">#${index + 1}</span>
+      ${isDone ? `<span class="check-badge">✓</span>` : ""}
+      <span class="card-icon">${item.icon}</span>
+      <span class="card-title">${item.title}</span>
+    `;
+
+    card.addEventListener("click", () => handleScenarioSelect(item.id));
+    grid.appendChild(card);
+  });
+}
+
+renderScenarioGrid();

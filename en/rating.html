@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Rate Yourself - Cybersecurity Simulator</title>
+		<link rel="stylesheet" href="../assets/css/style.css" />
+	</head>
+
+	<body>
+		<div class="bg-mesh">
+			<div class="blob blob-1"></div>
+			<div class="blob blob-2"></div>
+			<div class="blob blob-3"></div>
+		</div>
+
+		<main class="app-container">
+			<!-- STEP 2: 1–10 Self-Rating Screen -->
+			<section id="view-rating" class="card view">
+				<div class="step-indicator">Step 2 of 3</div>
+				<h2>Before we begin, give yourself a rating!</h2>
+				<p class="subtitle">
+					On a scale of <strong>1 to 10</strong>, how certain are you in your ability to differentiate a real message and a scam?
+				</p>
+
+				<div class="rating-display">
+					<span id="rating-value">5</span><span class="rating-max">/10</span>
+					<p id="rating-label" class="rating-label">Fairly Careful</p>
+				</div>
+
+				<div class="slider-wrapper">
+					<input type="range" id="confidence-slider" min="1" max="10" value="5" aria-label="Tingkat kepercayaan diri 1 sampai 10" />
+					<div class="slider-ticks">
+						<span>1 (Gullible)</span>
+						<span>10 (Very Perceptive)</span>
+					</div>
+				</div>
+
+				<button id="btn-confirm-rating" class="btn-primary">Proceed to the Challenge →</button>
+			</section>
+		</main>
+
+		<script src="../assets/js/script.js"></script>
+	</body>
+</html>

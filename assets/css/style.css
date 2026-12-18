@@ -1,0 +1,333 @@
+:root {
+  --bg: #f4f6f9;
+  --card-bg: #ffffff;
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --primary: #8411b1;
+  --primary-hover: #ab1ad3;
+  --border: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 540px;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 20m;
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.badge, .step-indicator {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.35rem 0.85rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1.75rem;
+}
+
+/* Keep the card's lead copy left-aligned while centered items remain centered. */
+.card > h1,
+.card > .subtitle {
+  text-align: left;
+}
+
+.card > .badge {
+  display: table;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card > .btn-language {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Rating Display & Slider */
+.rating-display {
+  margin: 1rem 0 1.5rem;
+}
+
+#rating-value {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.rating-max {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.rating-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-top: 0.25rem;
+}
+
+.slider-wrapper {
+  margin-bottom: 2rem;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  height: 8px;
+  cursor: pointer;
+}
+
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+/* Buttons */
+.btn-primary {
+  width: 100%;
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+
+  padding: 0.95rem 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-language {
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 400;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.btn-language:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 2.5rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+  }
+}
+
+
+
+
+
+.app-container.wide {
+  max-width: 780px; /* Expands nicely on PC for the 10-card grid */
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .scenario-grid {
+    grid-template-columns: repeat(5, 1fr); /* 5x2 grid on PC */
+  }
+}
+
+.scenario-card {
+  position: relative;
+  background: #ffffff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1rem 0.75rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 115px;
+}
+
+.scenario-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.1);
+}
+
+.card-number {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.card-icon {
+  font-size: 1.85rem;
+}
+
+.card-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+/* Completed State (Greyed out + Checkmark, still clickable) */
+.scenario-card.completed {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  opacity: 0.72;
+}
+
+.scenario-card.completed .card-title {
+  color: #6b7280;
+}
+
+.check-badge {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  background: #10b981;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 800;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+
+
+
+
+ /* Container for the moving gradient blobs */
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  /* Forces the browser to isolate the animation onto its own GPU layer */
+  will-change: transform; 
+  animation: float 16s infinite alternate ease-in-out;
+}
+
+/* Use radial gradients instead of solid colors + blur */
+.blob-1 {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(166, 216, 255, 0.75) 0%, rgba(166, 216, 255, 0) 70%);
+  top: -15%;
+  left: 5%;
+}
+
+.blob-2 {
+  width: 750px;
+  height: 750px;
+  background: radial-gradient(circle, rgba(226, 198, 255, 0.75) 0%, rgba(226, 198, 255, 0) 70%);
+  bottom: -20%;
+  right: 5%;
+  animation-delay: -5s;
+}
+
+.blob-3 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 214, 201, 0.75) 0%, rgba(255, 214, 201, 0) 70%);
+  top: 25%;
+  left: 40%;
+  animation-duration: 22s;
+}
+
+  /* Slow, subtle waving motion */
+@keyframes float {
+  0% {
+    transform: translate3d(-50px, 10px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(60px, -50px, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-30px, 40px, 0) scale(0.95);
+  }
+}

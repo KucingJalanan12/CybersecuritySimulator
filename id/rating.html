@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Nilai Dirimu - Simulator Keamanan Siber</title>
+		<link rel="stylesheet" href="../assets/css/style.css" />
+	</head>
+
+	<body>
+		<div class="bg-mesh">
+			<div class="blob blob-1"></div>
+			<div class="blob blob-2"></div>
+			<div class="blob blob-3"></div>
+		</div>
+
+		<main class="app-container">
+			<!-- STEP 2: 1–10 Self-Rating Screen -->
+			<section id="view-rating" class="card view">
+				<div class="step-indicator">Langkah 2 dari 3</div>
+				<h2>Sebelum mulai, nilai dirimu sendiri!</h2>
+				<p class="subtitle">
+					Dari skala <strong>1 sampai 10</strong>, seberapa yakin kamu bisa membedakan mana pesan asli dan mana jebakan penipu?
+				</p>
+
+				<div class="rating-display">
+					<span id="rating-value">5</span><span class="rating-max">/10</span>
+					<p id="rating-label" class="rating-label">Lumayan hati-hati</p>
+				</div>
+
+				<div class="slider-wrapper">
+					<input type="range" id="confidence-slider" min="1" max="10" value="5" aria-label="Tingkat kepercayaan diri 1 sampai 10" />
+					<div class="slider-ticks">
+						<span>1 (Gampang Percaya)</span>
+						<span>10 (Sangat Teliti)</span>
+					</div>
+				</div>
+
+				<button id="btn-confirm-rating" class="btn-primary">Lanjut ke Tantangan →</button>
+			</section>
+		</main>
+
+		<script src="../assets/js/script.js"></script>
+	</body>
+</html>
