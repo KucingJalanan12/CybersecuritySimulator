@@ -32,7 +32,7 @@ body {
 
 .card {
   background: var(--card-bg);
-  padding: 20m;
+  padding: 20px;
   box-shadow: 0 1px 10px rgba(0, 0, 0, 0.2);
   border: 1px solid var(--border);
   text-align: center;
