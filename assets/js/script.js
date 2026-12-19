@@ -155,16 +155,6 @@ if (displayedRating) {
   displayedRating.textContent = appState.userConfidence;
 }
 
-//const ScenariosEn = [
-//  {
-//    id: 1,
-//    title: "Gojek Chat",
-//    icon: "🛵",
-//  }
-//]
-
-
-
 const scenarios = [
   { id: 1, icon: "🛵", firstAttemptCorrect: null, secret: false },
   { id: 2, icon: "🏫", firstAttemptCorrect: null, secret: false },
@@ -206,18 +196,37 @@ const scenariosId = [
 
 function renderScenarioGrid() {
   const grid = document.getElementById("scenario-grid");
+  if (!grid) return;
+
   grid.innerHTML = "";
 
+    const currentLanguage = window.location.pathname.includes("/en/")
+    ? "en"
+    : "id";
+  const scenariosData = currentLanguage === "en"
+    ? scenariosEn
+    : scenariosId;
+
   scenariosData.forEach((item, index) => {
-    const isDone = item.firstAttemptCorrect !== null;
+    const id = item.id;
+    const shared = scenarios.find(scenario =>
+      scenario.id === item.id
+    );
+
+    if (!shared) {
+    console.warn(`No shared scenario found for id ${item.id}`);
+    return;
+    }
+
+    const isDone = shared.firstAttemptCorrect !== null;
     const card = document.createElement("button");
     card.className = `scenario-card ${isDone ? "completed" : ""}`;
-    card.setAttribute("aria-label", `Skenario ${index + 1}: ${item.title}`);
+    card.setAttribute("aria-label", `Skenario ${id}: ${item.title}`);
 
     card.innerHTML = `
-      <span class="card-number">#${index + 1}</span>
+      <span class="card-number">#${id}</span>
       ${isDone ? `<span class="check-badge">✓</span>` : ""}
-      <span class="card-icon">${item.icon}</span>
+      <span class="card-icon">${shared.icon}</span>
       <span class="card-title">${item.title}</span>
     `;
 
@@ -227,3 +236,55 @@ function renderScenarioGrid() {
 }
 
 renderScenarioGrid();
+
+
+
+/*html id="typing:" */
+const typing=document.getElementById("typing");
+const words=[
+    "IOT Security & Networking",
+    "System Developer",
+    "Programmer",
+    "Cyber Security Student"
+];
+
+let wordIndex=0;
+let charIndex=0;
+let deleting=false;
+
+function typeEffect(){
+    if (!typing) return;
+
+    let currentWord=words[wordIndex];
+    if(deleting){
+        charIndex--;
+    }
+    else{
+        charIndex++;
+    }
+    typing.textContent = currentWord.substring(0, charIndex);
+    let speed = deleting ? 50 : 100;
+    
+    if (!deleting && charIndex === currentWord.length) {
+        deleting = true;
+        speed = 1000;
+    }
+    else if (deleting && charIndex === 0) {
+        deleting = false;
+
+        wordIndex++;
+
+        if (wordIndex >= words.length) {
+            wordIndex = 0;
+        }
+
+        speed = 500;
+    }
+
+    setTimeout(typeEffect, speed);
+}
+
+
+if (typing) {
+    typeEffect();
+}
