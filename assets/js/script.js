@@ -9,6 +9,45 @@ const appState = {
     : 5
 };
 
+function navigateWithCardFade(url) {
+  const card = document.querySelector(".app-container .card");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!card || reduceMotion) {
+    window.location.href = url;
+    return;
+  }
+
+  if (card.dataset.navigating === "true") return;
+  card.dataset.navigating = "true";
+  card.classList.remove("page-enter");
+  void card.offsetWidth;
+  card.classList.add("page-exit");
+
+  window.setTimeout(() => {
+    window.location.href = url;
+  }, 260);
+}
+
+function playCardEntry() {
+  const card = document.querySelector(".app-container .card");
+  if (!card) return;
+
+  card.classList.remove("page-enter", "page-exit");
+  delete card.dataset.navigating;
+  void card.offsetWidth;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  card.style.opacity = "1";
+  } else {
+    card.classList.add("page-enter");
+  }
+}
+
+window.addEventListener("pageshow", () => {
+  window.requestAnimationFrame(playCardEntry);
+});
+
 // Dynamic helper labels for 1-10 confidence slider
 const ratingDescriptionsId = {
   1: "Sering bingung bedain yang asli & palsu",
@@ -44,7 +83,7 @@ const ratingLabel = document.getElementById("rating-label");
 const startButton = document.getElementById("btn-start");
 if (startButton) {
   startButton.addEventListener("click", () => {
-    window.location.href = "rating.html";
+    navigateWithCardFade("rating.html");
   });
 }
 
@@ -56,7 +95,7 @@ if (languageButton) {
       : "id";
     const targetLanguage = currentLanguage === "en" ? "id" : "en";
 
-    window.location.href = `../${targetLanguage}/index.html`;
+    navigateWithCardFade(`../${targetLanguage}/index.html`);
   });
 }
 
@@ -106,7 +145,7 @@ const confirmRatingButton = document.getElementById("btn-confirm-rating");
 if (confirmRatingButton) {
   confirmRatingButton.addEventListener("click", () => {
     localStorage.setItem("userConfidence", appState.userConfidence);
-    window.location.href = "home.html";
+    navigateWithCardFade("home.html");
   });
 }
 
@@ -140,7 +179,16 @@ const scenarios = [
 ];
 
 const scenariosEn = [
-  { id: 1, }
+  { id: 1, title: "Gojek Driver Chat"},
+  { id: 2, title: "E-mail from School"},
+  { id: 3, title: "Scholarship & Competition Information"},
+  { id: 4, title: "A Chat from an Old Friend"},
+  { id: 5, title: "Paying with QRIS"},
+  { id: 6, title: "Document Message on WhatsApp"},
+  { id: 7, title: "Free Cafe Wi-Fi"},
+  { id: 8, title: "Money Transfer Notification"},
+  { id: 9, title: "Web Page Verification"},
+  { id: 10, title: "Online Advertisements"}
 ]
 
 const scenariosId = [
@@ -149,7 +197,7 @@ const scenariosId = [
   { id: 3, title: "Info Beasiswa & Lomba"},
   { id: 4, title: "Chat dari Teman Lama"},
   { id: 5, title: "Bayar Pakai QRIS"},
-  { id: 6, title: "Kiriman Dokumen WA"},
+  { id: 6, title: "Kiriman Dokumen WhatsApp"},
   { id: 7, title: "Wi-Fi Gratis di Kafe"},
   { id: 8, title: "Notifikasi Transfer"},
   { id: 9, title: "Verifikasi Halaman Web"},
