@@ -1,0 +1,101 @@
+.whatsapp-template {
+	overflow: hidden;
+	background: #efeae2;
+	border: 1px solid #d7d3cc;
+	text-align: left;
+}
+
+.whatsapp-header {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.75rem 1rem;
+	background: #075e54;
+	color: #fff;
+}
+
+.whatsapp-header small {
+	display: block;
+	opacity: 0.85;
+}
+
+.whatsapp-avatar {
+	display: grid;
+	width: 40px;
+	height: 40px;
+	place-items: center;
+	border-radius: 50%;
+	background: #d8d8d8;
+	color: #075e54;
+	font-weight: 700;
+}
+
+.whatsapp-chat {
+	display: flex;
+	min-height: 230px;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.55rem;
+	padding: 1rem;
+	background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+	background-size: 18px 18px;
+}
+
+.whatsapp-message {
+	max-width: 82%;
+	padding: 0.6rem 0.75rem;
+	border-radius: 0 0.65rem 0.65rem 0.65rem;
+	background: #fff;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+}
+
+.whatsapp-document-message {
+	max-width: 92%;
+}
+
+.whatsapp-document-caption {
+	margin-top: 0.45rem;
+}
+
+.whatsapp-document-caption:empty {
+	display: none;
+}
+
+.whatsapp-document {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	min-width: 220px;
+	padding: 0.65rem;
+	border-radius: 0.35rem;
+	background: #f7f7f7;
+}
+
+.whatsapp-document-icon {
+	display: grid;
+	flex: 0 0 38px;
+	height: 46px;
+	place-items: center;
+	border-radius: 0.2rem;
+	background: #6B727A;
+	color: #fff;
+	font-size: 0.65rem;
+	font-weight: 700;
+}
+
+.whatsapp-document-details {
+	min-width: 0;
+}
+
+.whatsapp-document-details strong,
+.whatsapp-document-details small {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.whatsapp-document-details small {
+	margin-top: 0.15rem;
+	color: #667781;
+}

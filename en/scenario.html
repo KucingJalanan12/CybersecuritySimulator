@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Scenario - Cybersecurity Simulator</title>
+		<link rel="stylesheet" href="../assets/css/style.css" />
+		<link rel="stylesheet" href="../assets/css/templates/whatsapp.css" />
+	</head>
+    
+	<body>
+
+        <div class="bg-mesh">
+			<div class="blob blob-1"></div>
+			<div class="blob blob-2"></div>
+			<div class="blob blob-3"></div>
+		</div>
+
+		<main class="app-container">
+			<section class="card page-enter">
+				<h1 id="scenario-title">Scenario</h1>
+				<section id="scenario-template"></section>
+				<section id="decision">
+					<button type="button" data-answer="safe">This is safe</button>
+					<button type="button" data-answer="scam">This is a scam</button>
+				</section>
+				<section id="result" hidden></section>
+			</section>
+		</main>
+		<script type="module" src="../assets/js/scenario-demo.js"
+			onerror="document.getElementById('scenario-template').textContent='Could not load the scenario module. Check the browser console and Network tab.'"></script>
+	</body>
+</html>

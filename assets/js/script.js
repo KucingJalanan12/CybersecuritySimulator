@@ -149,6 +149,10 @@ if (confirmRatingButton) {
   });
 }
 
+function handleScenarioSelect(id) {
+    window.location.href = `scenario.html?id=${id}`;
+}
+
 //Scenario Selection Screen
 const displayedRating = document.getElementById("display-user-rating");
 if (displayedRating) {

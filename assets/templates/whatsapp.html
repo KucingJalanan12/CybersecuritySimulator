@@ -1,0 +1,23 @@
+<section class="whatsapp-template" aria-label="WhatsApp chat">
+	<header class="whatsapp-header">
+		<div class="whatsapp-avatar" data-field="avatar" aria-hidden="true"></div>
+		<div>
+			<strong data-field="sender"></strong>
+			<small>online</small>
+		</div>
+	</header>
+	<div class="whatsapp-chat" data-field="messages"></div>
+
+	<template data-template="document-message">
+		<div class="whatsapp-message whatsapp-document-message">
+			<div class="whatsapp-document">
+				<span class="whatsapp-document-icon" data-field="file-icon" aria-hidden="true"></span>
+				<div class="whatsapp-document-details">
+					<strong data-field="file-name"></strong>
+					<small data-field="file-meta"></small>
+				</div>
+			</div>
+			<div class="whatsapp-document-caption" data-field="caption"></div>
+		</div>
+	</template>
+</section>
