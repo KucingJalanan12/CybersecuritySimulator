@@ -229,19 +229,19 @@ input[type="range"] {
    =========================================================== */
 
 .app-container.wide {
-  max-width: 780px; /* Expands nicely on PC for the 10-card grid */
+  max-width: 780px; 
 }
 
 .scenario-grid {
   display: grid;
-  grid-template-columns: repeat(1, 1fr); /* 2 columns on mobile */
+  grid-template-columns: repeat(1, 1fr);
   gap: 0.85rem;
   margin-top: 1.25rem;
 }
 
 @media (min-width: 640px) {
   .scenario-grid {
-    grid-template-columns: repeat(2, 1fr); /* 5x2 grid on PC */
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -312,11 +312,6 @@ input[type="range"] {
   justify-content: center;
 }
 
-.scenario-setup {
-  display: flex;
-  align-items: left;
-}
-
 /* ===========================================================
                         BACKGROUND BLOBS
    =========================================================== */
@@ -373,4 +368,60 @@ input[type="range"] {
   100% {
     transform: translate3d(-30px, 40px, 0) scale(0.95);
   }
+}
+
+/* ===========================================================
+                        SCENARIO PAGE
+   =========================================================== */
+#decision {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+#scenario-template {
+  margin: 20px 20px 0 0;
+}
+
+#Y {
+  background: rgb(0, 218, 47);
+  box-shadow: 0 8px 0 #089c00;
+}
+
+#N {
+  background: rgb(255, 0, 0);
+  box-shadow: 0 8px 0 #9c0000;
+}
+
+#Y:active {
+  box-shadow: none;  
+  transform: translateY(8px);
+}
+
+#N:active {
+  box-shadow: none;  
+  transform: translateY(8px);
+}
+
+.answer {
+  width: 40%;
+  color: #ffffff;
+  border: none;
+
+  padding: 0.95rem 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease
+}
+
+#scenario-setup {
+  text-align: justify;
+  margin-bottom: 20px;
+}
+
+#scenario-prompt {
+  text-align: justify;
 }
