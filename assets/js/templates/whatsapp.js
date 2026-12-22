@@ -1,3 +1,17 @@
+const whatsappStylesheetUrl = new URL("../../css/templates/whatsapp.css", import.meta.url).href;
+
+if (
+	typeof document !== "undefined" &&
+	!Array.from(document.styleSheets).some(
+		(stylesheet) => stylesheet.href === whatsappStylesheetUrl
+	)
+) {
+	const link = document.createElement("link");
+	link.rel = "stylesheet";
+	link.href = whatsappStylesheetUrl;
+	document.head.appendChild(link);
+}
+
 export function renderWhatsApp(container, content) {
 	container.querySelector('[data-field="avatar"]').textContent = content.avatar;
 	container.querySelector('[data-field="sender"]').textContent = content.sender;

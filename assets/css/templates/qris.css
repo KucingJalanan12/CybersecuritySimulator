@@ -1,0 +1,190 @@
+.qris-template {
+	overflow: hidden;
+	border: 1px solid #dfe3ea;
+	background: #f5f7fb;
+	color: #172033;
+	text-align: left;
+	font-family: Arial, sans-serif;
+	box-shadow: 0 8px 24px rgba(23, 32, 51, 0.08);
+}
+
+.qris-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 58px;
+	padding: 0 1rem;
+	background: #fff;
+	border-bottom: 1px solid #edf0f4;
+}
+
+.qris-app-name {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	font-weight: 700;
+}
+
+.qris-brand {
+	display: grid;
+	width: 34px;
+	height: 34px;
+	place-items: center;
+	border-radius: 0.45rem;
+	background: #e31b23;
+	color: #fff;
+	font-size: 0.68rem;
+	letter-spacing: -0.04em;
+}
+
+.qris-header-action {
+	color: #697386;
+	letter-spacing: 0.12rem;
+}
+
+.qris-payment {
+	width: min(360px, calc(100% - 2rem));
+	margin: 1rem auto;
+	padding: 1rem;
+	border: 1px solid #e2e5ec;
+	border-radius: 0.65rem;
+	background: #fff;
+}
+
+.qris-status {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	color: #2e7d32;
+	font-size: 0.78rem;
+	font-weight: 700;
+}
+
+.qris-status-icon {
+	display: grid;
+	width: 18px;
+	height: 18px;
+	place-items: center;
+	border-radius: 50%;
+	background: #2e7d32;
+	color: #fff;
+	font-size: 0.72rem;
+}
+
+.qris-merchant {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin-top: 0.85rem;
+	padding-bottom: 0.85rem;
+	border-bottom: 1px solid #edf0f4;
+}
+
+.qris-merchant-avatar {
+	display: grid;
+	flex: 0 0 42px;
+	height: 42px;
+	place-items: center;
+	border-radius: 50%;
+	background: #e31b23;
+	color: #fff;
+	font-weight: 700;
+}
+
+.qris-merchant-details {
+	min-width: 0;
+}
+
+.qris-merchant-details small,
+.qris-merchant-details strong {
+	display: block;
+}
+
+.qris-merchant-details small,
+.qris-amount small {
+	color: #697386;
+}
+
+.qris-merchant-details strong {
+	overflow-wrap: anywhere;
+}
+
+.qris-amount {
+	margin-top: 0.85rem;
+	text-align: center;
+}
+
+.qris-amount small,
+.qris-amount strong {
+	display: block;
+}
+
+.qris-amount strong {
+	margin-top: 0.15rem;
+	font-size: 1.55rem;
+}
+
+.qris-code-wrap {
+	display: grid;
+	margin: 0.85rem auto 0.55rem;
+	place-items: center;
+}
+
+.qris-code {
+	display: grid;
+	width: 190px;
+	height: 190px;
+	place-items: center;
+	border: 2px solid #172033;
+	border-radius: 0.35rem;
+	background: #fff;
+	color: #172033;
+	font-size: 2.25rem;
+	font-weight: 700;
+}
+
+.qris-nm-id {
+	color: #697386;
+	font-size: 0.72rem;
+	text-align: center;
+}
+
+.qris-note {
+	margin: 0.65rem 0 0;
+	color: #697386;
+	font-size: 0.78rem;
+	line-height: 1.35;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.qris-note:empty {
+	display: none;
+}
+
+.qris-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 0.85rem;
+	padding-top: 0.7rem;
+	border-top: 1px solid #edf0f4;
+	color: #697386;
+	font-size: 0.72rem;
+}
+
+.qris-protected {
+	color: #2e7d32;
+	font-weight: 700;
+}
+
+@media (max-width: 420px) {
+	.qris-payment {
+		width: calc(100% - 1rem);
+	}
+
+	.qris-code {
+		width: 170px;
+		height: 170px;
+	}
+}

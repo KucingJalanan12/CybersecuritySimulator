@@ -1,10 +1,15 @@
 import { scenarios } from "./scenarios.js";
 import { renderWhatsApp } from "./templates/whatsapp.js";
+import { renderEmail } from "./templates/email.js";
+import { renderQris } from "./templates/qris.js";
+import { renderWifi } from "./templates/wifi.js";
 
 const templateContainer = document.getElementById("scenario-template");
 const decision = document.getElementById("decision");
 const result = document.getElementById("result");
 const scenarioTitle = document.getElementById("scenario-title");
+const scenarioSetup = document.getElementById("scenario-setup");
+const scenarioPrompt = document.getElementById("scenario-prompt");
 
 const scenarioId =
 	Number(new URLSearchParams(window.location.search).get("id") || 1);
@@ -23,8 +28,28 @@ if (!scenario) {
 	decision.hidden = true;
 } else {
 	scenarioTitle.textContent = scenario.content.en.title;
+	const currentLanguage = window.location.pathname.includes("/en/")
+		? "en"
+		: "id";
+	const localizedContent = scenario.content[currentLanguage] || scenario.content.en;
+	scenarioSetup.textContent = localizedContent.setup || scenario.setup || "";
+	scenarioPrompt.textContent = localizedContent.prompt || scenario.prompt || "";
 	loadTemplate(scenario.template)
-		.then(() => renderWhatsApp(templateContainer, scenario.content.en))
+		.then(() => {
+			if (scenario.template === "email") {
+				renderEmail(templateContainer, scenario.content.en);
+				return;
+			}
+			else if (scenario.template === "qris") {
+				renderQris(templateContainer, scenario.content.en);
+				return;
+			}
+			else if (scenario.template === "wifi") {
+				renderWifi(templateContainer, scenario.content.en);
+				return;
+			}
+			renderWhatsApp(templateContainer, scenario.content.en);
+		})
 		.catch((error) => {
 			templateContainer.textContent = error.message;
 		});

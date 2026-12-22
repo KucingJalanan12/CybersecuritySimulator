@@ -150,7 +150,7 @@ if (confirmRatingButton) {
 }
 
 function handleScenarioSelect(id) {
-    window.location.href = `scenario.html?id=${id}`;
+    navigateWithCardFade(`scenario.html?id=${id}`);
 }
 
 //Scenario Selection Screen
@@ -175,7 +175,7 @@ const scenarios = [
 const scenariosEn = [
   { id: 1, title: "Gojek Driver Chat"},
   { id: 2, title: "E-mail from School"},
-  { id: 3, title: "Scholarship & Competition Information"},
+  { id: 3, title: "Scholarship Information"},
   { id: 4, title: "A Chat from an Old Friend"},
   { id: 5, title: "Paying with QRIS"},
   { id: 6, title: "Document Message on WhatsApp"},
@@ -188,7 +188,7 @@ const scenariosEn = [
 const scenariosId = [
   { id: 1, title: "Chat Driver Ojol"},
   { id: 2, title: "Email dari Sekolah"},
-  { id: 3, title: "Info Beasiswa & Lomba"},
+  { id: 3, title: "Info Beasiswa"},
   { id: 4, title: "Chat dari Teman Lama"},
   { id: 5, title: "Bayar Pakai QRIS"},
   { id: 6, title: "Kiriman Dokumen WhatsApp"},

@@ -1,0 +1,145 @@
+.email-template {
+	overflow: hidden;
+	border: 1px solid #d8dde6;
+	background: #fff;
+	color: #202124;
+	text-align: left;
+	box-shadow: 0 8px 24px rgba(32, 33, 36, 0.08);
+}
+
+.email-app-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 58px;
+	padding: 0 1rem;
+	border-bottom: 1px solid #edf0f4;
+	background: #f7f8fc;
+}
+
+.email-app-title {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	font-size: 1.05rem;
+	font-weight: 600;
+}
+
+.email-app-logo {
+	display: grid;
+	width: 34px;
+	height: 34px;
+	place-items: center;
+	border-radius: 50%;
+	background: #4285f4;
+	color: #fff;
+	font-weight: 700;
+}
+
+.email-app-actions {
+	color: #5f6368;
+	letter-spacing: 0.15rem;
+}
+
+.email-content {
+	padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.email-subject {
+	margin: 0 0 0.75rem;
+	color: #202124;
+	font-size: 1.35rem;
+	line-height: 1.25;
+}
+
+.email-label {
+	display: inline-block;
+	margin-bottom: 1.15rem;
+	padding: 0.15rem 0.45rem;
+	border-radius: 0.25rem;
+	background: #e8eaed;
+	color: #5f6368;
+	font-size: 0.72rem;
+}
+
+.email-sender-row {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.65rem;
+	margin-bottom: 1.15rem;
+}
+
+.email-avatar {
+	display: grid;
+	width: 40px;
+	height: 40px;
+	place-items: center;
+	border-radius: 50%;
+	background: #5f6368;
+	color: #fff;
+	font-weight: 700;
+}
+
+.email-sender {
+	min-width: 0;
+}
+
+.email-sender strong,
+.email-sender small {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.email-sender small,
+.email-sender-row time {
+	color: #5f6368;
+	font-size: 0.75rem;
+}
+
+.email-body {
+	overflow-wrap: anywhere;
+	color: #3c4043;
+	font-size: 0.92rem;
+	line-height: 1.55;
+}
+
+.email-body p {
+	margin: 0 0 0.85rem;
+}
+
+.email-body p:last-child {
+	margin-bottom: 0;
+}
+
+.email-attachments {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 0.65rem;
+	margin-top: 1.25rem;
+}
+
+.email-attachment {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.65rem;
+	border: 1px solid #dadce0;
+	border-radius: 0.35rem;
+	background: #fafbfc;
+}
+
+.email-attachment span {
+	color: #5f6368;
+	font-size: 1.35rem;
+}
+
+.email-attachment strong {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 0.78rem;
+}

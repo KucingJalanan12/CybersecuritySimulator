@@ -1,0 +1,48 @@
+
+<section class="qris-template" aria-label="QRIS payment">
+	<p class="scenario-setup" data-field="setup"></p>
+	<div class="scenario-prompt">
+		<strong>What to consider</strong>
+		<p data-field="prompt"></p>
+	</div>
+	<header class="qris-header">
+		<div class="email-app-title"></div>
+		<div class="qris-app-name">
+			<span class="qris-brand" aria-hidden="true">QR</span>
+			<span>QRIS</span>
+		</div>
+		<span class="qris-header-action" aria-hidden="true">•••</span>
+	</header>
+
+	<div class="qris-payment">
+		<div class="qris-status">
+			<span class="qris-status-icon" aria-hidden="true">✓</span>
+			<span data-field="status">Payment QR</span>
+		</div>
+
+		<div class="qris-merchant">
+			<div class="qris-merchant-avatar" data-field="avatar" aria-hidden="true"></div>
+			<div class="qris-merchant-details">
+				<small>Merchant</small>
+				<strong data-field="merchant"></strong>
+			</div>
+		</div>
+
+		<div class="qris-amount">
+			<small data-field="amount-label">Amount</small>
+			<strong data-field="amount"></strong>
+		</div>
+
+		<div class="qris-code-wrap">
+			<div class="qris-code" data-field="qr-code" role="img" aria-label="QR placeholder">QR</div>
+		</div>
+
+		<div class="qris-nm-id">NMID: <span data-field="merchant-id"></span></div>
+		<p class="qris-note" data-field="note"></p>
+
+		<div class="qris-footer">
+			<span data-field="footer">Scan to pay</span>
+			<span class="qris-protected" aria-label="Protected payment">Secure payment</span>
+		</div>
+	</div>
+</section>
