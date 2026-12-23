@@ -1,7 +1,37 @@
+:root {
+	--white: #fff;
+	--text: #fff;
+	--weird-green: #075e54;
+	--grey: #6b727a;
+	--black-rgb: 0,0,0;
+	--avatar-letter: #075e54;
+	--wa-template-bg: #efeae2;
+	--wa-template-border: #d7d3cc;
+	--wa-avatar-bg: #d8d8d8;
+	--wa-message-text: #111827;
+	--wa-message-shadow: rgba(0, 0, 0, 0.12);
+	--wa-document-bg: #f7f7f7;
+}
+
+:root[data-theme="dark"] {
+	--white: #242626; /*Not white, used for message background and header name, lazy to change*/
+	--text: #EEEFEF; /*Actually this is text now*/
+	--weird-green: #191a1a;
+	--grey: #6b727a;
+	--black-rgb: 106, 107, 107;
+	--avatar-letter: #EC8D6E;
+	--wa-template-bg: #161717;
+	--wa-template-border: #232323;
+	--wa-avatar-bg: #35221E;
+	--wa-message-text: #EEEFEF;
+	--wa-message-shadow: rgba(0, 0, 0, 0.12);
+	--wa-document-bg: #1C1E1E;
+}
+
 .whatsapp-template {
 	overflow: hidden;
-	background: #efeae2;
-	border: 1px solid #d7d3cc;
+	background: var(--wa-template-bg);
+	border: 1px solid var(--wa-template-border);
 	text-align: left;
 }
 
@@ -10,8 +40,8 @@
 	align-items: center;
 	gap: 0.75rem;
 	padding: 0.75rem 1rem;
-	background: #075e54;
-	color: #fff;
+	background: var(--weird-green);
+	color: var(--text);
 }
 
 .whatsapp-header small {
@@ -25,8 +55,8 @@
 	height: 40px;
 	place-items: center;
 	border-radius: 50%;
-	background: #d8d8d8;
-	color: #075e54;
+	background: var(--wa-avatar-bg);
+	color: var(--avatar-letter);
 	font-weight: 700;
 }
 
@@ -37,7 +67,7 @@
 	align-items: flex-start;
 	gap: 0.55rem;
 	padding: 1rem;
-	background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+	background-image: radial-gradient(rgba(var(--black-rgb), 0.06) 1px, transparent 1px);
 	background-size: 18px 18px;
 }
 
@@ -45,8 +75,9 @@
 	max-width: 82%;
 	padding: 0.6rem 0.75rem;
 	border-radius: 0 0.65rem 0.65rem 0.65rem;
-	background: #fff;
-	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+	background: var(--white);
+	box-shadow: 0 1px 1px rgba(var(--black-rgb), 0.12);
+	color: var(--wa-message-text);
 }
 
 .whatsapp-document-message {
@@ -68,7 +99,7 @@
 	min-width: 220px;
 	padding: 0.65rem;
 	border-radius: 0.35rem;
-	background: #f7f7f7;
+	background: var(--wa-document-bg);
 }
 
 .whatsapp-document-icon {
@@ -77,8 +108,8 @@
 	height: 46px;
 	place-items: center;
 	border-radius: 0.2rem;
-	background: #6B727A;
-	color: #fff;
+	background: var(--grey);
+	color: var(--white);
 	font-size: 0.65rem;
 	font-weight: 700;
 }
@@ -97,5 +128,5 @@
 
 .whatsapp-document-details small {
 	margin-top: 0.15rem;
-	color: #667781;
+	color: var(--grey);
 }

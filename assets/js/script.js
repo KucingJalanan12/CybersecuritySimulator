@@ -1,3 +1,7 @@
+const currentLanguage = window.location.pathname.includes("/en/")
+  ? "en"
+  : "id";
+
 const storedConfidence = Number.parseInt(
   localStorage.getItem("userConfidence") || "",
   10
@@ -90,9 +94,6 @@ if (startButton) {
 const languageButton = document.getElementById("lang-change");
 if (languageButton) {
   languageButton.addEventListener("click", () => {
-    const currentLanguage = window.location.pathname.includes("/en/")
-      ? "en"
-      : "id";
     const targetLanguage = currentLanguage === "en" ? "id" : "en";
 
     navigateWithCardFade(`../${targetLanguage}/index.html`);
@@ -100,9 +101,6 @@ if (languageButton) {
 }
 
 if (slider && ratingValue && ratingLabel) {
-  const currentLanguage = window.location.pathname.includes("/en/")
-    ? "en"
-    : "id";
   const descriptions = currentLanguage === "en"
     ? ratingDescriptionsEn
     : ratingDescriptionsId;
@@ -203,10 +201,6 @@ function renderScenarioGrid() {
   if (!grid) return;
 
   grid.innerHTML = "";
-
-    const currentLanguage = window.location.pathname.includes("/en/")
-    ? "en"
-    : "id";
   const scenariosData = currentLanguage === "en"
     ? scenariosEn
     : scenariosId;
@@ -291,4 +285,37 @@ function typeEffect(){
 
 if (typing) {
     typeEffect();
+}
+
+/*DARK MODE LIGHT MODE CHANGING*/
+const root = document.documentElement;
+const themeToggle = document.getElementById("theme-toggle");
+const savedTheme = localStorage.getItem("theme");
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+  ? "dark"
+  : "light";
+
+const isIndonesian = currentLanguage === "id";
+
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  localStorage.setItem("theme", theme);
+
+  if (!themeToggle) return;
+  const themeToggleIcon = document.getElementById("theme-toggle-icon");
+  themeToggleIcon.src = theme === "dark"
+    ? "../assets/icons/sun.svg"
+    : "../assets/icons/moon.svg";
+}
+
+setTheme(
+  savedTheme === "dark" || savedTheme === "light"
+    ? savedTheme
+    : systemTheme
+);
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  });
 }

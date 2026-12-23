@@ -6,6 +6,34 @@
   --primary: #8411b1;
   --primary-hover: #ab1ad3;
   --border: #ebebeb;
+  --blob-1-rgb: 166, 216, 255;
+  --blob-2-rgb: 226, 198, 255;
+  --blob-3-rgb: 255, 214, 201;
+}
+
+:root[data-theme="dark"] {
+  --bg: #191919;
+  --card-bg: #1F1F1F;
+  --text-main: #ECECEC;
+  --text-muted: #8A8A8A;
+  --primary: #8411b1;
+  --primary-hover: #ab1ad3;
+  --border: #2a2a2a;
+  --blob-1-rgb: 42, 0, 0;
+  --blob-2-rgb: 8, 42, 0;
+  --blob-3-rgb: 48, 0, 53;
+  --poo: #082a00;
+}
+
+.theme-toggle img {
+  width: 24px;
+  height: 24px;
+  display: block;
+  object-fit: contain;
+}
+
+:root[data-theme="dark"] .theme-toggle img {
+  filter: invert(1);
 }
 
 * {
@@ -25,6 +53,20 @@ body {
   align-items: center;
   justify-content: center;
   padding: 1rem;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  border: none;
+  background: none;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  font-size: 20px;
 }
 
 .app-container {
@@ -247,7 +289,7 @@ input[type="range"] {
 
 .scenario-card {
   position: relative;
-  background: #ffffff;
+  background: var(--card-bg);
   border: 2px solid var(--border); 
   padding: 1.1rem 0.75rem;
   cursor: pointer;
@@ -335,7 +377,7 @@ input[type="range"] {
 .blob-1 {
   width: 700px;
   height: 700px;
-  background: radial-gradient(circle, rgba(166, 216, 255, 0.75) 0%, rgba(166, 216, 255, 0) 70%);
+  background: radial-gradient(circle, rgba(var(--blob-1-rgb), 0.75) 0%, rgba(var(--blob-1-rgb), 0) 70%);
   top: -15%;
   left: 5%;
 }
@@ -343,7 +385,7 @@ input[type="range"] {
 .blob-2 {
   width: 750px;
   height: 750px;
-  background: radial-gradient(circle, rgba(226, 198, 255, 0.75) 0%, rgba(226, 198, 255, 0) 70%);
+  background: radial-gradient(circle, rgba(var(--blob-2-rgb), 0.75) 0%, rgba(var(--blob-2-rgb), 0) 70%);
   bottom: -20%;
   right: 5%;
   animation-delay: -5s;
@@ -352,7 +394,7 @@ input[type="range"] {
 .blob-3 {
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(255, 214, 201, 0.75) 0%, rgba(255, 214, 201, 0) 70%);
+  background: radial-gradient(circle, rgba(var(--blob-3-rgb), 0.75) 0%, rgba(var(--blob-3-rgb), 0) 70%);
   top: 25%;
   left: 40%;
   animation-duration: 22s;

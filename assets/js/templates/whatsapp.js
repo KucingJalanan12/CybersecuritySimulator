@@ -24,7 +24,7 @@ export function renderWhatsApp(container, content) {
 
 	content.messages.forEach((messageData) => {
 		if (typeof messageData === "string") {
-			const message = document.createElement("div");
+			const message = document.createElement("p");
 			message.className = "whatsapp-message";
 			message.textContent = messageData;
 			messages.appendChild(message);
