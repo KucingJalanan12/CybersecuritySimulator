@@ -290,29 +290,52 @@ if (typing) {
 /*DARK MODE LIGHT MODE CHANGING*/
 const root = document.documentElement;
 const themeToggle = document.getElementById("theme-toggle");
-const savedTheme = localStorage.getItem("theme");
 const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
   ? "dark"
   : "light";
 
+function getSavedTheme() {
+  try {
+    const theme = localStorage.getItem("theme");
+    return theme === "dark" || theme === "light" ? theme : null;
+  } catch {
+    return null;
+  }
+}
+
+const savedTheme = getSavedTheme();
+
 const isIndonesian = currentLanguage === "id";
 
-function setTheme(theme) {
+function setTheme(theme, persist = true) {
   root.dataset.theme = theme;
-  localStorage.setItem("theme", theme);
+  if (persist) {
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // The applied theme still works when storage is unavailable.
+    }
+  }
 
   if (!themeToggle) return;
   const themeToggleIcon = document.getElementById("theme-toggle-icon");
+  if (!themeToggleIcon) return;
   themeToggleIcon.src = theme === "dark"
     ? "../assets/icons/sun.svg"
     : "../assets/icons/moon.svg";
 }
 
 setTheme(
-  savedTheme === "dark" || savedTheme === "light"
-    ? savedTheme
-    : systemTheme
+  savedTheme || systemTheme,
+  false
 );
+
+// pageshow also runs when a page is restored from the browser back-forward cache.
+// Reapply the saved preference because a bfcache-restored document keeps the
+// DOM state from before navigation instead of re-running this script.
+window.addEventListener("pageshow", () => {
+  setTheme(getSavedTheme() || systemTheme, false);
+});
 
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
