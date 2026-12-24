@@ -1,13 +1,47 @@
+:root {
+	--white: #fff;
+	--wifi-border: #d9dee7;
+	--wifi-template-bg: #f2f4f7;
+	--wifi-text: #1f2937;
+	--wifi-shadow-rgb: 32, 33, 36;
+	--wifi-white: #fff;
+	--wifi-network: #fff;
+	--wifi-header-border: #dfe3ea;
+	--wifi-transparent: transparent;
+	--wifi-muted: #697386;
+	--wifi-row-border: #edf0f4;
+	--wifi-toggle-bg: #2d7ef7;
+	--wifi-black-rgb: 0, 0, 0;
+	--wifi-refresh-border: #cbd3df;
+}
+
+:root[data-theme="dark"] {
+	--white: #fff;
+	--wifi-border: #232323;
+	--wifi-template-bg: #202124;
+	--wifi-text: #e8eaed;
+	--wifi-shadow-rgb: 0, 0, 0;
+	--wifi-white: #292a2d;
+	--wifi-network: #0073DD;
+	--wifi-header-border: #4a4d51;
+	--wifi-transparent: transparent;
+	--wifi-muted: #bdc1c6;
+	--wifi-row-border: #232323;
+	--wifi-toggle-bg: #0073DD;
+	--wifi-black-rgb: 0, 0, 0;
+	--wifi-refresh-border: #4a4d51;
+}
+
 .wifi-template {
 	overflow: hidden;
 	max-width: 420px;
 	margin: 0 auto;
-	border: 1px solid #d9dee7;
-	background: #f2f4f7;
-	color: #1f2937;
+	border: 1px solid var(--wifi-border);
+	background: var(--wifi-template-bg);
+	color: var(--wifi-text);
 	text-align: left;
 	font-family: Arial, sans-serif;
-	box-shadow: 0 8px 24px rgba(32, 33, 36, 0.12);
+	box-shadow: 0 8px 24px rgba(var(--wifi-shadow-rgb), 0.12);
 }
 
 .wifi-settings-header {
@@ -16,8 +50,8 @@
 	align-items: center;
 	min-height: 58px;
 	padding: 0 0.55rem;
-	background: #fff;
-	border-bottom: 1px solid #dfe3ea;
+	background: var(--wifi-white);
+	border-bottom: 1px solid var(--wifi-header-border);
 	text-align: center;
 }
 
@@ -27,15 +61,15 @@
 
 .wifi-back {
 	border: 0;
-	background: transparent;
-	color: #1f2937;
+	background: var(--wifi-transparent);
+	color: var(--wifi-text);
 	font-size: 2rem;
 	line-height: 1;
 	cursor: default;
 }
 
 .wifi-header-action {
-	color: #697386;
+	color: var(--wifi-muted);
 	letter-spacing: 0.12rem;
 }
 
@@ -48,9 +82,9 @@
 	align-items: center;
 	justify-content: space-between;
 	padding: 0.8rem 1rem;
-	background: #fff;
-	border-top: 1px solid #edf0f4;
-	border-bottom: 1px solid #edf0f4;
+	background: var(--wifi-white);
+	border-top: 1px solid var(--wifi-row-border);
+	border-bottom: 1px solid var(--wifi-row-border);
 	font-weight: 700;
 }
 
@@ -60,31 +94,33 @@
 	height: 24px;
 	align-items: center;
 	justify-content: flex-end;
-	padding: 2px;
+	padding: 5px;
 	border-radius: 999px;
-	background: #2d7ef7;
+	background: var(--wifi-toggle-bg);
 }
 
 .wifi-toggle span {
-	width: 20px;
-	height: 20px;
+	width: 15px;
+	height: 15px;
 	border-radius: 50%;
-	background: #fff;
-	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+	background: var(--white);
+	box-shadow: 0 1px 3px rgba(var(--wifi-black-rgb), 0.25);
 }
 
 .wifi-section-title {
 	padding: 1rem 1rem 0.45rem;
-	color: #697386;
+	color: var(--wifi-muted);
 	font-size: 0.75rem;
 	font-weight: 700;
 	text-transform: uppercase;
 }
 
 .wifi-network-list {
-	background: #fff;
-	border-top: 1px solid #edf0f4;
-	border-bottom: 1px solid #edf0f4;
+	border-radius: 10px;
+	margin: 10px;
+	background: var(--wifi-network);
+	border-top: 1px solid var(--wifi-row-border);
+	border-bottom: 1px solid var(--wifi-row-border);
 }
 
 .wifi-network {
@@ -94,7 +130,7 @@
 	gap: 0.55rem;
 	min-height: 52px;
 	margin: 0 1rem;
-	border-bottom: 1px solid #edf0f4;
+	border-bottom: 1px solid var(--wifi-row-border);
 }
 
 .wifi-network:last-child {
@@ -102,7 +138,7 @@
 }
 
 .wifi-network-icon {
-	color: #697386;
+	color: var(--wifi-muted);
 	font-size: 1.25rem;
 }
 
@@ -115,12 +151,12 @@
 }
 
 .wifi-network-meta {
-	color: #697386;
+	color: var(--wifi-muted);
 	font-size: 0.72rem;
 }
 
 .wifi-lock {
-	color: #697386;
+	color: var(--wifi-muted);
 	font-size: 0.85rem;
 	text-align: right;
 }
@@ -129,10 +165,10 @@
 	display: block;
 	margin: 0.85rem auto 0;
 	padding: 0.55rem 0.85rem;
-	border: 1px solid #cbd3df;
+	border: 1px solid var(--wifi-refresh-border);
 	border-radius: 0.35rem;
-	background: #fff;
-	color: #1f2937;
+	background: var(--wifi-white);
+	color: var(--wifi-text);
 	cursor: default;
 }
 

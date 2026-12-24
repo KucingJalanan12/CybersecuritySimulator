@@ -9,6 +9,7 @@
   --blob-1-rgb: 166, 216, 255;
   --blob-2-rgb: 226, 198, 255;
   --blob-3-rgb: 255, 214, 201;
+  --answer-text: #ffffff;
 }
 
 :root[data-theme="dark"] {
@@ -23,6 +24,7 @@
   --blob-2-rgb: 8, 42, 0;
   --blob-3-rgb: 48, 0, 53;
   --poo: #082a00;
+  --answer-text: #000000;
 }
 
 .theme-toggle img {
@@ -428,8 +430,8 @@ input[type="range"] {
 }
 
 #Y {
-  background: rgb(0, 218, 47);
-  box-shadow: 0 8px 0 #089c00;
+  background: rgb(0, 205, 44);
+  box-shadow: 0 8px 0 #078900;
 }
 
 #N {
@@ -449,7 +451,7 @@ input[type="range"] {
 
 .answer {
   width: 40%;
-  color: #ffffff;
+  color: var(--answer-text);
   border: none;
 
   padding: 0.95rem 1.25rem;
