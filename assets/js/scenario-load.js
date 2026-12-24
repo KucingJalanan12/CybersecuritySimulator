@@ -60,6 +60,13 @@ if (!scenario) {
 
 		const selectedIsScam = button.dataset.answer === "scam";
 		const isCorrect = selectedIsScam === scenario.isScam;
+
+		if (typeof window.updateScenarioProgress === "function") {
+			window.updateScenarioProgress(scenarioId, isCorrect);
+		} else {
+			console.error("updateScenarioProgress is not available.");
+		}
+
 		result.hidden = false;
 		result.textContent = isCorrect
 			? "Correct. This scenario should be treated as a possible scam."

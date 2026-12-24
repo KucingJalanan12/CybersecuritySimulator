@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="color-scheme" content="light dark" />
+        <script>
+			(() => {
+				let theme;
+
+				try {
+					const savedTheme = localStorage.getItem("theme");
+					if (savedTheme === "dark" || savedTheme === "light") {
+						theme = savedTheme;
+					}
+				} catch {
+					// Storage may be blocked or unavailable.
+				}
+
+				if (!theme) {
+					theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+						? "dark"
+						: "light";
+				}
+
+				document.documentElement.dataset.theme = theme;
+			})();
+		</script>
+		<title>Skenario - Simulator Keamanan Siber</title>
+		<script>
+			(() => {
+				let theme;
+
+				try {
+					const savedTheme = localStorage.getItem("theme");
+					if (savedTheme === "dark" || savedTheme === "light") {
+						theme = savedTheme;
+					}
+				} catch {
+					// Storage may be blocked or unavailable.
+				}
+
+				if (!theme) {
+					theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+						? "dark"
+						: "light";
+				}
+
+				document.documentElement.dataset.theme = theme;
+			})();
+		</script>
+		<link rel="stylesheet" href="../assets/css/style.css"/>
+		<link rel="stylesheet" href="../assets/css/templates/whatsapp.css"/>
+		<link rel="stylesheet" href="../assets/css/templates/email.css"/>
+		<link rel="stylesheet" href="../assets/css/templates/qris.css"/>
+		<link rel="stylesheet" href="../assets/css/templates/wifi.css"/>
+	</head>
+    
+	<body>
+		<button type="button" id="theme-toggle" class="theme-toggle">
+			<img id="theme-toggle-icon" src="../assets/icons/moon.svg" alt="" />
+		</button>
+
+        <div class="bg-mesh">
+			<div class="blob blob-1"></div>
+			<div class="blob blob-2"></div>
+			<div class="blob blob-3"></div>
+		</div>
+
+		<main class="app-container">
+			<section class="card page-enter">
+				<h1 id="scenario-title">Scenario</h1>
+				<p id="scenario-setup"></p>
+				<strong>WHAT TO CONSIDER</strong>
+				<p id="scenario-prompt"></p>
+				<section id="scenario-template"></section>
+				<div id="decision">
+					<button type="button" data-answer="safe" class="answer" id="Y">This is safe</button>
+					<button type="button" data-answer="scam" class="answer" id="N">This is a scam</button>
+				</div>
+				<section id="result" hidden></section>
+			</section>
+		</main>
+		<script src="../assets/js/script.js"></script>
+		<script type="module" src="../assets/js/scenario-load.js"
+			onerror="document.getElementById('scenario-template').textContent='Could not load the scenario module. Check the browser console and Network tab.'"></script>
+	</body>
+</html>

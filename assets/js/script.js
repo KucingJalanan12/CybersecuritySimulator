@@ -170,6 +170,41 @@ const scenarios = [
   { id: 10, icon: "🎬", firstAttemptCorrect: null, secret: true }
 ];
 
+const defaultScenarioProgressJson =
+  '[{"id":1,"completed":false,"correct":false},' +
+  '{"id":2,"completed":false,"correct":false},' +
+  '{"id":3,"completed":false,"correct":false},' +
+  '{"id":4,"completed":false,"correct":false},' +
+  '{"id":5,"completed":false,"correct":false},' +
+  '{"id":6,"completed":false,"correct":false},' +
+  '{"id":7,"completed":false,"correct":false},' +
+  '{"id":8,"completed":false,"correct":false},' +
+  '{"id":9,"completed":false,"correct":false},' +
+  '{"id":10,"completed":false,"correct":false}]';
+
+if (!localStorage.getItem("scenarioProgress")) {
+  localStorage.setItem("scenarioProgress", defaultScenarioProgressJson);
+}
+
+function getScenarioProgress() {
+  return JSON.parse(localStorage.getItem("scenarioProgress") || "[]");
+}
+
+function updateScenarioProgress(id, correct) {
+  const progress = getScenarioProgress();
+  const scenario = progress.find((item) => item.id === id);
+
+  if (!scenario) return false;
+
+  scenario.completed = true;
+  scenario.correct = correct === true;
+  localStorage.setItem("scenarioProgress", JSON.stringify(progress));
+  return true;
+}
+
+window.getScenarioProgress = getScenarioProgress;
+window.updateScenarioProgress = updateScenarioProgress;
+
 const scenariosEn = [
   { id: 1, title: "Gojek Driver Chat"},
   { id: 2, title: "E-mail from School"},
@@ -208,33 +243,37 @@ function renderScenarioGrid() {
   scenariosData.forEach((item, index) => {
     const id = item.id;
     const shared = scenarios.find(scenario =>
-      scenario.id === item.id
-    );
+      scenario.id === item.id);
+    const done = window
+      .getScenarioProgress()
+      .find((progress) => progress.id === item.id);
 
-    if (!shared) {
-    console.warn(`No shared scenario found for id ${item.id}`);
-    return;
+    const isDone = done?.completed === true;
+
+    if (!shared.secret) {
+      if (!shared) {
+      console.warn(`No shared scenario found for id ${item.id}`);
+      return;
+      }
+
+      const card = document.createElement("button");
+      card.className = `scenario-card ${isDone ? "completed" : ""}`;
+      card.setAttribute("aria-label", `Skenario ${id}: ${item.title}`);
+
+      card.innerHTML = `
+        <span class="card-number">#${id}</span>
+        ${isDone ? `<span class="check-badge">✓</span>` : ""}
+        <span class="card-icon">${shared.icon}</span>
+        <span class="card-title">${item.title}</span>
+      `;
+
+      card.addEventListener("click", () => handleScenarioSelect(item.id));
+      grid.appendChild(card);
     }
-
-    const isDone = shared.firstAttemptCorrect !== null;
-    const card = document.createElement("button");
-    card.className = `scenario-card ${isDone ? "completed" : ""}`;
-    card.setAttribute("aria-label", `Skenario ${id}: ${item.title}`);
-
-    card.innerHTML = `
-      <span class="card-number">#${id}</span>
-      ${isDone ? `<span class="check-badge">✓</span>` : ""}
-      <span class="card-icon">${shared.icon}</span>
-      <span class="card-title">${item.title}</span>
-    `;
-
-    card.addEventListener("click", () => handleScenarioSelect(item.id));
-    grid.appendChild(card);
   });
 }
 
 renderScenarioGrid();
-
 
 
 /*html id="typing:" */
