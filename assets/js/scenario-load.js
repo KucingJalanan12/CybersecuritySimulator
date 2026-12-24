@@ -62,14 +62,18 @@ if (!scenario) {
 		const isCorrect = selectedIsScam === scenario.isScam;
 
 		if (typeof window.updateScenarioProgress === "function") {
-			window.updateScenarioProgress(scenarioId, isCorrect);
+			const progress = window.getScenarioProgress().find((item) => item.id === scenarioId)
+
+			if (progress && progress.completed !== true) {
+				window.updateScenarioProgress(scenarioId, isCorrect);
+			}
 		} else {
 			console.error("updateScenarioProgress is not available.");
 		}
 
 		result.hidden = false;
-		result.textContent = isCorrect
-			? "Correct. This scenario should be treated as a possible scam."
-			: "Not quite. This scenario should be treated as a possible scam.";
+		result.innerHTML = isCorrect
+			? "Mark this scenario as a <b>Scam?<b>"
+			: "Mark this scenario as <b>Safe?<b>";
 	});
 }

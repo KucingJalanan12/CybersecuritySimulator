@@ -1,30 +1,34 @@
 :root {
   --bg: #f4f6f9;
+  --grey-background: #f3f4f6ac;
   --card-bg: #ffffff;
   --text-main: #111827;
   --text-muted: #4b5563;
   --primary: #8411b1;
   --primary-hover: #ab1ad3;
   --border: #ebebeb;
+  --grey-border: #d1d5dbac;
   --blob-1-rgb: 166, 216, 255;
   --blob-2-rgb: 226, 198, 255;
   --blob-3-rgb: 255, 214, 201;
-  --answer-text: #ffffff;
+  --answer-text: #000000;
 }
 
 :root[data-theme="dark"] {
   --bg: #191919;
+  --grey-background: #161718ac;
   --card-bg: #1F1F1F;
   --text-main: #ECECEC;
   --text-muted: #8A8A8A;
   --primary: #8411b1;
   --primary-hover: #ab1ad3;
   --border: #2a2a2a;
+  --grey-border: #292a2dac;
   --blob-1-rgb: 42, 0, 0;
   --blob-2-rgb: 8, 42, 0;
   --blob-3-rgb: 48, 0, 53;
   --poo: #082a00;
-  --answer-text: #000000;
+  --answer-text: #ffffff;
 }
 
 .theme-toggle img {
@@ -306,7 +310,7 @@ input[type="range"] {
 .scenario-card:hover {
   border-color: var(--primary);
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 6px 14px rgb(255, 255, 255, 0.1);
 }
 
 .card-number {
@@ -331,20 +335,29 @@ input[type="range"] {
 
 /* Completed State (Greyed out + Checkmark, still clickable) */
 .scenario-card.completed {
-  background: #f3f4f6;
-  border-color: #d1d5db;
+  background: var(--grey-background);
+  border-color: var(--grey-border);
+}
+
+.scenario-card.completed:hover {
+  border-color: var(--primary-hover);
+}
+
+.scenario-card.completed .card-number,
+.scenario-card.completed .card-icon,
+.scenario-card.completed .card-title {
   opacity: 0.72;
 }
 
 .scenario-card.completed .card-title {
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .check-badge {
   position: absolute;
   top: 7px;
   right: 8px;
-  background: #10b981;
+  background: var(--primary);
   color: white;
   font-size: 0.7rem;
   font-weight: 800;
@@ -354,6 +367,10 @@ input[type="range"] {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.check-badge.incorrect {
+  background: #eb4618;
 }
 
 /* ===========================================================

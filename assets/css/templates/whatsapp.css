@@ -1,8 +1,8 @@
 :root {
-	--white: #fff;
-	--text: #fff;
+	--wa-white: #fff;
+	--wa-text: #fff;
 	--weird-green: #075e54;
-	--grey: #6b727a;
+	--wa-grey: #6b727a;
 	--black-rgb: 0,0,0;
 	--avatar-letter: #075e54;
 	--wa-template-bg: #efeae2;
@@ -14,10 +14,10 @@
 }
 
 :root[data-theme="dark"] {
-	--white: #242626; /*Not white, used for message background and header name, lazy to change*/
-	--text: #EEEFEF; /*Actually this is text now*/
+	--wa-white: #242626; /*Not white, used for message background and header name, lazy to change*/
+	--wa-text: #EEEFEF; /*Actually this is text now*/
 	--weird-green: #191a1a;
-	--grey: #6b727a;
+	--wa-grey: #6b727a;
 	--black-rgb: 106, 107, 107;
 	--avatar-letter: #EC8D6E;
 	--wa-template-bg: #161717;
@@ -41,7 +41,7 @@
 	gap: 0.75rem;
 	padding: 0.75rem 1rem;
 	background: var(--weird-green);
-	color: var(--text);
+	color: var(--wa-text);
 }
 
 .whatsapp-header small {
@@ -75,7 +75,7 @@
 	max-width: 82%;
 	padding: 0.6rem 0.75rem;
 	border-radius: 0 0.65rem 0.65rem 0.65rem;
-	background: var(--white);
+	background: var(--wa-white);
 	box-shadow: 0 1px 1px rgba(var(--black-rgb), 0.12);
 	color: var(--wa-message-text);
 }
@@ -108,8 +108,8 @@
 	height: 46px;
 	place-items: center;
 	border-radius: 0.2rem;
-	background: var(--grey);
-	color: var(--white);
+	background: var(--wa-grey);
+	color: var(--wa-white);
 	font-size: 0.65rem;
 	font-weight: 700;
 }

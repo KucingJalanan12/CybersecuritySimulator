@@ -154,7 +154,7 @@ function handleScenarioSelect(id) {
 //Scenario Selection Screen
 const displayedRating = document.getElementById("display-user-rating");
 if (displayedRating) {
-  displayedRating.textContent = appState.userConfidence;
+  displayedRating.textContent = (appState.userConfidence + "/10.");
 }
 
 const scenarios = [
@@ -194,16 +194,33 @@ function updateScenarioProgress(id, correct) {
   const progress = getScenarioProgress();
   const scenario = progress.find((item) => item.id === id);
 
-  if (!scenario) return false;
+  if (!scenario || scenario.completed === true) return false;
 
   scenario.completed = true;
   scenario.correct = correct === true;
   localStorage.setItem("scenarioProgress", JSON.stringify(progress));
+  updateCurrentScore();
   return true;
+}
+
+function updateCurrentScore() {
+  const scoreElement = document.getElementById("display-current-score");
+  if (!scoreElement) return;
+
+  const completed = getScenarioProgress()
+    .filter((progress) => progress.completed === true)
+
+  const score =
+    {
+      correct: completed.filter((progress) => progress.correct === true).length,
+      completed: completed.length
+    }
+  scoreElement.textContent = `${score.correct}/${score.completed}`;
 }
 
 window.getScenarioProgress = getScenarioProgress;
 window.updateScenarioProgress = updateScenarioProgress;
+window.updateCurrentScore = updateCurrentScore;
 
 const scenariosEn = [
   { id: 1, title: "Gojek Driver Chat"},
@@ -244,25 +261,28 @@ function renderScenarioGrid() {
     const id = item.id;
     const shared = scenarios.find(scenario =>
       scenario.id === item.id);
+    if (!shared) {
+      console.warn(`No shared scenario found for id ${item.id}`);
+      return;
+    }
+
     const done = window
       .getScenarioProgress()
       .find((progress) => progress.id === item.id);
 
     const isDone = done?.completed === true;
+    const isCorrect = done?.correct === true;
 
     if (!shared.secret) {
-      if (!shared) {
-      console.warn(`No shared scenario found for id ${item.id}`);
-      return;
-      }
-
       const card = document.createElement("button");
       card.className = `scenario-card ${isDone ? "completed" : ""}`;
       card.setAttribute("aria-label", `Skenario ${id}: ${item.title}`);
 
       card.innerHTML = `
         <span class="card-number">#${id}</span>
-        ${isDone ? `<span class="check-badge">✓</span>` : ""}
+        ${isDone
+          ? `<span class="check-badge ${isCorrect ? "" : "incorrect"}">${isCorrect ? "✓" : "X"}</span>`
+          : ""}
         <span class="card-icon">${shared.icon}</span>
         <span class="card-title">${item.title}</span>
       `;
@@ -274,6 +294,7 @@ function renderScenarioGrid() {
 }
 
 renderScenarioGrid();
+updateCurrentScore();
 
 
 /*html id="typing:" */
