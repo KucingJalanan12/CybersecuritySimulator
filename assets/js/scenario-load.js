@@ -61,19 +61,47 @@ if (!scenario) {
 		const selectedIsScam = button.dataset.answer === "scam";
 		const isCorrect = selectedIsScam === scenario.isScam;
 
-		if (typeof window.updateScenarioProgress === "function") {
-			const progress = window.getScenarioProgress().find((item) => item.id === scenarioId)
-
-			if (progress && progress.completed !== true) {
-				window.updateScenarioProgress(scenarioId, isCorrect);
-			}
-		} else {
-			console.error("updateScenarioProgress is not available.");
-		}
-
 		result.hidden = false;
-		result.innerHTML = isCorrect
-			? "Mark this scenario as a <b>Scam?<b>"
-			: "Mark this scenario as <b>Safe?<b>";
+		result.innerHTML = selectedIsScam
+			? "Mark this scenario as a <b>Scam?</b>"
+			: "Mark this scenario as <b>Safe?</b>";
+
+		const confirmBox = document.createElement("div");
+		const confirmButton = document.createElement("button");
+		confirmBox.appendChild(confirmButton);
+
+		confirmBox.type = "div";
+		confirmBox.id = "confirm-answer-box";
+
+		confirmButton.type = "button";
+		confirmButton.id = "confirm-answer";
+		confirmButton.className = "confirm-answer";
+		confirmButton.textContent = "Confirm";
+		confirmButton.addEventListener("click", () => {
+			if (window.location.pathname.includes("/en/scenario.html")) {
+				const explanationScreen = document.getElementById("explanation-screen");
+				if (explanationScreen) {
+					explanationScreen.hidden = false;
+					document.body.style.overflow = "hidden";
+					document.documentElement.style.overflow = "hidden";
+				}
+			}
+
+			if (typeof window.updateScenarioProgress === "function") {
+				const progress = window.getScenarioProgress().find((item) => item.id === scenarioId);
+
+				if (progress && progress.completed !== true) {
+					window.updateScenarioProgress(scenarioId, isCorrect);
+					confirmButton.disabled = true;
+				}
+			} else {
+				console.error("updateScenarioProgress is not available.");
+			}
+		});
+		result.append(document.createElement("br"), confirmBox);
 	});
 }
+
+document.getElementById("explanation-home")?.addEventListener("click", () => {
+	window.location.href = "home.html";
+});
