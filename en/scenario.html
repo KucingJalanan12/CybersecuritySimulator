@@ -61,7 +61,17 @@
 		</main>
 
 		<section id="explanation-screen" class="explanation-screen" aria-label="Explanation" hidden>
-			<button type="button" id="explanation-home" class="explanation-home">Back to Home</button>
+			<div id="explanation-drag-controls" class="explanation-drag-controls">
+				<button type="button" id="explanation-drag-handle" class="explanation-drag-handle" aria-label="Drag explanation down">
+					<span aria-hidden="true"></span>
+					<span aria-hidden="true"></span>
+					<span aria-hidden="true"></span>
+				</button>
+				<div class="explanation-drag-barrier" aria-hidden="true"></div>
+			</div>
+			<div class="explanation-content">
+				<button type="button" id="explanation-home" class="explanation-home">Back to Home</button>
+			</div>
 		</section>
 		<script src="../assets/js/script.js"></script>
 		<script type="module" src="../assets/js/scenario-load.js"

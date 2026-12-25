@@ -14,6 +14,99 @@ const scenarioPrompt = document.getElementById("scenario-prompt");
 const scenarioId =
 	Number(new URLSearchParams(window.location.search).get("id") || 1);
 const scenario = scenarios.find((item) => item.id === scenarioId);
+const scenarioAnswersKey = "scenarioAnswers";
+
+function getStoredScenarioAnswers() {
+	try {
+		return JSON.parse(localStorage.getItem(scenarioAnswersKey) || "{}");
+	} catch {
+		return {};
+	}
+}
+
+function storeScenarioAnswer(answer) {
+	const answers = getStoredScenarioAnswers();
+	answers[String(scenarioId)] = answer;
+	localStorage.setItem(scenarioAnswersKey, JSON.stringify(answers));
+}
+
+function resultText(selectedIsScam) {
+	return selectedIsScam
+		? "Mark this scenario as a <b>Scam?</b>"
+		: "Mark this scenario as <b>Safe?</b>";
+}
+
+function addConfirmButton(selectedIsScam, isCorrect, disabled = false) {
+	result.innerHTML = resultText(selectedIsScam);
+
+	const confirmBox = document.createElement("div");
+	const confirmButton = document.createElement("button");
+	confirmBox.appendChild(confirmButton);
+
+	confirmBox.id = "confirm-answer-box";
+
+	confirmButton.type = "button";
+	confirmButton.id = "confirm-answer";
+	confirmButton.className = "confirm-answer";
+	confirmButton.textContent = "Confirm";
+	confirmButton.disabled = disabled;
+
+	if (!disabled) {
+		confirmButton.addEventListener("click", () => {
+			storeScenarioAnswer(selectedIsScam ? "scam" : "safe");
+			decision.querySelectorAll("[data-answer]").forEach((answerButton) => {
+				answerButton.disabled = true;
+				answerButton.setAttribute("aria-disabled", "true");
+				answerButton.id = "answer-disabled";
+			});
+
+			if (typeof window.updateScenarioProgress === "function") {
+				const progress = window.getScenarioProgress().find((item) => item.id === scenarioId);
+
+				if (progress && progress.completed !== true) {
+					window.updateScenarioProgress(scenarioId, isCorrect);
+				}
+
+				const updatedProgress = window.getScenarioProgress().find((item) => item.id === scenarioId);
+				if (updatedProgress?.completed === true) {
+					document.getElementById("explanation-screen")
+						&& window.openExplanationScreen?.();
+				}
+
+				confirmButton.disabled = true;
+			} else {
+				console.error("updateScenarioProgress is not available.");
+			}
+		});
+	}
+
+	result.append(document.createElement("br"), confirmBox);
+	result.hidden = false;
+}
+
+function restoreCompletedScenario() {
+	const progress = window.getScenarioProgress?.().find((item) => item.id === scenarioId);
+	if (progress?.completed !== true) return;
+
+	decision.querySelectorAll("[data-answer]").forEach((answerButton) => {
+		answerButton.disabled = true;
+		answerButton.setAttribute("aria-disabled", "true");
+		answerButton.id = "answer-disabled";
+	});
+
+	const storedAnswer = getStoredScenarioAnswers()[String(scenarioId)];
+	let selectedIsScam;
+
+	if (storedAnswer === "scam" || storedAnswer === "safe") {
+		selectedIsScam = storedAnswer === "scam";
+	} else {
+		selectedIsScam = progress.correct === true
+			? scenario.isScam
+			: !scenario.isScam;
+	}
+
+	addConfirmButton(selectedIsScam, selectedIsScam === scenario.isScam, true);
+}
 
 async function loadTemplate(templateName) {
 	const response = await fetch(`../assets/templates/${templateName}.html`);
@@ -61,47 +154,102 @@ if (!scenario) {
 		const selectedIsScam = button.dataset.answer === "scam";
 		const isCorrect = selectedIsScam === scenario.isScam;
 
-		result.hidden = false;
-		result.innerHTML = selectedIsScam
-			? "Mark this scenario as a <b>Scam?</b>"
-			: "Mark this scenario as <b>Safe?</b>";
-
-		const confirmBox = document.createElement("div");
-		const confirmButton = document.createElement("button");
-		confirmBox.appendChild(confirmButton);
-
-		confirmBox.type = "div";
-		confirmBox.id = "confirm-answer-box";
-
-		confirmButton.type = "button";
-		confirmButton.id = "confirm-answer";
-		confirmButton.className = "confirm-answer";
-		confirmButton.textContent = "Confirm";
-		confirmButton.addEventListener("click", () => {
-			if (window.location.pathname.includes("/en/scenario.html")) {
-				const explanationScreen = document.getElementById("explanation-screen");
-				if (explanationScreen) {
-					explanationScreen.hidden = false;
-					document.body.style.overflow = "hidden";
-					document.documentElement.style.overflow = "hidden";
-				}
-			}
-
-			if (typeof window.updateScenarioProgress === "function") {
-				const progress = window.getScenarioProgress().find((item) => item.id === scenarioId);
-
-				if (progress && progress.completed !== true) {
-					window.updateScenarioProgress(scenarioId, isCorrect);
-					confirmButton.disabled = true;
-				}
-			} else {
-				console.error("updateScenarioProgress is not available.");
-			}
-		});
-		result.append(document.createElement("br"), confirmBox);
+		addConfirmButton(selectedIsScam, isCorrect);
 	});
 }
 
 document.getElementById("explanation-home")?.addEventListener("click", () => {
 	window.location.href = "home.html";
 });
+
+const explanationScreen = document.getElementById("explanation-screen");
+const explanationDragControls = document.getElementById("explanation-drag-controls");
+const explanationDragHandle = document.getElementById("explanation-drag-handle");
+const progress = window.getScenarioProgress?.().find((item) => item.id === scenarioId);
+
+if (progress?.completed === true) {
+	restoreCompletedScenario();
+}
+
+if (explanationScreen && explanationDragControls && explanationDragHandle) {
+	let isExplanationDown = false;
+	let isExplanationDragging = false;
+	let dragStartY = 0;
+	let dragStartOffset = 0;
+
+	function explanationDownOffset() {
+		return Math.max(0, window.innerHeight - explanationDragControls.offsetHeight);
+	}
+
+	function setExplanationState(down) {
+		isExplanationDown = down;
+		const offset = explanationDownOffset();
+
+		explanationScreen.style.transform =
+			down ? `translateY(${offset}px)` : "translateY(0)";
+
+		if (down) {
+			document.body.style.overflow = "";
+			document.documentElement.style.overflow = "";
+			explanationScreen.style.overflowY = "hidden";
+		} else {
+			document.body.style.overflow = "hidden";
+			document.documentElement.style.overflow = "hidden";
+			explanationScreen.style.overflowY = "auto";
+		}
+	}
+
+	window.openExplanationScreen = () => {
+		explanationScreen.hidden = false;
+		explanationScreen.classList.remove("dragging");
+		explanationScreen.style.transform = "translateY(100vh)";
+		requestAnimationFrame(() => {
+			requestAnimationFrame(() => setExplanationState(false));
+		});
+	};
+
+	explanationDragHandle.addEventListener("pointerdown", (event) => {
+		isExplanationDragging = true;
+		dragStartY = event.clientY;
+		dragStartOffset = isExplanationDown ? explanationDownOffset() : 0;
+		explanationDragHandle.setPointerCapture(event.pointerId);
+		explanationScreen.classList.add("dragging");
+	});
+
+	explanationDragHandle.addEventListener("pointermove", (event) => {
+		if (!isExplanationDragging) return;
+
+		const offset = explanationDownOffset();
+		const current = Math.max(
+			0,
+			Math.min(offset, dragStartOffset + event.clientY - dragStartY),
+		);
+		explanationScreen.style.transform = `translateY(${current}px)`;
+	});
+
+	function finishExplanationDrag(event) {
+		if (!isExplanationDragging) return;
+
+		isExplanationDragging = false;
+		explanationScreen.classList.remove("dragging");
+
+		if (explanationDragHandle.hasPointerCapture(event.pointerId)) {
+			explanationDragHandle.releasePointerCapture(event.pointerId);
+		}
+
+		const delta = event.clientY - dragStartY;
+		const threshold = explanationDownOffset() * 0.45;
+		setExplanationState(
+			isExplanationDown
+				? delta > -threshold
+				: delta >= threshold,
+		);
+	}
+
+	explanationDragHandle.addEventListener("pointerup", finishExplanationDrag);
+	explanationDragHandle.addEventListener("pointercancel", finishExplanationDrag);
+
+	if (progress?.completed === true) {
+		window.openExplanationScreen();
+	}
+}
