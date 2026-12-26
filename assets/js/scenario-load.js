@@ -177,6 +177,60 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 	let dragStartY = 0;
 	let dragStartOffset = 0;
 
+	function fillExplanationList(element, items, emptyText) {
+		element.replaceChildren();
+
+		const values = Array.isArray(items) ? items : [];
+		if (values.length === 0) {
+			const item = document.createElement("li");
+			item.textContent = emptyText;
+			element.appendChild(item);
+			return;
+		}
+
+		values.forEach((value) => {
+			const item = document.createElement("li");
+			if (typeof value === "string") {
+				item.textContent = value;
+			} else if (value && typeof value === "object") {
+				const parts = [value.label, value.description, value.note]
+					.filter((part) => typeof part === "string" && part.trim())
+					.join(" - ");
+				item.textContent = parts || "Evidence";
+			} else {
+				item.textContent = String(value);
+			}
+			element.appendChild(item);
+		});
+	}
+
+	function renderExplanationContent() {
+		if (!scenario) return;
+
+		const language = window.location.pathname.includes("/en/") ? "en" : "id";
+		const englishContent = scenario.content.en || {};
+		const localizedContent = scenario.content[language] || {};
+		const title = localizedContent.title || englishContent.title || "";
+		const debrief = localizedContent.debrief || englishContent.debrief || "";
+		const facts = localizedContent.knownFacts?.length
+			? localizedContent.knownFacts
+			: englishContent.knownFacts || [];
+		const evidence = localizedContent.evidence?.length
+			? localizedContent.evidence
+			: englishContent.evidence || [];
+		const safeActions = localizedContent.safeActions?.length
+			? localizedContent.safeActions
+			: englishContent.safeActions || [];
+		const emptyText = language === "id" ? "Tidak ada data yang tersedia." : "No data available.";
+
+		document.getElementById("explanation-title").textContent = title;
+		document.getElementById("explanation-description").textContent =
+			debrief || emptyText;
+		fillExplanationList(document.getElementById("explanation-facts"), facts, emptyText);
+		fillExplanationList(document.getElementById("explanation-evidence"), evidence, emptyText);
+		fillExplanationList(document.getElementById("explanation-safe-actions"), safeActions, emptyText);
+	}
+
 	function explanationDownOffset() {
 		return Math.max(0, window.innerHeight - explanationDragControls.offsetHeight);
 	}
@@ -200,6 +254,7 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 	}
 
 	window.openExplanationScreen = () => {
+		renderExplanationContent();
 		explanationScreen.hidden = false;
 		explanationScreen.classList.remove("dragging");
 		explanationScreen.style.transform = "translateY(100vh)";

@@ -179,17 +179,6 @@ export const scenarios = [
 					"Confirm the vehicle and plate in person and report the WhatsApp contact through the app if it is not the verified driver.",
 					"If the account number or other information was already sent, review account security and contact Gojek through official support channels."
 				],
-				correctReasoning: [
-					"The correct name and vehicle details are not sufficient proof because they may be publicly visible or obtained from another source.",
-					"The channel mismatch and request for account information are stronger reasons to stop and verify.",
-					"A technical excuse should not pressure you to move off-platform or disclose information.",
-					"The safest response is verification through the official booking, not replying to or challenging the sender."
-				],
-				misconceptions: [
-					"Good grammar and polite wording do not establish legitimacy.",
-					"The sender knowing where you are going may be evidence of access to trip information, not proof that the profile is legitimate.",
-					"A driver cannot legitimately ask for a WhatsApp user's profile data or your OTP/PIN."
-				],
 				debrief: "",
 
 				sender: "Dimas - Gojek",

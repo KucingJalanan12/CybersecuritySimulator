@@ -200,7 +200,33 @@ function updateScenarioProgress(id, correct) {
   scenario.correct = correct === true;
   localStorage.setItem("scenarioProgress", JSON.stringify(progress));
   updateCurrentScore();
+  
+  /*ADDED CODE*/
+  window.dispatchEvent(new CustomEvent("scenarioProgressUpdated", {
+    detail: { id, progress }
+  }));
   return true;
+}
+
+/* ADDED CODE */
+
+function resetScenarioProgress() {
+  const progress = getScenarioProgress();
+  progress.forEach((item) => {
+    item.completed = false;
+    item.correct = false;
+  });
+
+  localStorage.setItem("scenarioProgress", JSON.stringify(progress));
+
+  try {
+    sessionStorage.removeItem("scenario9Shown");
+  } catch {
+    // Progress reset still works if session storage is unavailable.
+  }
+
+  updateCurrentScore();
+  renderScenarioGrid();
 }
 
 function updateCurrentScore() {
@@ -221,6 +247,7 @@ function updateCurrentScore() {
 window.getScenarioProgress = getScenarioProgress;
 window.updateScenarioProgress = updateScenarioProgress;
 window.updateCurrentScore = updateCurrentScore;
+window.resetScenarioProgress = resetScenarioProgress;
 
 const scenariosEn = [
   { id: 1, title: "Gojek Driver Chat"},
@@ -296,6 +323,10 @@ function renderScenarioGrid() {
 renderScenarioGrid();
 updateCurrentScore();
 
+const resetProgressButton = document.getElementById("reset-progress");
+if (resetProgressButton) {
+  resetProgressButton.addEventListener("click", resetScenarioProgress);
+}
 
 /*html id="typing:" */
 const typing=document.getElementById("typing");

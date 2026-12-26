@@ -54,6 +54,7 @@
 		<link rel="stylesheet" href="../assets/css/templates/email.css"/>
 		<link rel="stylesheet" href="../assets/css/templates/qris.css"/>
 		<link rel="stylesheet" href="../assets/css/templates/wifi.css"/>
+		<link rel="stylesheet" href="../assets/css/scenario9.css"/>
 	</head>
     
 	<body>
@@ -81,8 +82,40 @@
 				<section id="result" hidden></section>
 			</section>
 		</main>
+
+		<section id="explanation-screen" class="explanation-screen" aria-label="Penjelasan" hidden>
+			<div id="explanation-drag-controls" class="explanation-drag-controls">
+				<button type="button" id="explanation-drag-handle" class="explanation-drag-handle" aria-label="Seret penjelasan ke bawah">
+					<span aria-hidden="true"></span>
+					<span aria-hidden="true"></span>
+					<span aria-hidden="true"></span>
+				</button>
+				<div class="explanation-drag-barrier" aria-hidden="true"></div>
+			</div>
+			<div class="explanation-content">
+				<h1 id="explanation-title"></h1>
+				<section class="explanation-section">
+					<h2>Deskripsi</h2>
+					<p id="explanation-description"></p>
+				</section>
+				<section class="explanation-section">
+					<h2>Fakta</h2>
+					<ul id="explanation-facts"></ul>
+				</section>
+				<section class="explanation-section">
+					<h2>Bukti</h2>
+					<ul id="explanation-evidence"></ul>
+				</section>
+				<section class="explanation-section">
+					<h2>Tindakan Aman</h2>
+					<ul id="explanation-safe-actions"></ul>
+				</section>
+				<button type="button" id="explanation-home" class="explanation-home">Kembali ke Beranda</button>
+			</div>
+		</section>
 		<script src="../assets/js/script.js"></script>
 		<script type="module" src="../assets/js/scenario-load.js"
 			onerror="document.getElementById('scenario-template').textContent='Could not load the scenario module. Check the browser console and Network tab.'"></script>
+		<script src="../assets/js/scenario9.js"></script>
 	</body>
 </html>
