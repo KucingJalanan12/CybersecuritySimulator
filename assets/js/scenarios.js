@@ -13,7 +13,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				sender: "Alex",
 				avatar: "A",
@@ -32,7 +33,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				sender: "",
 				avatar: "",
@@ -54,7 +56,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				sender: "School Administration",
 				address: "office@school-support-mail.com",
@@ -75,7 +78,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				sender: "",
 				address: "",
@@ -98,7 +102,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				sender: "Science and Chemistry Amazing Masters Uni",
 				address: "scamu@gmail.com",
@@ -117,7 +122,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				sender: "",
 				address: "",
@@ -179,7 +185,8 @@ export const scenarios = [
 					"Confirm the vehicle and plate in person and report the WhatsApp contact through the app if it is not the verified driver.",
 					"If the account number or other information was already sent, review account security and contact Gojek through official support channels."
 				],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				sender: "Dimas - Gojek",
 				avatar: "D",
@@ -199,7 +206,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				sender: "",
 				avatar: "",
@@ -221,7 +229,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				merchant: "Random Guy",
 				avatar: "R",
@@ -243,7 +252,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				merchant: "",
 				avatar: "",
@@ -272,7 +282,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				sender: "Muni",
 				avatar: "M",
@@ -297,7 +308,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				sender: "",
 				avatar: "",
@@ -319,7 +331,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				heading: "WIFIIII",
 				networks: [
@@ -339,7 +352,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				heading: "",
 				networks: []
@@ -360,7 +374,8 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 
 				sender: "Anonymus",
 				avatar: "A",
@@ -378,11 +393,43 @@ export const scenarios = [
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
-				debrief: "",
+				"debrief-correct": "",
+				"debrief-incorrect": "",
 				
 				sender: "",
 				avatar: "",
 				messages: []
+			}
+		}
+	},
+	{
+		id: 9,
+		template: "",
+		isScam: true,
+		content: {
+			en: {
+				title: "Web Page Verification",
+				setup: "",
+				prompt: "",
+				knownFacts: [],
+				evidence: [],
+				safeActions: [],
+				correctReasoning: [],
+				misconceptions: [],
+				"debrief-correct": "",
+				"debrief-incorrect": ""
+			},
+			id: {
+				title: "Verifikasi Halaman Web",
+				setup: "",
+				prompt: "",
+				knownFacts: [],
+				evidence: [],
+				safeActions: [],
+				correctReasoning: [],
+				misconceptions: [],
+				"debrief-correct": "",
+				"debrief-incorrect": ""
 			}
 		}
 	}

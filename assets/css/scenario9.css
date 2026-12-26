@@ -55,6 +55,10 @@
   margin: 0 0 24px;
 }
 
+.scenario9-box p {
+  margin: 0 0 15px;
+}
+
 .scenario9-verify {
   border: none;
   border-radius: 10px;

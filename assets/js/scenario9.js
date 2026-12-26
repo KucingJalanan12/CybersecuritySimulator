@@ -66,6 +66,12 @@
     overlay.remove();
   }
 
+  function openScenarioConfirmation(answer, overlay) {
+    closeOverlay(overlay);
+    window.location.href =
+      `../${currentId}/scenario.html?id=9&confirmed=1&answer=${encodeURIComponent(answer)}`;
+  }
+
   function showOverlay() {
     if (document.querySelector(".scenario9-overlay") || hasBeenShown()) return;
 
@@ -106,14 +112,14 @@
     verifyButton.type = "button";
     verifyButton.className = "scenario9-verify";
     verifyButton.textContent = currentId === "id" ? "Selesaikan verifikasi" : "Complete verification";
-    verifyButton.addEventListener("click", () => closeOverlay(overlay));
+    verifyButton.addEventListener("click", () => openScenarioConfirmation("safe", overlay));
 
     const closeButton = document.createElement("button");
     closeButton.type = "button";
     closeButton.className = "scenario9-close";
     closeButton.textContent = "×";
     closeButton.setAttribute("aria-label", currentId === "id" ? "Tutup" : "Close");
-    closeButton.addEventListener("click", () => closeOverlay(overlay));
+    closeButton.addEventListener("click", () => openScenarioConfirmation("scam", overlay));
 
     box.append(title, contextual, instructions, verifyButton);
     boxWrapper.append(box, closeButton);

@@ -30,6 +30,31 @@ function storeScenarioAnswer(answer) {
 	localStorage.setItem(scenarioAnswersKey, JSON.stringify(answers));
 }
 
+function completeScenarioAnswer(selectedIsScam, isCorrect) {
+	storeScenarioAnswer(selectedIsScam ? "scam" : "safe");
+	decision.querySelectorAll("[data-answer]").forEach((answerButton) => {
+		answerButton.disabled = true;
+		answerButton.setAttribute("aria-disabled", "true");
+		answerButton.id = "answer-disabled";
+	});
+
+	if (typeof window.updateScenarioProgress !== "function") {
+		console.error("updateScenarioProgress is not available.");
+		return;
+	}
+
+	const progress = window.getScenarioProgress().find((item) => item.id === scenarioId);
+	if (progress && progress.completed !== true) {
+		window.updateScenarioProgress(scenarioId, isCorrect);
+	}
+
+	const updatedProgress = window.getScenarioProgress().find((item) => item.id === scenarioId);
+	if (updatedProgress?.completed === true) {
+		document.getElementById("explanation-screen")
+			&& window.openExplanationScreen?.();
+	}
+}
+
 function resultText(selectedIsScam) {
 	return selectedIsScam
 		? "Mark this scenario as a <b>Scam?</b>"
@@ -53,30 +78,8 @@ function addConfirmButton(selectedIsScam, isCorrect, disabled = false) {
 
 	if (!disabled) {
 		confirmButton.addEventListener("click", () => {
-			storeScenarioAnswer(selectedIsScam ? "scam" : "safe");
-			decision.querySelectorAll("[data-answer]").forEach((answerButton) => {
-				answerButton.disabled = true;
-				answerButton.setAttribute("aria-disabled", "true");
-				answerButton.id = "answer-disabled";
-			});
-
-			if (typeof window.updateScenarioProgress === "function") {
-				const progress = window.getScenarioProgress().find((item) => item.id === scenarioId);
-
-				if (progress && progress.completed !== true) {
-					window.updateScenarioProgress(scenarioId, isCorrect);
-				}
-
-				const updatedProgress = window.getScenarioProgress().find((item) => item.id === scenarioId);
-				if (updatedProgress?.completed === true) {
-					document.getElementById("explanation-screen")
-						&& window.openExplanationScreen?.();
-				}
-
-				confirmButton.disabled = true;
-			} else {
-				console.error("updateScenarioProgress is not available.");
-			}
+			completeScenarioAnswer(selectedIsScam, isCorrect);
+			confirmButton.disabled = true;
 		});
 	}
 
@@ -109,6 +112,11 @@ function restoreCompletedScenario() {
 }
 
 async function loadTemplate(templateName) {
+	if (!templateName) {
+		templateContainer.innerHTML = "";
+		return;
+	}
+
 	const response = await fetch(`../assets/templates/${templateName}.html`);
 	if (!response.ok) {
 		throw new Error(`Could not load ${templateName} template`);
@@ -129,6 +137,7 @@ if (!scenario) {
 	scenarioPrompt.textContent = localizedContent.prompt || scenario.prompt || "";
 	loadTemplate(scenario.template)
 		.then(() => {
+			if (!scenario.template) return;
 			if (scenario.template === "email") {
 				renderEmail(templateContainer, scenario.content.en);
 				return;
@@ -146,6 +155,17 @@ if (!scenario) {
 		.catch((error) => {
 			templateContainer.textContent = error.message;
 		});
+
+	const handoffParams = new URLSearchParams(window.location.search);
+	if (handoffParams.get("confirmed") === "1") {
+		const handoffAnswer = handoffParams.get("answer");
+		if (handoffAnswer === "scam" || handoffAnswer === "safe") {
+			const selectedIsScam = handoffAnswer === "scam";
+			requestAnimationFrame(() => {
+				completeScenarioAnswer(selectedIsScam, selectedIsScam === scenario.isScam);
+			});
+		}
+	}
 
 	decision.addEventListener("click", (event) => {
 		const button = event.target.closest("[data-answer]");
@@ -210,8 +230,21 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 		const language = window.location.pathname.includes("/en/") ? "en" : "id";
 		const englishContent = scenario.content.en || {};
 		const localizedContent = scenario.content[language] || {};
+
+		const progress = window.getScenarioProgress?.().find((item) => item.id === scenarioId);
+		const storedAnswer = getStoredScenarioAnswers()[String(scenarioId)];
+		const storedIsCorrect =
+			storedAnswer === "scam" || storedAnswer === "safe"
+				? (storedAnswer === "scam") === scenario.isScam
+				: null;
+		const isCorrect = progress?.completed === true
+			? progress.correct === true
+			: storedIsCorrect === true;
+
 		const title = localizedContent.title || englishContent.title || "";
-		const debrief = localizedContent.debrief || englishContent.debrief || "";
+		const debrief = isCorrect
+			? localizedContent["debrief-correct"] || englishContent["debrief-correct"] || localizedContent.debrief || englishContent.debrief || ""
+			: localizedContent["debrief-incorrect"] || englishContent["debrief-incorrect"] || localizedContent.debrief || englishContent.debrief || "";
 		const facts = localizedContent.knownFacts?.length
 			? localizedContent.knownFacts
 			: englishContent.knownFacts || [];

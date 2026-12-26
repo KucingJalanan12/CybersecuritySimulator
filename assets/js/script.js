@@ -300,7 +300,7 @@ function renderScenarioGrid() {
     const isDone = done?.completed === true;
     const isCorrect = done?.correct === true;
 
-    if (!shared.secret) {
+    if (!shared.secret || isDone) {
       const card = document.createElement("button");
       card.className = `scenario-card ${isDone ? "completed" : ""}`;
       card.setAttribute("aria-label", `Skenario ${id}: ${item.title}`);
@@ -412,8 +412,8 @@ function setTheme(theme, persist = true) {
   const themeToggleIcon = document.getElementById("theme-toggle-icon");
   if (!themeToggleIcon) return;
   themeToggleIcon.src = theme === "dark"
-    ? "../assets/icons/sun.svg"
-    : "../assets/icons/moon.svg";
+    ? "../assets/images/sun.svg"
+    : "../assets/images/moon.svg";
 }
 
 setTheme(
