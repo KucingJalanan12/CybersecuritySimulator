@@ -1,4 +1,7 @@
 (function () {
+  const currentId = window.location.pathname.includes("/id/")
+    ? "id"
+    : "en";
   const shownKey = "scenario9Shown";
   let disabledElements = [];
   let previousBodyOverflow = "";
@@ -29,7 +32,7 @@
     disabledElements = [];
 
     document.querySelectorAll("button").forEach((button) => {
-      if (button.classList.contains("scenario9-close")) return;
+      if (button.classList.contains("scenario9-verify")) return;
 
       disabledElements.push({
         element: button,
@@ -82,21 +85,40 @@
 
     const box = document.createElement("div");
     box.className = "scenario9-box";
+    const boxWrapper = document.createElement("div");
+    boxWrapper.className = "scenario9-box-wrapper";
 
     const title = document.createElement("h2");
     title.id = "scenario9-title";
-    title.textContent = "Continue";
+    title.textContent = currentId === "id" ? "ERROR VERIFIKASI" : "VERIFICATION ERROR";
+
+    const contextual = document.createElement("p");
+    contextual.id = "scenario9-context";
+    contextual.textContent = currentId === "id" ? "Verifikasi Anda tidak dapat diselesaikan." : "Your verification could not be completed.";
+
+    const instructions = document.createElement("p");
+    instructions.id = "scenario9-instructions";
+    instructions.textContent = currentId === "id"
+      ? "Tekan selesaikan verifikasi untuk melanjutkan menggunakan situs web."
+      : "Press complete verification to continue using the website.";
+
+    const verifyButton = document.createElement("button");
+    verifyButton.type = "button";
+    verifyButton.className = "scenario9-verify";
+    verifyButton.textContent = currentId === "id" ? "Selesaikan verifikasi" : "Complete verification";
+    verifyButton.addEventListener("click", () => closeOverlay(overlay));
 
     const closeButton = document.createElement("button");
     closeButton.type = "button";
     closeButton.className = "scenario9-close";
-    closeButton.textContent = "Close";
+    closeButton.textContent = "×";
+    closeButton.setAttribute("aria-label", currentId === "id" ? "Tutup" : "Close");
     closeButton.addEventListener("click", () => closeOverlay(overlay));
 
-    box.append(title, closeButton);
-    overlay.appendChild(box);
+    box.append(title, contextual, instructions, verifyButton);
+    boxWrapper.append(box, closeButton);
+    overlay.appendChild(boxWrapper);
     document.body.appendChild(overlay);
-    closeButton.focus();
   }
 
   function maybeShowScenario9() {
