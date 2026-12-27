@@ -2,6 +2,14 @@
   const openButtons = document.querySelectorAll(".scenario10-report-target, .scenario10-report");
   if (!openButtons.length) return;
   const panels = document.querySelectorAll(".home-edge-panel");
+  const currentId = window.location.pathname.includes("/id/")
+    ? "id"
+    : "en";
+
+  function openScenario(answer) {
+    window.location.href =
+      `../${currentId}/scenario.html?id=10&confirmed=1&answer=${encodeURIComponent(answer)}`;
+  }
 
   const copy = document.documentElement.lang === "id"
     ? {
@@ -75,14 +83,14 @@
   panels.forEach((panel) => {
     panel.addEventListener("click", (event) => {
       if (event.target.closest(".scenario10-report-target, .scenario10-report")) return;
-      panel.dispatchEvent(new CustomEvent("scenario10-panel-click", { bubbles: false }));
+      openScenario("safe");
     });
 
     panel.addEventListener("keydown", (event) => {
       if (event.target !== panel) return;
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        panel.dispatchEvent(new CustomEvent("scenario10-panel-click", { bubbles: false }));
+        openScenario("safe");
       }
     });
   });
@@ -101,11 +109,7 @@
   });
 
   reportButton.addEventListener("click", () => {
-    if (activeButton) {
-      activeButton.dataset.reported = "true";
-      activeButton.setAttribute("aria-label", copy.report);
-    }
-    closeInfo();
+    openScenario("scam");
   });
 
   document.addEventListener("keydown", (event) => {

@@ -432,5 +432,36 @@ export const scenarios = [
 				"debrief-incorrect": ""
 			}
 		}
+	},
+	{
+		id: 10,
+		template: "",
+		isScam: true,
+		content: {
+			en: {
+				title: "Online Advertisements",
+				setup: "",
+				prompt: "",
+				knownFacts: [],
+				evidence: [],
+				safeActions: [],
+				correctReasoning: [],
+				misconceptions: [],
+				"debrief-correct": "",
+				"debrief-incorrect": ""
+			},
+			id: {
+				title: "Iklan Online",
+				setup: "",
+				prompt: "",
+				knownFacts: [],
+				evidence: [],
+				safeActions: [],
+				correctReasoning: [],
+				misconceptions: [],
+				"debrief-correct": "",
+				"debrief-incorrect": ""
+			}
+		}
 	}
 ];

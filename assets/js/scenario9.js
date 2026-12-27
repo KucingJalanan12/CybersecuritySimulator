@@ -128,7 +128,7 @@
   }
 
   function maybeShowScenario9() {
-    if (completedCount() >= 1) {
+    if (completedCount() >= 4) {
       showOverlay();
     }
   }
