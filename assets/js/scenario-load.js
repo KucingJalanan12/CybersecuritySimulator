@@ -196,6 +196,9 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 	let isExplanationDragging = false;
 	let dragStartY = 0;
 	let dragStartOffset = 0;
+	let dragOffset = 0;
+	let dragFrame = 0;
+	let pendingDragY = 0;
 
 	function fillExplanationList(element, items, emptyText) {
 		element.replaceChildren();
@@ -299,7 +302,9 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 	explanationDragHandle.addEventListener("pointerdown", (event) => {
 		isExplanationDragging = true;
 		dragStartY = event.clientY;
-		dragStartOffset = isExplanationDown ? explanationDownOffset() : 0;
+		dragOffset = explanationDownOffset();
+		dragStartOffset = isExplanationDown ? dragOffset : 0;
+		pendingDragY = event.clientY;
 		explanationDragHandle.setPointerCapture(event.pointerId);
 		explanationScreen.classList.add("dragging");
 	});
@@ -307,18 +312,29 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 	explanationDragHandle.addEventListener("pointermove", (event) => {
 		if (!isExplanationDragging) return;
 
-		const offset = explanationDownOffset();
-		const current = Math.max(
-			0,
-			Math.min(offset, dragStartOffset + event.clientY - dragStartY),
-		);
-		explanationScreen.style.transform = `translateY(${current}px)`;
+		pendingDragY = event.clientY;
+		if (dragFrame) return;
+
+		dragFrame = requestAnimationFrame(() => {
+			dragFrame = 0;
+			if (!isExplanationDragging) return;
+
+			const current = Math.max(
+				0,
+				Math.min(dragOffset, dragStartOffset + pendingDragY - dragStartY),
+			);
+			explanationScreen.style.transform = `translateY(${current}px)`;
+		});
 	});
 
 	function finishExplanationDrag(event) {
 		if (!isExplanationDragging) return;
 
 		isExplanationDragging = false;
+		if (dragFrame) {
+			cancelAnimationFrame(dragFrame);
+			dragFrame = 0;
+		}
 		explanationScreen.classList.remove("dragging");
 
 		if (explanationDragHandle.hasPointerCapture(event.pointerId)) {
@@ -326,7 +342,7 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 		}
 
 		const delta = event.clientY - dragStartY;
-		const threshold = explanationDownOffset() * 0.45;
+		const threshold = dragOffset * 0.45;
 		setExplanationState(
 			isExplanationDown
 				? delta > -threshold
