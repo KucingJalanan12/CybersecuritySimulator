@@ -139,13 +139,12 @@ export const scenarios = [
 		isScam: true,
 		content: {
 			en: {
-				title: "Gojek Driver Chat",
-				setup: "You have an active Gojek booking for 08:30. The official booking screen shows driver Dimas, a blue Toyota Avanza, plate B 1234 XY, and pickup at the south entrance of the station. The app has an in-app chat button and shows Dimas's verified profile, but it does not ask you to move to another messaging app or share account details. The WhatsApp profile shown below is named \"Dimas - Gojek\" and ends in 7721.",
-				prompt: "Before deciding, compare the personal WhatsApp conversation with the official booking context. Consider the communication channel, whether any requested detail is necessary for pickup, whether the claimed problem is consistent with the booking app, and what the safest next step would be. Do not assume that a correct name or vehicle detail proves a caller is legitimate.",
+				title: "Driver Chat",
+				setup: "You have an active booking for 08:30. The official booking screen shows driver Dimas, a blue Toyota Avanza, plate B 1234 XY, and pickup at the south entrance of the station. The app provides an in-app chat and a verified driver profile. You receive an unsolicited message in personal WhatsApp from a profile named \"Dimas - Driver\" that ends in 7721.",
+				prompt: "Review the WhatsApp conversation alongside the official booking context. Decide whether the sender should be trusted and what you would do next.",
 				knownFacts: [
-					"Your official Gojek booking lists Dimas, a blue Toyota Avanza with plate B 1234 XY.",
+					"Your official booking lists Dimas, a blue Toyota Avanza with plate B 1234 XY.",
 					"The booking has an in-app chat option and a verified driver profile.",
-					"The official app does not ask you to move to WhatsApp for this pickup.",
 					"The message comes from a personal WhatsApp profile that may differ from Dimas's verified account.",
 					"The sender knows part of the trip context and can therefore be using a plausible pretext."
 				],
@@ -167,34 +166,41 @@ export const scenarios = [
 					{
 						type: "suspicious",
 						label: "Sensitive information request",
-						description: "The sender asks for the number associated with your Gojek account and then pressures you to send it quickly.",
+						description: "The sender asks for the phone number associated with your account and for information that should not be needed for pickup.",
 						weight: "strong",
-						note: "A driver should not need your account password or one-time code. An account number alone can also enable account or social-engineering abuse."
+						note: "A legitimate pickup normally does not require the passenger to send account credentials or identification details through a personal chat."
+					},
+					{
+						type: "suspicious",
+						label: "Verification code request",
+						description: "The sender instructs you to send an app verification code too if the app sends one.",
+						weight: "strong",
+						note: "Verification codes authenticate you or a login attempt and should not be shared, even if someone claims to be a driver or support staff."
 					},
 					{
 						type: "context",
 						label: "Vague app problem",
-						description: "The sender says the Gojek app is malfunctioning but gives no specific error or verifiable problem.",
+						description: "The sender says the app passenger list is unavailable but gives no specific error or verifiable problem.",
 						weight: "medium",
-						note: "Do not accept an unsupported technical claim as a reason to bypass official channels."
+						note: "Do not accept an unsupported technical claim as a reason to bypass official channels or share information."
 					}
 				],
 				safeActions: [
 					"Do not send account details, passwords, PINs, or verification codes.",
-					"Continue through the official Gojek in-app chat or use the verified driver number shown in the booking.",
+					"Continue through the official in-app chat or use the verified driver contact shown in the booking.",
 					"Confirm the vehicle and plate in person and report the WhatsApp contact through the app if it is not the verified driver.",
-					"If the account number or other information was already sent, review account security and contact Gojek through official support channels."
+					"If account information or a verification code was already sent, review account security and contact official support through the app."
 				],
-				"debrief-correct": "",
-				"debrief-incorrect": "",
+				"debrief-correct": "The correct approach is to verify through the booking app and not move account or authentication information into personal WhatsApp.",
+				"debrief-incorrect": "Correct trip details may come from leaked or observed information and do not prove identity. Verify through the booking app and never share verification codes.",
 
-				sender: "Dimas - Gojek",
+				sender: "Dimas - Driver",
 				avatar: "D",
 				messages: [
 					"Good morning. I am Dimas, the driver for your 08:30 trip.",
-					"I saw the blue Avanza and plate B 1234 XY in the booking. I am near the south entrance.",
-					"Could you send me the phone number registered to your Gojek account? The app is showing an error and I need it to find you in the system.",
-					"Please send it here quickly; I have only a few minutes before the next ride."
+					"I am having trouble seeing the passenger list in the app and do not want to miss the pickup.",
+					"Please send me the phone number registered to your account so I can confirm your booking. If the app sends a verification code, send that code too.",
+					"Please continue here rather than the app chat; I need to confirm this before I arrive at the south entrance."
 				]
 			},
 			id: {

@@ -250,7 +250,7 @@ window.updateCurrentScore = updateCurrentScore;
 window.resetScenarioProgress = resetScenarioProgress;
 
 const scenariosEn = [
-  { id: 1, title: "Gojek Driver Chat"},
+  { id: 1, title: "Driver Chat"},
   { id: 2, title: "E-mail from School"},
   { id: 3, title: "Scholarship Information"},
   { id: 4, title: "A Chat from an Old Friend"},
