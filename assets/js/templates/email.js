@@ -14,9 +14,12 @@ if (
 
 export function renderEmail(container, content = {}) {
 	const field = (name) => container.querySelector(`[data-field="${name}"]`);
-	const sender = content.sender || content.from || "Unknown sender";
+	const currentLanguage = document.documentElement.lang === "id" ? "id" : "en";
+	const sender = content.sender || content.from ||
+		(currentLanguage === "id" ? "Pengirim tidak dikenal" : "Unknown sender");
 	const address = content.address || content.email || "";
-	const subject = content.subject || content.title || "(No subject)";
+	const subject = content.subject || content.title ||
+		(currentLanguage === "id" ? "(Tanpa subjek)" : "(No subject)");
 	const body = content.body ?? content.message ?? "";
 
 	field("subject").textContent = subject;

@@ -303,7 +303,12 @@ function renderScenarioGrid() {
     if (!shared.secret || isDone) {
       const card = document.createElement("button");
       card.className = `scenario-card ${isDone ? "completed" : ""}`;
-      card.setAttribute("aria-label", `Skenario ${id}: ${item.title}`);
+      card.setAttribute(
+        "aria-label",
+        currentLanguage === "id"
+          ? `Skenario ${id}: ${item.title}`
+          : `Scenario ${id}: ${item.title}`
+      );
 
       card.innerHTML = `
         <span class="card-number">#${id}</span>
@@ -330,12 +335,19 @@ if (resetProgressButton) {
 
 /*html id="typing:" */
 const typing=document.getElementById("typing");
-const words=[
-    "IOT Security & Networking",
-    "System Developer",
-    "Programmer",
-    "Cyber Security Student"
-];
+const words = currentLanguage === "id"
+  ? [
+      "Keamanan & Jaringan IOT",
+      "Pengembang Sistem",
+      "Programmer",
+      "Mahasiswa Keamanan Siber"
+    ]
+  : [
+      "IOT Security & Networking",
+      "System Developer",
+      "Programmer",
+      "Cyber Security Student"
+  ];
 
 let wordIndex=0;
 let charIndex=0;

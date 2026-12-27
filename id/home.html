@@ -3,6 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="color-scheme" content="light dark" />
 		<title>Pilih Skenario - Simulator Keamanan Siber</title>
 		<script>
 			(() => {
@@ -45,6 +46,7 @@
 			<button class="scenario10-report" aria-label="Informasi panel">i</button>
 			<button class="scenario10-report-target" aria-label="Informasi panel"></button>
 		</aside>
+		<div class="bg-mesh">
 			<div class="blob blob-1"></div>
 			<div class="blob blob-2"></div>
 			<div class="blob blob-3"></div>
@@ -52,12 +54,12 @@
 
 		<main class="app-container">
 			<!-- STEP 3: Placeholder for Your 10-Scenario Hub -->
-			<section id="view-hub" class="card view">
-				<div class="step-indicator">Langkah 3 dari 3</div>
+			<section id="view-hub" class="card">
 				<h2>Pilih Skenario untuk Diuji</h2>
 				<p class="subtitle">
 					Temukan mana yang aman dan mana yang <strong>penipuan</strong>. Penilaian pribadi awalmu: <strong id="display-user-rating">5</strong>/10.
 				</p>
+				<p class="current-score">Skor saat ini: <strong id="display-current-score">0/0</strong></p>
 				<button type="button" id="reset-progress" class="reset-progress">Atur ulang progres</button>
 				<div id="scenario-grid" class="scenario-grid">
 					<!-- 10 cards will render here next -->

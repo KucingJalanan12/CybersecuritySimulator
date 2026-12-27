@@ -15,14 +15,6 @@
     }
   }
 
-  function markShown() {
-    try {
-      sessionStorage.setItem(shownKey, "true");
-    } catch {
-      // The overlay still works if session storage is unavailable.
-    }
-  }
-
   function completedCount() {
     if (typeof window.getScenarioProgress !== "function") return 0;
     return window.getScenarioProgress().filter((item) => item.completed === true).length;
@@ -75,7 +67,6 @@
   function showOverlay() {
     if (document.querySelector(".scenario9-overlay") || hasBeenShown()) return;
 
-    markShown();
     previousBodyOverflow = document.body.style.overflow;
     previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";

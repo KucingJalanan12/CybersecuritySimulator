@@ -14,11 +14,14 @@ if (
 
 export function renderQris(container, content = {}) {
 	const field = (name) => container.querySelector(`[data-field="${name}"]`);
-	const merchant = content.merchant || content.merchantName || "Unknown merchant";
+	const currentLanguage = document.documentElement.lang === "id" ? "id" : "en";
+	const merchant = content.merchant || content.merchantName ||
+		(currentLanguage === "id" ? "Pedagang tidak dikenal" : "Unknown merchant");
 
 	const scenarioTitle = document.getElementById("scenario-title");
 	if (scenarioTitle) {
-		scenarioTitle.textContent = content.title || "Paying with QRIS";
+		scenarioTitle.textContent = content.title ||
+			(currentLanguage === "id" ? "Bayar dengan QRIS" : "Paying with QRIS");
 	}
 
 	field("merchant").textContent = merchant;
@@ -32,10 +35,13 @@ export function renderQris(container, content = {}) {
 		"";
 	field("amount").textContent = content.amount || "";
 	field("amount-label").textContent =
-		content["amount-label"] ?? content.amountLabel ?? "Amount";
-	field("status").textContent = content.status || "Payment QR";
+		content["amount-label"] ?? content.amountLabel ??
+		(currentLanguage === "id" ? "Jumlah" : "Amount");
+	field("status").textContent = content.status ||
+		(currentLanguage === "id" ? "QR Pembayaran" : "Payment QR");
 	field("note").textContent = content.note || content.description || "";
-	field("footer").textContent = content.footer || "Scan to pay";
+	field("footer").textContent = content.footer ||
+		(currentLanguage === "id" ? "Pindai untuk membayar" : "Scan to pay");
 
 	const qrCode = field("qr-code");
 	qrCode.replaceChildren();

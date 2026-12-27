@@ -10,6 +10,9 @@ const result = document.getElementById("result");
 const scenarioTitle = document.getElementById("scenario-title");
 const scenarioSetup = document.getElementById("scenario-setup");
 const scenarioPrompt = document.getElementById("scenario-prompt");
+const pageLanguage = window.location.pathname.includes("/en/")
+	? "en"
+	: "id";
 
 const scenarioId =
 	Number(new URLSearchParams(window.location.search).get("id") || 1);
@@ -50,6 +53,13 @@ function completeScenarioAnswer(selectedIsScam, isCorrect) {
 
 	const updatedProgress = window.getScenarioProgress().find((item) => item.id === scenarioId);
 	if (updatedProgress?.completed === true) {
+		if (scenarioId === 9) {
+			try {
+				sessionStorage.setItem("scenario9Shown", "true");
+			} catch {
+				// Progress can still complete if session storage is unavailable.
+			}
+		}
 		document.getElementById("explanation-screen")
 			&& window.openExplanationScreen?.();
 	}
@@ -57,8 +67,12 @@ function completeScenarioAnswer(selectedIsScam, isCorrect) {
 
 function resultText(selectedIsScam) {
 	return selectedIsScam
-		? "Mark this scenario as a <b>Scam?</b>"
-		: "Mark this scenario as <b>Safe?</b>";
+		? pageLanguage === "id"
+			? "Tandai skenario ini sebagai <b>Penipuan?</b>"
+			: "Mark this scenario as a <b>Scam?</b>"
+		: pageLanguage === "id"
+			? "Tandai skenario ini sebagai <b>Aman?</b>"
+			: "Mark this scenario as <b>Safe?</b>";
 }
 
 function addConfirmButton(selectedIsScam, isCorrect, disabled = false) {
@@ -73,7 +87,7 @@ function addConfirmButton(selectedIsScam, isCorrect, disabled = false) {
 	confirmButton.type = "button";
 	confirmButton.id = "confirm-answer";
 	confirmButton.className = "confirm-answer";
-	confirmButton.textContent = "Confirm";
+	confirmButton.textContent = pageLanguage === "id" ? "Konfirmasi" : "Confirm";
 	confirmButton.disabled = disabled;
 
 	if (!disabled) {
@@ -119,13 +133,18 @@ async function loadTemplate(templateName) {
 
 	const response = await fetch(`../assets/templates/${templateName}.html`);
 	if (!response.ok) {
-		throw new Error(`Could not load ${templateName} template`);
+		throw new Error(
+			pageLanguage === "id"
+				? `Tidak dapat memuat templat ${templateName}`
+				: `Could not load ${templateName} template`
+		);
 	}
 	templateContainer.innerHTML = await response.text();
 }
 
 if (!scenario) {
-	templateContainer.textContent = "Scenario not found.";
+	templateContainer.textContent =
+		pageLanguage === "id" ? "Skenario tidak ditemukan." : "Scenario not found.";
 	decision.hidden = true;
 } else {
 	scenarioTitle.textContent = scenario.content.en.title;
@@ -189,6 +208,13 @@ const progress = window.getScenarioProgress?.().find((item) => item.id === scena
 
 if (progress?.completed === true) {
 	restoreCompletedScenario();
+	if (scenarioId === 9) {
+		try {
+			sessionStorage.setItem("scenario9Shown", "true");
+		} catch {
+			// Restoring progress still works if session storage is unavailable.
+		}
+	}
 }
 
 if (explanationScreen && explanationDragControls && explanationDragHandle) {
@@ -219,7 +245,10 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 				const parts = [value.label, value.description, value.note]
 					.filter((part) => typeof part === "string" && part.trim())
 					.join(" - ");
-				item.textContent = parts || "Evidence";
+				item.textContent = parts ||
+					(window.location.pathname.includes("/id/")
+						? "Bukti"
+						: "Evidence");
 			} else {
 				item.textContent = String(value);
 			}

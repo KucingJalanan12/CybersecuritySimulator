@@ -13,10 +13,12 @@ if (
 }
 
 export function renderWifi(container, content = {}) {
+	const currentLanguage = document.documentElement.lang === "id" ? "id" : "en";
 	const scenarioTitle = document.getElementById("scenario-title");
 	if (scenarioTitle) {
 		scenarioTitle.textContent =
-			content.title || content.heading || "Available Wi-Fi Networks";
+			content.title || content.heading ||
+			(currentLanguage === "id" ? "Jaringan Wi-Fi Tersedia" : "Available Wi-Fi Networks");
 	}
 
 	const networkList = container.querySelector('[data-field="networks"]');
@@ -27,10 +29,10 @@ export function renderWifi(container, content = {}) {
 		Array.isArray(content.networks) && content.networks.length
 			? content.networks
 			: [
-					{ name: "Coffee_Free_Wifi", signal: "Strong", secured: false },
-					{ name: "Campus_Guest", signal: "Good", secured: true },
-					{ name: "Starbucks", signal: "Fair", secured: true },
-					{ name: "Free_Public_WiFi", signal: "Weak", secured: false }
+					{ name: "Coffee_Free_Wifi", signal: currentLanguage === "id" ? "Kuat" : "Strong", secured: false },
+					{ name: "Campus_Guest", signal: currentLanguage === "id" ? "Baik" : "Good", secured: true },
+					{ name: "Starbucks", signal: currentLanguage === "id" ? "Sedang" : "Fair", secured: true },
+					{ name: "Free_Public_WiFi", signal: currentLanguage === "id" ? "Lemah" : "Weak", secured: false }
 			  ];
 
 	networks.forEach((network) => {
@@ -48,7 +50,8 @@ export function renderWifi(container, content = {}) {
 
 		const name = document.createElement("strong");
 		name.className = "wifi-network-name";
-		name.textContent = network.name || "Unknown network";
+		name.textContent = network.name ||
+			(currentLanguage === "id" ? "Jaringan tidak dikenal" : "Unknown network");
 
 		const meta = document.createElement("span");
 		meta.className = "wifi-network-meta";

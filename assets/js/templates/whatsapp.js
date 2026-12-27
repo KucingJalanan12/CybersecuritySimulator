@@ -13,6 +13,7 @@ if (
 }
 
 export function renderWhatsApp(container, content) {
+	const currentLanguage = document.documentElement.lang === "id" ? "id" : "en";
 	container.querySelector('[data-field="avatar"]').textContent = content.avatar;
 	container.querySelector('[data-field="sender"]').textContent = content.sender;
 
@@ -35,7 +36,8 @@ export function renderWhatsApp(container, content) {
 			if (!documentTemplate) return;
 
 			const message = documentTemplate.content.firstElementChild.cloneNode(true);
-			const fileName = messageData.name || "Document";
+			const fileName = messageData.name ||
+				(currentLanguage === "id" ? "Dokumen" : "Document");
 			const extension = messageData.filetype;
 
 			message.querySelector('[data-field="caption"]').textContent =
