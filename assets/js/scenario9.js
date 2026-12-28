@@ -119,7 +119,7 @@
   }
 
   function maybeShowScenario9() {
-    if (completedCount() >= 4) {
+    if (completedCount() >= 1) {
       showOverlay();
     }
   }

@@ -55,20 +55,22 @@
     const buttonRect = button.getBoundingClientRect();
     const gap = 8;
     const viewportInset = 8;
-    const knownWidth = 320;
     const viewportWidth = window.innerWidth;
-    let left = buttonRect.left - knownWidth - gap;
+    const viewportHeight = window.innerHeight;
+    const boxRect = box.getBoundingClientRect();
+    let left = buttonRect.right + gap;
+    let top = buttonRect.bottom + gap;
 
-    if (left < viewportInset) {
-      left = buttonRect.right + gap;
+    if (left + boxRect.width > viewportWidth - viewportInset) {
+      left = viewportWidth - boxRect.width - viewportInset;
     }
 
-    if (left + knownWidth > viewportWidth - viewportInset) {
-      left = viewportWidth - knownWidth - viewportInset;
+    if (top + boxRect.height > viewportHeight - viewportInset) {
+      top = viewportHeight - boxRect.height - viewportInset;
     }
 
     box.style.left = `${left}px`;
-    box.style.top = `${buttonRect.bottom + gap}px`;
+    box.style.top = `${top}px`;
   }
 
   openButtons.forEach((button) => {
