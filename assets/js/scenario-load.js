@@ -371,7 +371,7 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 		}
 
 		const delta = event.clientY - dragStartY;
-		const threshold = dragOffset * 0.45;
+		const threshold = dragOffset * 0.25;
 		setExplanationState(
 			isExplanationDown
 				? delta > -threshold
