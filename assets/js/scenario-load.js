@@ -274,19 +274,31 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 		const debrief = isCorrect
 			? localizedContent["debrief-correct"] || englishContent["debrief-correct"] || localizedContent.debrief || englishContent.debrief || ""
 			: localizedContent["debrief-incorrect"] || englishContent["debrief-incorrect"] || localizedContent.debrief || englishContent.debrief || "";
-		const facts = localizedContent.knownFacts?.length
-			? localizedContent.knownFacts
-			: englishContent.knownFacts || [];
+		const redFlags = localizedContent.redFlags?.length
+			? localizedContent.redFlags
+			: englishContent.redFlags || [];
 		const safeActions = localizedContent.safeActions?.length
 			? localizedContent.safeActions
 			: englishContent.safeActions || [];
+		const whyDidThisWork = localizedContent.whyDidThisWork?.text
+			? localizedContent.whyDidThisWork
+			: englishContent.whyDidThisWork || null;
 		const emptyText = language === "id" ? "Tidak ada data yang tersedia." : "No data available.";
 
 		document.getElementById("explanation-title").textContent = title;
 		document.getElementById("explanation-description").textContent =
 			debrief || emptyText;
-		fillExplanationList(document.getElementById("explanation-facts"), facts, emptyText);
+		fillExplanationList(document.getElementById("explanation-red-flags"), redFlags, emptyText);
 		fillExplanationList(document.getElementById("explanation-safe-actions"), safeActions, emptyText);
+		const whyDidThisWorkElement = document.getElementById("explanation-why-did-this-work");
+		if (whyDidThisWorkElement) {
+			whyDidThisWorkElement.hidden = !whyDidThisWork;
+			whyDidThisWorkElement.open = false;
+			document.getElementById("explanation-why-did-this-work-summary").textContent =
+				whyDidThisWork?.summary || "";
+			document.getElementById("explanation-why-did-this-work-text").textContent =
+				whyDidThisWork?.text || "";
+		}
 	}
 
 	function explanationDownOffset() {

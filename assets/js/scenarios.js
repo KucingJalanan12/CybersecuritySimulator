@@ -8,9 +8,13 @@ export const scenarios = [
 				title: "A Chat from an Old Friend",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -28,9 +32,13 @@ export const scenarios = [
 				title: "",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -51,9 +59,13 @@ export const scenarios = [
 				title: "E-Mail from the School",
 				setup: "pepepepe",
 				prompt: "pepepepep",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -73,9 +85,13 @@ export const scenarios = [
 				title: "",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -97,9 +113,13 @@ export const scenarios = [
 				title: "Scholarship Information",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -117,9 +137,13 @@ export const scenarios = [
 				title: "",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -140,39 +164,43 @@ export const scenarios = [
 		content: {
 			en: {
 				title: "Driver Chat",
-				setup: "You have an active booking for 08:30. The official booking screen shows driver Dimas, a blue Toyota Avanza, plate B 1234 XY, and pickup at the south entrance of the station. The app provides an in-app chat and a verified driver profile. You receive an unsolicited message in personal WhatsApp from a profile named \"Dimas - Driver\" that ends in 7721.",
+				setup: "It's 8:30 PM and you're waiting at the station's south entrance. Your app shows your driver, in a blue Toyota Avanza (B 1234 XY). His car has stopped a few streets away. Then you get a WhatsApp message.",
 				prompt: "Review the WhatsApp conversation alongside the official booking context. Decide whether the sender should be trusted and what you would do next.",
-				knownFacts: [
-					"Your official booking lists Dimas, a blue Toyota Avanza with plate B 1234 XY.",
-					"The booking has an in-app chat option and a verified driver profile.",
-					"The message comes from a personal WhatsApp profile that may differ from Dimas's verified account.",
-					"The sender knows part of the trip context and can therefore be using a plausible pretext."
+				redFlags: [
+					"A driver never needs your account verification code.",
+					"Correct car details don't prove a request is safe.",
+					"The stopped car and time pressure push you to reply quickly."
 				],
 				safeActions: [
-					"Do not send account details, passwords, PINs, or verification codes.",
-					"Continue through the official in-app chat or use the verified driver contact shown in the booking.",
-					"Confirm the vehicle and plate in person and report the WhatsApp contact through the app if it is not the verified driver.",
-					"If account information or a verification code was already sent, review account security and contact official support through the app."
+					"Don't send the code. Cancel and report the driver in the app.",
+					"Already sent it? Secure your account and check for unfamiliar trips or charges."
 				],
-				"debrief-correct": "Correct! The correct approach is to verify through the booking app and not move account or authentication information into personal WhatsApp.",
-				"debrief-incorrect": "Incorrect. Correct trip details may come from leaked or observed information and do not prove identity. Verify through the booking app and never share verification codes.",
+				whyDidThisWork: {
+					summary: "Why did this work?",
+					text: "Scammers create a small, urgent problem and offer you a quick way to fix it. When you're waiting for a ride, you want to help, so you act before thinking. Pause and ask: why would they need this from me?"
+				},
+				"debrief-correct": "Nice catch! This was your real driver, pretending to be lost. With your phone number and that code, they could log in to your account. The correct car details were never proof that the request was safe.",
+				"debrief-incorrect": "This one was tricky. This was your real driver, pretending to be lost. With your phone number and that code, they could log in to your account. Correct car details don't make a request safe, so never share a verification code.",
 
-				sender: "Dimas - Driver",
+				sender: "Driver",
 				avatar: "D",
 				messages: [
-					"Good morning. I am Dimas, the driver for your 08:30 trip.",
-					"I am having trouble seeing the passenger list in the app and do not want to miss the pickup.",
-					"Please send me the phone number registered to your account so I can confirm your booking. If the app sends a verification code, send that code too.",
-					"Please continue here rather than the app chat; I need to confirm this before I arrive at the south entrance."
+					"Good evening, this is your driver. Blue Avanza, B 1234 XY 🙏",
+					"Sorry, my app is acting up and I can't see your pickup point.",
+					"You should get a 6-digit code by SMS. Can you send it to me so I can reload your booking? I'm nearly at the south entrance."
 				]
 			},
 			id: {
 				title: "",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "Mengapa ini berhasil?",
+					text: "Penipu menciptakan masalah kecil yang mendesak dan menawarkan cara cepat untuk memperbaikinya. Saat menunggu kendaraan, Anda ingin membantu, sehingga bertindak sebelum berpikir. Berhentilah sejenak dan tanyakan: mengapa mereka membutuhkan ini dari saya?"
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -193,9 +221,13 @@ export const scenarios = [
 				title: "Paying with QRIS",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -216,9 +248,13 @@ export const scenarios = [
 				title: "",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -246,9 +282,13 @@ export const scenarios = [
 				title: "Document Message",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -272,9 +312,13 @@ export const scenarios = [
 				title: "",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -295,9 +339,13 @@ export const scenarios = [
 				title: "Free Cafe Wi-fi",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -316,9 +364,13 @@ export const scenarios = [
 				title: "",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -338,9 +390,13 @@ export const scenarios = [
 				title: "Money Transfer Notification",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -357,9 +413,13 @@ export const scenarios = [
 				title: "",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -380,9 +440,13 @@ export const scenarios = [
 				title: "Web Page Verification",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -392,9 +456,13 @@ export const scenarios = [
 				title: "Verifikasi Halaman Web",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -411,9 +479,13 @@ export const scenarios = [
 				title: "Online Advertisements",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",
@@ -423,9 +495,13 @@ export const scenarios = [
 				title: "Iklan Online",
 				setup: "",
 				prompt: "",
-				knownFacts: [],
+				redFlags: [],
 
 				safeActions: [],
+				whyDidThisWork: {
+					summary: "",
+					text: ""
+				},
 				correctReasoning: [],
 				misconceptions: [],
 				"debrief-correct": "",

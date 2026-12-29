@@ -748,6 +748,17 @@ input[type="range"] {
   margin-top: 7px;
 }
 
+.explanation-details summary {
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.explanation-details p {
+  margin-top: 10px;
+}
+
 .explanation-home {
   border: none;
   appearance: none;
