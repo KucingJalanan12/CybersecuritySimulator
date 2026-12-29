@@ -145,6 +145,21 @@
 }
 
 @media (max-width: 639px) {
-  .fake-ad { flex-direction: row; gap: 0.5rem; }
-  .fake-ad span, .fake-ad p { display: none; }
+  .fake-ad {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "symbol title button"
+      "symbol text  button";
+    align-content: center;
+    align-items: center;
+    column-gap: 0.5rem;
+    row-gap: 0;
+    padding: 0.25rem 1.25rem 0.25rem 0.5rem;
+  }
+  .fake-ad span { grid-area: symbol; font-size: 2rem; }
+  .fake-ad strong { grid-area: title; text-align: left; font-size: 1rem; }
+  .fake-ad p { grid-area: text; text-align: left; font-size: 0.75rem; line-height: 1.2; margin: 0; }
+  .fake-ad em { grid-area: button; font-size: 0.75rem; }
+    .home-edge-panel--left .fake-ad { padding-right: 4.5rem; }
 }
