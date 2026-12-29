@@ -13,6 +13,28 @@ const appState = {
     : 5
 };
 
+const consentCheckbox = document.getElementById("data-consent");
+
+if (consentCheckbox) {
+  try {
+    consentCheckbox.checked = localStorage.getItem("dataConsent") === "yes";
+  } catch {
+    consentCheckbox.checked = false;
+  }
+
+  consentCheckbox.addEventListener("change", () => {
+    try {
+      if (consentCheckbox.checked) {
+        localStorage.setItem("dataConsent", "yes");
+      } else {
+        localStorage.removeItem("dataConsent");
+      }
+    } catch {
+      // Consent can only enable submission when browser storage is available.
+    }
+  });
+}
+
 function navigateWithCardFade(url) {
   const card = document.querySelector(".app-container .card");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -348,6 +370,7 @@ finishSimulationButton?.addEventListener("click", () => {
     && progress.every((item) => item.completed === true);
 
   if (allComplete) {
+    window.submitResults?.();
     navigateWithCardFade("thankyou.html");
     return;
   }
@@ -359,6 +382,7 @@ finishSimulationButton?.addEventListener("click", () => {
 
   if (firstNineComplete && scenario10?.completed !== true) {
     window.updateScenarioProgress(10, true);
+    window.submitResults?.();
     navigateWithCardFade(`scenario.html?id=10`);
   }
 });

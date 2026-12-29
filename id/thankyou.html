@@ -11,7 +11,18 @@
 			<section class="card">
 				<h1>Terima kasih!</h1>
 				<p>Kamu telah menyelesaikan simulator keamanan siber.</p>
+                <button type="button" id="restart" class="btn-primary">Ulang</button>
 			</section>
 		</main>
+        <script src="../assets/js/script.js"></script>
+        <script>
+            document.getElementById("restart").addEventListener("click", () => {
+            localStorage.removeItem("scenarioProgress");
+            localStorage.removeItem("scenarioAnswers");
+            localStorage.removeItem("userConfidence");
+            sessionStorage.removeItem("scenario9Shown");
+            window.location.href = "index.html";
+        });
+        </script>
 	</body>
 </html>

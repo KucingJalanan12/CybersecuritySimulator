@@ -11,7 +11,18 @@
 			<section class="card">
 				<h1>Thank you!</h1>
 				<p>You have finished the cybersecurity simulator.</p>
+                <button type="button" id="restart" class="btn-primary">Play again</button>
 			</section>
 		</main>
+        <script src="../assets/js/script.js"></script>
+        <script>
+            document.getElementById("restart").addEventListener("click", () => {
+            localStorage.removeItem("scenarioProgress");
+            localStorage.removeItem("scenarioAnswers");
+            localStorage.removeItem("userConfidence");
+            sessionStorage.removeItem("scenario9Shown");
+            window.location.href = "index.html";
+        });
+        </script>
 	</body>
 </html>

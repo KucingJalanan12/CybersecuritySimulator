@@ -158,6 +158,11 @@ h2 {
   margin-bottom: 1.75rem;
 }
 
+.consent-checkbox {
+  display: block;
+  margin: 0 auto 1.75rem;
+}
+
 /* Keep the card's lead copy left-aligned while centered items remain centered. */
 .card > h1,
 .card > .subtitle {
@@ -331,21 +336,7 @@ input[type="range"] {
 }
 
 .finish-simulation {
-  width: 100%;
   margin-top: 1.25rem;
-  border: none;
-  border-radius: 999px;
-  background: var(--primary);
-  color: #fff;
-  padding: 0.85rem 1rem;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  text-transform: lowercase;
-}
-
-.finish-simulation:hover {
-  background: var(--primary-hover);
 }
 
 .finish-simulation[hidden] {
