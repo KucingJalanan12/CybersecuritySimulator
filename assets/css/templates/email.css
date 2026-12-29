@@ -152,28 +152,78 @@
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 	gap: 0.65rem;
+}
+
+.email-attachments-section {
 	margin-top: 1.25rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--email-row-border);
+}
+
+.email-attachments-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 0.65rem;
+	color: var(--email-text);
+	font-size: 0.82rem;
+	font-weight: 700;
+}
+
+.email-attachments-count {
+	color: var(--email-muted);
+	font-size: 0.72rem;
+	font-weight: 500;
 }
 
 .email-attachment {
 	display: flex;
 	align-items: center;
 	gap: 0.65rem;
-	padding: 0.65rem;
+	min-width: 0;
+	min-height: 58px;
+	padding: 0.55rem 0.65rem;
 	border: 1px solid var(--email-attachment-border);
-	border-radius: 0.35rem;
 	background: var(--email-attachment-bg);
 }
 
-.email-attachment span {
-	color: var(--email-muted);
-	font-size: 1.35rem;
+.email-attachment-icon {
+	display: grid;
+	flex: 0 0 42px;
+	width: 42px;
+	height: 42px;
+	place-items: center;
+	background: #fce8e6;
+	color: #c5221f;
+	font-size: 0.68rem;
+	font-weight: 800;
+	letter-spacing: 0.02em;
 }
 
-.email-attachment strong {
+:root[data-theme="dark"] .email-attachment-icon {
+	background: #5c2525;
+	color: #ffb4ab;
+}
+
+.email-attachment-details {
 	min-width: 0;
+}
+
+.email-attachment-details strong,
+.email-attachment-details small {
+	display: block;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+
+.email-attachment-details strong {
+	color: var(--email-text);
 	font-size: 0.78rem;
+}
+
+.email-attachment-details small {
+	margin-top: 0.2rem;
+	color: var(--email-muted);
+	font-size: 0.68rem;
 }

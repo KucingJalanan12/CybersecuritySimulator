@@ -381,6 +381,15 @@ finishSimulationButton?.addEventListener("click", () => {
   const scenario10 = progress.find((item) => item.id === 10);
 
   if (firstNineComplete && scenario10?.completed !== true) {
+    try {
+      const scenarioAnswers = JSON.parse(
+        localStorage.getItem("scenarioAnswers") || "{}"
+      );
+      scenarioAnswers["10"] = "safe";
+      localStorage.setItem("scenarioAnswers", JSON.stringify(scenarioAnswers));
+    } catch {
+      // The scenario can still complete if browser storage is unavailable.
+    }
     window.updateScenarioProgress?.(10, true);
     navigateWithCardFade(`scenario.html?id=10`);
   }

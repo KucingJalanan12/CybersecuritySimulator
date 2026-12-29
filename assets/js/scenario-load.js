@@ -272,7 +272,9 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 
 		const title = localizedContent.title || englishContent.title || "";
 		const debrief = isCorrect
-			? localizedContent["debrief-correct"] || englishContent["debrief-correct"] || localizedContent.debrief || englishContent.debrief || ""
+			? scenarioId === 10 && storedAnswer === "safe"
+				? localizedContent["debrief-correct-ignored"] || englishContent["debrief-correct-ignored"] || localizedContent["debrief-correct"] || englishContent["debrief-correct"] || ""
+				: localizedContent["debrief-correct"] || englishContent["debrief-correct"] || localizedContent.debrief || englishContent.debrief || ""
 			: localizedContent["debrief-incorrect"] || englishContent["debrief-incorrect"] || localizedContent.debrief || englishContent.debrief || "";
 		const redFlags = localizedContent.redFlags?.length
 			? localizedContent.redFlags

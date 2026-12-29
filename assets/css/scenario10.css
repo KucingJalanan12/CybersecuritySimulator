@@ -119,3 +119,32 @@
     height: 42px;
   }
 }
+
+.fake-ad {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  text-align: center;
+  color: #111;
+}
+.fake-ad--prize { background: #ffe600; }
+.fake-ad--virus { background: #ffd0d0; }
+.fake-ad span { font-size: 2rem; }
+.fake-ad em {
+  background: #d60000;
+  color: #fff;
+  font-style: normal;
+  font-weight: 700;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+}
+
+@media (max-width: 639px) {
+  .fake-ad { flex-direction: row; gap: 0.5rem; }
+  .fake-ad span, .fake-ad p { display: none; }
+}

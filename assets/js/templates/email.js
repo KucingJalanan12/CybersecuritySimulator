@@ -46,11 +46,36 @@ export function renderEmail(container, content = {}) {
 		if (!name) return;
 		const element = document.createElement("div");
 		element.className = "email-attachment";
-		element.innerHTML = '<span aria-hidden="true">▱</span>';
+
+		const extension = String(name).includes(".")
+			? String(name).split(".").pop().toUpperCase()
+			: "FILE";
+		const icon = document.createElement("span");
+		icon.className = "email-attachment-icon";
+		icon.setAttribute("aria-hidden", "true");
+		icon.textContent = extension.slice(0, 4);
+		element.appendChild(icon);
+
+		const details = document.createElement("div");
+		details.className = "email-attachment-details";
 		const label = document.createElement("strong");
 		label.textContent = name;
-		element.appendChild(label);
+		details.appendChild(label);
+		const metadata = document.createElement("small");
+		metadata.textContent = typeof attachment === "object" && attachment.size
+			? `${extension} · ${attachment.size}`
+			: `${extension} attachment`;
+		details.appendChild(metadata);
+		element.appendChild(details);
 		attachments.appendChild(element);
 	});
-	attachments.hidden = attachmentList.length === 0;
+	const validAttachmentCount = attachments.children.length;
+	const attachmentSection = field("attachments-section");
+	attachmentSection.hidden = validAttachmentCount === 0;
+	field("attachments-count").textContent =
+		currentLanguage === "id"
+			? `${validAttachmentCount} berkas`
+			: validAttachmentCount === 1 ? "1 file" : `${validAttachmentCount} files`;
+	field("attachments-label").textContent =
+		currentLanguage === "id" ? "Lampiran" : "Attachments";
 }
