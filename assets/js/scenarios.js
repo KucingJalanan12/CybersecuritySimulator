@@ -9,7 +9,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -29,7 +29,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -52,7 +52,7 @@ export const scenarios = [
 				setup: "pepepepe",
 				prompt: "pepepepep",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -74,7 +74,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -98,7 +98,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -118,7 +118,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -148,51 +148,14 @@ export const scenarios = [
 					"The message comes from a personal WhatsApp profile that may differ from Dimas's verified account.",
 					"The sender knows part of the trip context and can therefore be using a plausible pretext."
 				],
-				evidence: [
-					{
-						type: "supporting-legitimacy",
-						label: "Trip details",
-						description: "The sender correctly names Dimas and the blue Avanza with plate B 1234 XY.",
-						weight: "weak",
-						note: "Booking details can be guessed, copied from a forwarding chain, or visible to someone who observed the pickup."
-					},
-					{
-						type: "suspicious",
-						label: "Channel mismatch",
-						description: "The sender asks you to continue on personal WhatsApp although the official booking provides an in-app chat.",
-						weight: "strong",
-						note: "A request to move outside an official app is not automatically proof of fraud, but it removes the protections and verification trail provided by the platform."
-					},
-					{
-						type: "suspicious",
-						label: "Sensitive information request",
-						description: "The sender asks for the phone number associated with your account and for information that should not be needed for pickup.",
-						weight: "strong",
-						note: "A legitimate pickup normally does not require the passenger to send account credentials or identification details through a personal chat."
-					},
-					{
-						type: "suspicious",
-						label: "Verification code request",
-						description: "The sender instructs you to send an app verification code too if the app sends one.",
-						weight: "strong",
-						note: "Verification codes authenticate you or a login attempt and should not be shared, even if someone claims to be a driver or support staff."
-					},
-					{
-						type: "context",
-						label: "Vague app problem",
-						description: "The sender says the app passenger list is unavailable but gives no specific error or verifiable problem.",
-						weight: "medium",
-						note: "Do not accept an unsupported technical claim as a reason to bypass official channels or share information."
-					}
-				],
 				safeActions: [
 					"Do not send account details, passwords, PINs, or verification codes.",
 					"Continue through the official in-app chat or use the verified driver contact shown in the booking.",
 					"Confirm the vehicle and plate in person and report the WhatsApp contact through the app if it is not the verified driver.",
 					"If account information or a verification code was already sent, review account security and contact official support through the app."
 				],
-				"debrief-correct": "The correct approach is to verify through the booking app and not move account or authentication information into personal WhatsApp.",
-				"debrief-incorrect": "Correct trip details may come from leaked or observed information and do not prove identity. Verify through the booking app and never share verification codes.",
+				"debrief-correct": "Correct! The correct approach is to verify through the booking app and not move account or authentication information into personal WhatsApp.",
+				"debrief-incorrect": "Incorrect. Correct trip details may come from leaked or observed information and do not prove identity. Verify through the booking app and never share verification codes.",
 
 				sender: "Dimas - Driver",
 				avatar: "D",
@@ -208,7 +171,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -231,7 +194,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -254,7 +217,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -284,7 +247,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -310,7 +273,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -333,7 +296,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -354,7 +317,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -376,7 +339,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -395,7 +358,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -418,7 +381,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -430,7 +393,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -449,7 +412,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],
@@ -461,7 +424,7 @@ export const scenarios = [
 				setup: "",
 				prompt: "",
 				knownFacts: [],
-				evidence: [],
+
 				safeActions: [],
 				correctReasoning: [],
 				misconceptions: [],

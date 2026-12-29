@@ -330,6 +330,28 @@ input[type="range"] {
   box-shadow: 0 6px 14px rgb(255, 255, 255, 0.1);
 }
 
+.finish-simulation {
+  width: 100%;
+  margin-top: 1.25rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: lowercase;
+}
+
+.finish-simulation:hover {
+  background: var(--primary-hover);
+}
+
+.finish-simulation[hidden] {
+  display: none;
+}
+
 .card-number {
   position: absolute;
   top: 8px;
@@ -451,16 +473,57 @@ input[type="range"] {
 /* ===========================================================
                         SCENARIO PAGE
    =========================================================== */
+.scenario-app-container {
+  max-width: 760px;
+}
+
+.scenario-card {
+  padding: 28px;
+  text-align: left;
+}
+
+.scenario-heading {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.scenario-heading h1 {
+  margin: 0;
+  font-weight: 650;
+}
+
+.scenario-copy {
+  display: grid;
+  gap: 16px;
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+.scenario-consider {
+  padding: 14px 16px;
+  border-left: 3px solid var(--primary);
+  background: var(--grey-background);
+}
+
+.scenario-consider strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--primary);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
 #decision {
   display: flex;
   flex-direction: row;
-  justify-content: space-evenly;
-  margin-top: 30px;
-  margin-bottom: 30px;
+  gap: 16px;
+  justify-content: center;
+  margin: 24px 0 4px;
 }
 
 #scenario-template {
-  margin: 20px 20px 0 0;
+  margin: 20px 0 0;
 }
 
 #Y {
@@ -484,11 +547,12 @@ input[type="range"] {
 }
 
 .answer {
-  width: 40%;
+  width: min(40%, 220px);
   color: #fff;
   border: none;
 
   padding: 0.95rem 1.25rem;
+  margin-bottom: 1.25rem;
   font-size: 1.05rem;
   font-weight: 600;
   cursor: pointer;
@@ -528,12 +592,28 @@ input[type="range"] {
 }
 
 #scenario-setup {
-  text-align: justify;
-  margin-bottom: 20px;
+  text-align: left;
+  color: var(--text);
 }
 
 #scenario-prompt {
-  text-align: justify;
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .scenario-card {
+    padding: 20px 16px;
+  }
+
+  #decision {
+    gap: 10px;
+  }
+
+  .answer {
+    width: 48%;
+    padding-left: 0.65rem;
+    padding-right: 0.65rem;
+  }
 }
 
 /* ===========================================================
@@ -607,51 +687,65 @@ input[type="range"] {
   min-height: calc(100% - 40px);
   max-width: 720px;
   margin: 0 auto;
-  padding: 18px 4px 32px;
+  padding: 20px 4px 36px;
   text-align: left;
 }
 
 #explanation-title {
-  font-size: 2.25rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.16;
+  margin: 0 0 8px;
+  text-align: left;
+}
+
+.explanation-status {
+  margin: 0 0 20px;
+  color: #dc2626;
+  font-size: 3.25rem;
   font-weight: 800;
-  line-height: 1.12;
-  margin: 0 0 24px;
+  line-height: 1;
+  letter-spacing: 0.04em;
   text-align: left;
 }
 
 .explanation-section {
-  margin: 0 0 22px;
+  margin: 0 0 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  background: var(--grey-background);
 }
 
 .explanation-section h2 {
-  font-size: 1.25rem;
-  font-weight: 800;
-  margin-bottom: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 7px;
+  color: var(--primary);
 }
 
 .explanation-section p,
 .explanation-section li {
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .explanation-section ul {
-  padding-left: 1.35rem;
+  padding-left: 1.2rem;
 }
 
 .explanation-section li + li {
-  margin-top: 8px;
+  margin-top: 7px;
 }
 
 .explanation-home {
   border: none;
-  border-radius: 0;
   appearance: none;
   cursor: pointer;
   display: block;
-  margin: 30px auto 0;
+  margin: 24px auto 0;
   width: 200px;
-  height: 40px;
-  font-size: 1.05rem;
+  min-height: 42px;
+  font-size: 1rem;
+  color: #fff;
 
   background: var(--primary-hover);
   box-shadow: 0 6px 0 var(--primary);
@@ -665,5 +759,33 @@ input[type="range"] {
 @media (prefers-reduced-motion: reduce) {
   .explanation-screen {
     transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .explanation-screen {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .explanation-drag-controls {
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+
+  .explanation-content {
+    padding-top: 16px;
+  }
+
+  #explanation-title {
+    font-size: 1.75rem;
+  }
+
+  .explanation-status {
+    font-size: 2.75rem;
+  }
+
+  .explanation-section {
+    padding: 14px;
   }
 }

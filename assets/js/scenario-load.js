@@ -245,10 +245,7 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 				const parts = [value.label, value.description, value.note]
 					.filter((part) => typeof part === "string" && part.trim())
 					.join(" - ");
-				item.textContent = parts ||
-					(window.location.pathname.includes("/id/")
-						? "Bukti"
-						: "Evidence");
+				item.textContent = parts;
 			} else {
 				item.textContent = String(value);
 			}
@@ -280,9 +277,6 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 		const facts = localizedContent.knownFacts?.length
 			? localizedContent.knownFacts
 			: englishContent.knownFacts || [];
-		const evidence = localizedContent.evidence?.length
-			? localizedContent.evidence
-			: englishContent.evidence || [];
 		const safeActions = localizedContent.safeActions?.length
 			? localizedContent.safeActions
 			: englishContent.safeActions || [];
@@ -292,7 +286,6 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 		document.getElementById("explanation-description").textContent =
 			debrief || emptyText;
 		fillExplanationList(document.getElementById("explanation-facts"), facts, emptyText);
-		fillExplanationList(document.getElementById("explanation-evidence"), evidence, emptyText);
 		fillExplanationList(document.getElementById("explanation-safe-actions"), safeActions, emptyText);
 	}
 

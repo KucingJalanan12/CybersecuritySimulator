@@ -45,12 +45,18 @@
 			<div class="blob blob-3"></div>
 		</div>
 
-		<main class="app-container">
+		<main class="app-container scenario-app-container">
 			<section class="card page-enter">
-				<h1 id="scenario-title">Scenario</h1>
-				<p id="scenario-setup"></p>
-				<strong>WHAT TO CONSIDER</strong>
-				<p id="scenario-prompt"></p>
+				<header class="scenario-heading">
+					<h1 id="scenario-title">Scenario</h1>
+				</header>
+				<section class="scenario-copy" aria-label="Scenario details">
+					<p id="scenario-setup"></p>
+					<div class="scenario-consider">
+						<strong>WHAT TO CONSIDER</strong>
+						<p id="scenario-prompt"></p>
+					</div>
+				</section>
 				<section id="scenario-template"></section>
 				<div id="decision">
 					<button type="button" data-answer="safe" class="answer" id="Y">This is safe</button>
@@ -71,6 +77,7 @@
 			</div>
 			<div class="explanation-content">
 				<h1 id="explanation-title"></h1>
+				<p class="explanation-status" aria-label="Scenario classification: SCAM">SCAM</p>
 				<section class="explanation-section">
 					<h2>Description</h2>
 					<p id="explanation-description"></p>
@@ -78,10 +85,6 @@
 				<section class="explanation-section">
 					<h2>Facts</h2>
 					<ul id="explanation-facts"></ul>
-				</section>
-				<section class="explanation-section">
-					<h2>Evidence</h2>
-					<ul id="explanation-evidence"></ul>
 				</section>
 				<section class="explanation-section">
 					<h2>Safe Actions</h2>

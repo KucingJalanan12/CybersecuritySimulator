@@ -227,6 +227,7 @@ function resetScenarioProgress() {
 
   updateCurrentScore();
   renderScenarioGrid();
+  updateFinishSimulationButton();
 }
 
 function updateCurrentScore() {
@@ -327,6 +328,44 @@ function renderScenarioGrid() {
 
 renderScenarioGrid();
 updateCurrentScore();
+
+const finishSimulationButton = document.getElementById("finish-simulation");
+
+function updateFinishSimulationButton() {
+  if (!finishSimulationButton) return;
+
+  const progress = window.getScenarioProgress();
+  const firstNineComplete = progress
+    .filter((item) => item.id >= 1 && item.id <= 9)
+    .filter((item) => item.completed === true).length === 9;
+
+  finishSimulationButton.hidden = !firstNineComplete;
+}
+
+finishSimulationButton?.addEventListener("click", () => {
+  const progress = window.getScenarioProgress();
+  const allComplete = progress.length === 10
+    && progress.every((item) => item.completed === true);
+
+  if (allComplete) {
+    navigateWithCardFade("thankyou.html");
+    return;
+  }
+
+  const firstNineComplete = progress
+    .filter((item) => item.id >= 1 && item.id <= 9)
+    .every((item) => item.completed === true);
+  const scenario10 = progress.find((item) => item.id === 10);
+
+  if (firstNineComplete && scenario10?.completed !== true) {
+    window.updateScenarioProgress(10, true);
+    navigateWithCardFade(`scenario.html?id=10`);
+  }
+});
+
+updateFinishSimulationButton();
+window.addEventListener("scenarioProgressUpdated", updateFinishSimulationButton);
+window.addEventListener("pageshow", updateFinishSimulationButton);
 
 const resetProgressButton = document.getElementById("reset-progress");
 if (resetProgressButton) {
