@@ -8,7 +8,7 @@
 	</head>
 	<body>
 		<main class="app-container">
-			<section class="card">
+			<section class="card thankyou-card">
 				<h1>Thank you!</h1>
 				<p>You have finished the cybersecurity simulator.</p>
                 <button type="button" id="restart" class="btn-primary">Play again</button>
@@ -20,6 +20,7 @@
             localStorage.removeItem("scenarioProgress");
             localStorage.removeItem("scenarioAnswers");
             localStorage.removeItem("userConfidence");
+            localStorage.removeItem("dataConsent");
             sessionStorage.removeItem("scenario9Shown");
             window.location.href = "index.html";
         });

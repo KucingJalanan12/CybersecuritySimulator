@@ -381,8 +381,6 @@ finishSimulationButton?.addEventListener("click", () => {
   const scenario10 = progress.find((item) => item.id === 10);
 
   if (firstNineComplete && scenario10?.completed !== true) {
-    window.updateScenarioProgress(10, true);
-    window.submitResults?.();
     navigateWithCardFade(`scenario.html?id=10`);
   }
 });
