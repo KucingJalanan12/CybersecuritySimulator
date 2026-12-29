@@ -24,6 +24,7 @@ function submitResults() {
   fetch(SHEET_URL, {
     method: "POST",
     mode: "no-cors",
+    keepalive: true,
     body: JSON.stringify({
       sessionId: crypto.randomUUID(),
       selfRating: selfRating,
