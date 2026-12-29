@@ -517,7 +517,7 @@ export const scenarios = [
 		content: {
 			en: {
 				title: "Online Advertisements",
-				setup: "While you were browsing this website, panels appeared along the sides of the page. They looked like orCharissary advertisements, each with a small information button in the corner. They were easy to tap, on purpose or by accident.",
+				setup: "While you were browsing this website, panels appeared along the sides of the page. They looked like ordinary advertisements, each with a small information button in the corner. They were easy to tap, on purpose or by accident.",
 				prompt: "Think back to how you dealt with the panel, and how you would treat an ad like this on a website you didn't know.",
 				redFlags: [
 					"Most of the panel is a link that leads somewhere you can't check first.",
