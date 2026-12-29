@@ -271,6 +271,19 @@ if (explanationScreen && explanationDragControls && explanationDragHandle) {
 			: storedIsCorrect === true;
 
 		const title = localizedContent.title || englishContent.title || "";
+
+		const status = document.getElementById("explanation-status");
+		if (scenario.isScam) {
+			status.textContent = language === "id" ? "PENIPUAN" : "SCAM";
+		} else {
+			status.textContent = language === "id" ? "AMAN" : "SAFE";
+		}
+		status.classList.toggle("is-safe", !scenario.isScam);
+
+		document.getElementById("explanation-flags-title").textContent = scenario.isScam
+			? (language === "id" ? "Tanda Bahaya" : "Red Flags")
+			: (language === "id" ? "Mengapa Ini Aman" : "Why It's Safe");
+
 		const debrief = isCorrect
 			? scenarioId === 10 && storedAnswer === "safe"
 				? localizedContent["debrief-correct-ignored"] || englishContent["debrief-correct-ignored"] || localizedContent["debrief-correct"] || englishContent["debrief-correct"] || ""

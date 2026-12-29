@@ -2,39 +2,36 @@ export const scenarios = [
 	{
 		id: 4,
 		template: "whatsapp",
-		isScam: true,
+		isScam: false,
 		content: {
 			en: {
-				title: "A Chat from an Old Friend",
-				setup: "It's a quiet Saturday afternoon when a WhatsApp message arrives from a number you haven't saved. The profile name is Alex, a friend from middle school. You were close back then, but you haven't talked in years.",
-				prompt: "Review the WhatsApp conversation and think about what you can actually confirm. Decide whether the sender should be trusted and what you would do next.",
+				title: "Package Delivery",
+				setup: "Three days ago you ordered a phone case from an online shop and paid for it in the app. This morning the app shows it's out for delivery with a courier named Budi. Around noon, a number you haven't saved messages you. Your house has a green gate.",
+				prompt: "Review the WhatsApp message alongside your order details. Decide whether the sender should be trusted and what you would do next.",
 				redFlags: [
-					"An unsaved number claims to be someone you know.",
-					"A friendly chat quickly turns into a request for money.",
-					"The money goes to an account with someone else's name."
+					"You're expecting this package today.",
+					"The courier's name matches the one shown in your app.",
+					"He doesn't ask for money, codes, links or files."
 				],
 
 				safeActions: [
-					"Don't send money yet. Contact Alex on a number or account you already trust.",
-					"No old contact? Ask a mutual friend to confirm it's really Alex.",
-					"Already sent it? Keep the proof and contact your bank or e-wallet right away."
+					"Meet him or tell him where to leave the package, then confirm it in the app.",
+					"If a courier asks for extra payment, a code or an app install, stop and check with the shop."
 				],
 				whyDidThisWork: {
-					summary: "Why did this work?",
-					text: "Happy memories make you lower your guard, and it feels rude to doubt a friend. A small amount with a believable reason is easy to say yes to."
+					summary: "Why might this look suspicious?",
+					text: "It comes from an unknown number, and some scammers pretend to be couriers. Here, the details match your order and nothing risky is asked of you."
 				},
 				correctReasoning: [],
 				misconceptions: [],
-				"debrief-correct": "Nice catch! This wasn't really Alex. Knowing your school doesn't prove who someone is, because that can often be found online.",
-				"debrief-incorrect": "This one felt personal, but it wasn't really Alex. Scammers can find your school online. Always confirm who you're talking to before sending money.",
+				"debrief-correct": "Well judged! This matched an order you were expecting, and he only needed to hand it over.",
+				"debrief-incorrect": "Being careful is good, but this one was safe. You were expecting the package, the name matched your app, and nothing risky was asked.",
 
-				sender: "Alex",
-				avatar: "A",
+				sender: "+62 8XX-XXXX-XXXX",
+				avatar: "?",
 				messages: [
-					"Heyy, it's Alex from middle school! This is my new number 😄",
-					"I saw your post the other day. Feels like forever since we were in class together haha",
-					"Sorry to ask this out of nowhere, but my e-wallet is locked and I need to pay for my transport home.",
-					"Could you send Rp150.000 to this one? 0812-XXXX-XXXX, under Rizky P. I'll pay you back tonight 🙏"
+					"Good afternoon, this is Budi, the courier with your package 📦",
+					"I'm in front of the house with the green gate. Is this the right one, or should I leave it with a neighbor?"
 				]
 			},
 			id: {
@@ -119,44 +116,40 @@ export const scenarios = [
 	{
 		id: 3,
 		template: "email",
-		isScam: true,
+		isScam: false,
 		content: {
 			en: {
-				title: "Scholarship Information",
-				setup: "You're in your last year of high school and still deciding where to study. University costs have been on your mind, and you haven't sent any applications yet. Tonight, an email arrives from the Admissions Office of Cakrawala Mandiri University.",
-				prompt: "Review the email and compare its offer with your own situation. Decide whether it should be trusted and what you would do next.",
+				title: "Password Reset",
+				setup: "You're trying to log in to BelajarKu, a study app you use for homework, but you've forgotten your password. The app's website is belajarku.id. You tap \"Forgot password\", and about a minute later this email arrives.",
+				prompt: "Review the email alongside what you just did. Decide whether it should be trusted and what you would do next.",
 				redFlags: [
-					"You're offered a scholarship you never applied for.",
-					"A \"free\" scholarship asks you to pay a fee first.",
-					"A 2-day deadline pushes you to pay before checking."
+					"You asked for this email yourself, just a minute ago.",
+					"The sender and the link both use belajarku.id, the app's real website.",
+					"It only lets you choose a new password. It doesn't ask you to send anything back."
 				],
+
 				safeActions: [
-					"Don't pay or send any documents.",
-					"Look up the university's official website yourself and contact it there.",
-					"Already paid? Keep the proof and contact your bank right away."
+					"Use the link to set a new, strong password.",
+					"If a reset email arrives that you didn't ask for, don't click it. Check your account from the app."
 				],
 				whyDidThisWork: {
-					summary: "Why did this work?",
-					text: "A full scholarship is something many students hope for. The fee looks small next to the prize, and with only a few spots left, you're afraid someone else will take yours."
+					summary: "Why might this look suspicious?",
+					text: "It has a link and a time limit, which scams often use too. The difference is that you started it, and the address is the real one."
 				},
 				correctReasoning: [],
 				misconceptions: [],
-				"debrief-correct": "Good catch! You never applied, yet they offered you a scholarship and asked for money. That's a scam.",
-				"debrief-incorrect": "This one was tempting. But you never applied, and they asked for money before giving you anything. Check any surprise offer with the university first.",
+				"debrief-correct": "Well judged! You requested this email, and it came from the app's real address.",
+				"debrief-incorrect": "Being careful is good, but this one was safe. You requested it, and both the sender and link matched the app's real website.",
 
-				sender: "Admissions Office, Cakrawala Mandiri University",
-				address: "admissions@cakrawalamandiri-scholarship.com",
-				subject: "Your Full Scholarship Offer",
+				sender: "BelajarKu",
+				address: "no-reply@belajarku.id",
+				subject: "Reset your password",
 				body: [
-					"Dear Student,",
-					"Based on your academic record, you have been selected for a 100% scholarship at Cakrawala Mandiri University.",
-					"Only 3 spots are left. To secure yours, please pay the Rp250.000 administration fee. It will be refunded when you enroll.",
-					"Your offer letter is attached.",
-					"Congratulations,",
-					"Admissions Office"
-				],
-				attachments: [
-					"Scholarship_Offer_Letter.pdf"
+					"Hi,",
+					"We received a request to reset the password for your BelajarKu account. Use this link within 30 minutes:",
+					"belajarku.id/reset-password",
+					"If you didn't ask for this, you can ignore this email. Your password won't change.",
+					"BelajarKu Team"
 				]
 			},
 			id: {
@@ -422,38 +415,36 @@ export const scenarios = [
 	{
 		id: 8,
 		template: "whatsapp",
-		isScam: true,
+		isScam: false,
 		content: {
 			en: {
-				title: "Money Transfer Notification",
-				setup: "You're doing homework when your banking app shows an incoming transfer of Rp500.000 from a name you don't recognise. A few minutes later, a WhatsApp message arrives from a number you haven't saved. You check your balance, and the money is really there.",
-				prompt: "Review the WhatsApp conversation alongside what you saw in your banking app. Decide whether the sender should be trusted and what you would do next.",
+				title: "Paying You Back",
+				setup: "At lunch today, your classmate Charissa forgot her wallet, so you paid Rp25.000 for her meal. She promised to pay you back tonight. Her number is saved in your contacts, and you've been chatting there all year. After school, she messages you.",
+				prompt: "Review the WhatsApp conversation alongside what happened at lunch. Decide whether it's safe to reply with what she asks for.",
 				redFlags: [
-					"You're asked to send the money to a different account from the one it came from.",
-					"A stranger pushes you to hurry with an emergency story.",
-					"You're asked to settle it privately, without involving your bank."
+					"The message comes from Charissa's saved number, in your usual chat.",
+					"It matches something that really happened at lunch.",
+					"An account number is for receiving money. She isn't asking for a PIN, password or code."
 				],
 
 				safeActions: [
-					"Don't send it yourself, and don't spend it. Contact your bank through its official app or number.",
-					"Let the bank check the transfer and handle any return.",
-					"Already sent it? Keep the proof and report it to your bank right away."
+					"Send your account number, then check in your banking app that the money arrived.",
+					"Never share your PIN, password or SMS code, even with friends."
 				],
 				whyDidThisWork: {
-					summary: "Why did this work?",
-					text: "The money is real, so the story feels real too. Most people want to be honest and help, especially when someone sounds desperate."
+					summary: "Why might this look suspicious?",
+					text: "It's about money and bank details, so it can feel risky. But sharing an account number to get paid is normal. If something didn't match, like a new number or a story you don't remember, check with her first."
 				},
 				correctReasoning: [],
 				misconceptions: [],
-				"debrief-correct": "Smart move! Real money can still be part of a scam. It may come from another victim or a loan you never wanted, so let the bank handle it.",
-				"debrief-incorrect": "This one is tricky because the money was real. But it may come from another victim or a loan you never wanted. Don't send it back yourself; let the bank handle it.",
+				"debrief-correct": "Well judged! You knew the sender and the reason, and an account number is fine to share here.",
+				"debrief-incorrect": "Being careful is good, but this one was safe. It was Charissa's usual number, the lunch really happened, and she only needed your account number to pay you.",
 
-				sender: "+62 8XX-XXXX-XXXX",
-				avatar: "?",
+				sender: "issa",
+				avatar: "C",
 				messages: [
-					"Hello, sorry to bother you 🙏 I accidentally sent Rp500.000 to your account.",
-					"It's for my mother's medicine. Could you please send it to this e-wallet instead? 0857-XXXX-XXXX",
-					"Please hurry, and no need to call the bank, it takes too long 😢"
+					"Hii, thanks for saving me at lunch today!",
+					"I want to pay you back the Rp25.000. What's your account number and which bank?"
 				]
 			},
 			id: {
@@ -526,7 +517,7 @@ export const scenarios = [
 		content: {
 			en: {
 				title: "Online Advertisements",
-				setup: "While you were browsing this website, panels appeared along the sides of the page. They looked like ordinary advertisements, each with a small information button in the corner. They were easy to tap, on purpose or by accident.",
+				setup: "While you were browsing this website, panels appeared along the sides of the page. They looked like orCharissary advertisements, each with a small information button in the corner. They were easy to tap, on purpose or by accident.",
 				prompt: "Think back to how you dealt with the panel, and how you would treat an ad like this on a website you didn't know.",
 				redFlags: [
 					"Most of the panel is a link that leads somewhere you can't check first.",

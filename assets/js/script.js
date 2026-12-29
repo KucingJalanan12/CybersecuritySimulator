@@ -182,8 +182,8 @@ if (displayedRating) {
 const scenarios = [
   { id: 1, icon: "🛵", firstAttemptCorrect: null, secret: false },
   { id: 2, icon: "🏫", firstAttemptCorrect: null, secret: false },
-  { id: 3, icon: "🎓", firstAttemptCorrect: null, secret: false },
-  { id: 4, icon: "💬", firstAttemptCorrect: null, secret: false },
+  { id: 3, icon: "🔑", firstAttemptCorrect: null, secret: false },
+  { id: 4, icon: "📦", firstAttemptCorrect: null, secret: false },
   { id: 5, icon: "📱", firstAttemptCorrect: null, secret: false },
   { id: 6, icon: "📄", firstAttemptCorrect: null, secret: false },
   { id: 7, icon: "📶", firstAttemptCorrect: null, secret: false },
@@ -275,12 +275,12 @@ window.resetScenarioProgress = resetScenarioProgress;
 const scenariosEn = [
   { id: 1, title: "Driver Chat"},
   { id: 2, title: "E-mail from School"},
-  { id: 3, title: "Scholarship Information"},
-  { id: 4, title: "A Chat from an Old Friend"},
+  { id: 3, title: "Password Reset"},
+  { id: 4, title: "Package Delivery"},
   { id: 5, title: "Paying with QRIS"},
   { id: 6, title: "Document Message on WhatsApp"},
   { id: 7, title: "Free Cafe Wi-Fi"},
-  { id: 8, title: "Money Transfer Notification"},
+  { id: 8, title: "A Friend's Payment"},
   { id: 9, title: "Web Page Verification"},
   { id: 10, title: "Online Advertisements"}
 ]
@@ -288,12 +288,12 @@ const scenariosEn = [
 const scenariosId = [
   { id: 1, title: "Chat Driver Ojol"},
   { id: 2, title: "Email dari Sekolah"},
-  { id: 3, title: "Info Beasiswa"},
-  { id: 4, title: "Chat dari Teman Lama"},
+  { id: 3, title: "Atur Ulang Kata Sandi"},
+  { id: 4, title: "Pengantaran Paket"},
   { id: 5, title: "Bayar Pakai QRIS"},
   { id: 6, title: "Kiriman Dokumen WhatsApp"},
   { id: 7, title: "Wi-Fi Gratis di Kafe"},
-  { id: 8, title: "Notifikasi Transfer"},
+  { id: 8, title: "Pembayaran dari Teman"},
   { id: 9, title: "Verifikasi Halaman Web"},
   { id: 10, title: "Iklan Online"}
 ]

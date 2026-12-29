@@ -9,7 +9,7 @@ function submitResults() {
   }
 
   // only the first finished attempt on this browser is sent
-  if (localStorage.getItem("resultsSubmitted")) return;
+  // if (localStorage.getItem("resultsSubmitted")) return;
 
   // read storage directly: appState uses 5 if there's no rating
   const selfRating = Number(localStorage.getItem("userConfidence"));
