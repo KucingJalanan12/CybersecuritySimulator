@@ -333,6 +333,19 @@ input[type="range"] {
   background: var(--primary-hover);
 }
 
+.btn-primary:disabled {
+  background: var(--grey-border);
+  box-shadow: none;
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.75;
+  transform: none;
+}
+
+.btn-primary:disabled:hover {
+  background: var(--grey-border);
+}
+
 .btn-primary:active {
   box-shadow: none;  
   transform: translateY(8px);

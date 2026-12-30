@@ -14,6 +14,15 @@ const appState = {
 };
 
 const consentChoices = document.querySelectorAll('input[name="data-consent"]');
+const startButton = document.getElementById("btn-start");
+
+function updateStartButtonConsentState() {
+  if (!startButton) return;
+
+  const consentSelected = Array.from(consentChoices)
+    .some((choice) => choice.checked);
+  startButton.disabled = !consentSelected;
+}
 
 if (consentChoices.length) {
   let savedConsent = null;
@@ -34,9 +43,13 @@ if (consentChoices.length) {
       } catch {
         // Consent can only enable submission when browser storage is available.
       }
+
+      updateStartButtonConsentState();
     });
   });
 }
+
+updateStartButtonConsentState();
 
 function navigateWithCardFade(url) {
   const card = document.querySelector(".app-container .card");
@@ -109,9 +122,11 @@ const slider = document.getElementById("confidence-slider");
 const ratingValue = document.getElementById("rating-value");
 const ratingLabel = document.getElementById("rating-label");
 
-const startButton = document.getElementById("btn-start");
 if (startButton) {
   startButton.addEventListener("click", () => {
+    if (startButton.disabled) return;
+    updateStartButtonConsentState();
+    if (startButton.disabled) return;
     navigateWithCardFade("rating.html");
   });
 }
