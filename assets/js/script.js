@@ -339,6 +339,32 @@ function renderScenarioGrid() {
 
       card.addEventListener("click", () => handleScenarioSelect(item.id));
       grid.appendChild(card);
+
+      if (id === 4) {
+        const ad = document.createElement("aside");
+        ad.className = "scenario-grid-ad";
+        ad.setAttribute("role", "button");
+        ad.tabIndex = 0;
+        ad.setAttribute(
+          "aria-label",
+          currentLanguage === "id"
+            ? "Iklan skenario tambahan"
+            : "Extra scenario ad"
+        );
+        ad.innerHTML = `
+          <div class="grid-ad-content">
+            <span class="grid-ad-number">10</span>
+            <span class="grid-ad-copy">
+              <strong>${currentLanguage === "id" ? "SCENARIO KHUSUS" : "SPECIAL SCENARIO"}</strong>
+              <small>${currentLanguage === "id" ? "Tersedia sekarang" : "Available now"}</small>
+            </span>
+            <span class="grid-ad-action">${currentLanguage === "id" ? "BUKA" : "OPEN"} <b>→</b></span>
+          </div>
+          <button class="scenario10-report" aria-label="${currentLanguage === "id" ? "Informasi panel" : "Panel information"}">i</button>
+          <button class="scenario10-report-target" aria-label="${currentLanguage === "id" ? "Informasi panel" : "Panel information"}"></button>
+        `;
+        grid.appendChild(ad);
+      }
     }
   });
 }
@@ -365,7 +391,6 @@ finishSimulationButton?.addEventListener("click", () => {
     && progress.every((item) => item.completed === true);
 
   if (allComplete) {
-    window.submitResults?.();
     navigateWithCardFade("thankyou.html");
     return;
   }
@@ -386,6 +411,7 @@ finishSimulationButton?.addEventListener("click", () => {
       // The scenario can still complete if browser storage is unavailable.
     }
     window.updateScenarioProgress?.(10, true);
+    window.submitResults?.();
     navigateWithCardFade(`scenario.html?id=10`);
   }
 });

@@ -28,6 +28,105 @@
   object-fit: contain;
 }
 
+.scenario-grid-ad {
+  position: relative;
+  grid-column: 1 / -1;
+  min-height: 115px;
+  cursor: pointer;
+  overflow: hidden;
+  background: #ccfbf1;
+}
+
+.grid-ad-content {
+  width: 100%;
+  min-height: 115px;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 12px 3.25rem 12px 12px;
+  color: #134e4a;
+  text-align: left;
+}
+
+.grid-ad-number {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border: 2px solid #99f6e4;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #fff;
+  font-size: 2.15rem;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 8px 8px 0 #99f6e4;
+}
+
+.grid-ad-copy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.grid-ad-copy strong {
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+}
+
+.grid-ad-copy small {
+  color: #3f625f;
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.grid-ad-action {
+  min-width: 116px;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 3px solid #134e4a;
+  background: #fff;
+  color: #134e4a;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.06em;
+}
+
+.grid-ad-action b {
+  margin-left: 0.25rem;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 599px) {
+  .grid-ad-content {
+    grid-template-columns: 58px minmax(0, 1fr) auto;
+    gap: 0.7rem;
+    padding-right: 2.75rem;
+  }
+
+  .grid-ad-number {
+    width: 58px;
+    height: 58px;
+    font-size: 1.55rem;
+    box-shadow: 5px 5px 0 #99f6e4;
+  }
+
+  .grid-ad-copy strong {
+    font-size: 0.86rem;
+  }
+
+  .grid-ad-copy small {
+    font-size: 0.68rem;
+  }
+
+  .grid-ad-action {
+    min-width: 0;
+    padding: 0.55rem;
+  }
+}
+
 .scenario10-report {
   position: absolute;
   top: 0;

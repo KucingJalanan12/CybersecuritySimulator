@@ -31,7 +31,7 @@ export const scenarios = [
 				avatar: "?",
 				messages: [
 					"Good afternoon, this is Budi, the courier with your package 📦",
-					"I'm in front of the house with the green gate. Is this the right one, or should I leave it with a neighbor?"
+					"I'm in front of the house with the green gate. Please come out to claim the package and pay for it."
 				]
 			},
 			id: {
@@ -57,7 +57,7 @@ export const scenarios = [
 				avatar: "?",
 				messages: [
 					"Selamat siang, saya Budi, kurir yang antar paketnya 📦",
-					"Saya sudah di depan rumah pagar hijau. Betul yang ini Kak, atau saya titip ke tetangga?"
+					"Saya sudah di depan rumah pagar hijau. Tolong keluar untuk mengambil paket dan membayarnya."
 				]
 			}
 		}
@@ -72,8 +72,7 @@ export const scenarios = [
 				setup: "It's the second week of the school holiday, and teachers are slow to reply. You use the school portal to check grades and announcements at northwood.edu. While scrolling through your phone, you get an email from School Administration.",
 				prompt: "Review the email alongside what you know about your school. Decide whether it should be trusted and what you would do next.",
 				redFlags: [
-					"The address is northwood-school-edu.com, not the school's real northwood.edu.",
-					"\"Log in by Friday or lose access\" rushes you into acting before checking.",
+					"The address is northwood.edu-portal.com, not the school's real northwood.edu.",
 					"The link asks for your password on a website you don't know."
 				],
 
@@ -90,12 +89,12 @@ export const scenarios = [
 				"debrief-incorrect": "This one looked official, but it wasn't from your school. The link leads to a lookalike website made to steal your password. Always check the address before you log in.",
 
 				sender: "School Administration",
-				address: "office@northwood-school-edu.com",
+				address: "office@northwood.edu-portal.com",
 				subject: "Our student portal has moved",
 				body: [
 					"Dear student,",
-					"We have moved to a new student portal. Please log in before Friday to keep your access:",
-					"northwood-school-edu.com/login",
+					"We have moved to a new student portal. Please log when you have a moment to keep your access:",
+					"northwood.edu-portal.com/login",
 					"Thank you,",
 					"School Administration"
 				]
@@ -105,8 +104,7 @@ export const scenarios = [
 				setup: "Ini minggu kedua libur sekolah, dan guru-guru lambat membalas pesan. Kamu biasa memakai portal sekolah di smaharapanbangsa.sch.id untuk melihat nilai dan pengumuman. Saat sedang main HP, masuk email dari Tata Usaha Sekolah.",
 				prompt: "Baca email ini dan bandingkan dengan yang kamu tahu tentang sekolahmu. Tentukan apakah email ini bisa dipercaya dan apa yang akan kamu lakukan selanjutnya.",
 				redFlags: [
-					"Alamatnya berakhiran -sch.com, bukan .sch.id milik sekolah yang asli.",
-					"\"Login sebelum Jumat atau kehilangan akses\" membuatmu terburu-buru sebelum mengecek.",
+					"Alamatnya berakhiran .sch-id.com, bukan .sch.id milik sekolah yang asli.",
 					"Tautannya meminta kata sandimu di situs yang tidak kamu kenal."
 				],
 				safeActions: [
@@ -121,12 +119,12 @@ export const scenarios = [
 				"debrief-correct": "Teliti sekali! Email ini bukan dari sekolahmu. Tautannya menuju situs tiruan yang dibuat untuk mencuri kata sandimu.",
 				"debrief-incorrect": "Kelihatannya resmi, tapi ini bukan dari sekolahmu. Tautannya menuju situs tiruan yang dibuat untuk mencuri kata sandimu. Selalu cek alamatnya sebelum login.",
 				sender: "Tata Usaha Sekolah",
-				address: "office@smaharapanbangsa-sch.com",
+				address: "smaharapanbangsa.sch-id.com",
 				subject: "Portal siswa kita sudah pindah",
 				body: [
 					"Yth. Siswa/Siswi,",
-					"Kami telah pindah ke portal siswa yang baru. Silakan login sebelum hari Jumat agar aksesmu tetap aktif:",
-					"smaharapanbangsa-sch.com/login",
+					"Kami telah pindah ke portal siswa yang baru. Silakan login saat ada waktu luang agar aksesmu tetap aktif:",
+					"smaharapanbangsa.sch-id.com/login",
 					"Terima kasih,",
 					"Tata Usaha Sekolah"
 				]
@@ -162,13 +160,13 @@ export const scenarios = [
 				"debrief-incorrect": "Being careful is good, but this one was safe. You requested it, and both the sender and link matched the app's real website.",
 
 				sender: "BelajarKu",
-				address: "no-reply@belajarku.id",
+				address: "no-reply@mail.belajarku.id",
 				subject: "Reset your password",
 				body: [
 					"Hi,",
-					"We received a request to reset the password for your BelajarKu account. Use this link within 30 minutes:",
+					"We received a request to reset the password for your BelajarKu account. Use this link within 10 minutes:",
 					"belajarku.id/reset-password",
-					"If you didn't ask for this, you can ignore this email. Your password won't change.",
+					"If you didn't ask for this, secure your account immediately. Your password won't change.",
 					"BelajarKu Team"
 				]
 			},
@@ -192,13 +190,13 @@ export const scenarios = [
 				"debrief-correct": "Penilaianmu tepat! Kamu yang meminta email ini, dan pengirimnya alamat asli aplikasi.",
 				"debrief-incorrect": "Berhati-hati itu bagus, tapi yang ini aman. Kamu yang memintanya, dan pengirim serta tautannya cocok dengan situs asli aplikasi.",
 				sender: "BelajarKu",
-				address: "no-reply@belajarku.id",
+				address: "no-reply@mail.belajarku.id",
 				subject: "Atur ulang kata sandimu",
 				body: [
 					"Halo,",
-					"Kami menerima permintaan untuk mengatur ulang kata sandi akun BelajarKu kamu. Gunakan tautan ini dalam 30 menit:",
+					"Kami menerima permintaan untuk mengatur ulang kata sandi akun BelajarKu kamu. Gunakan tautan ini dalam 10 menit:",
 					"belajarku.id/reset-password",
-					"Kalau kamu tidak memintanya, abaikan saja email ini. Kata sandimu tidak akan berubah.",
+					"Kalau kamu tidak memintanya, amankan akun anda sekarang. Kata sandimu tidak akan berubah.",
 					"Tim BelajarKu"
 				]
 			}
@@ -295,7 +293,7 @@ export const scenarios = [
 				"debrief-correct": "Sharp eyes! Someone had stuck their own QR code over the café's real one, so your money would have gone to them.",
 				"debrief-incorrect": "This one is easy to miss. Someone had stuck their own QR code over the café's real one. Always read the merchant name before you pay.",
 
-				merchant: "Sunny Market",
+				merchant: "Greeen Caffe",
 				avatar: "B",
 				"merchant-id": "ACC10XXXXXXXXXXX",
 				qrSeed: 10100,
@@ -326,7 +324,7 @@ export const scenarios = [
 				},
 				"debrief-correct": "Matamu tajam! Ada orang yang menempel kode QR-nya di atas kode asli warung, jadi uangmu akan masuk ke dia.",
 				"debrief-incorrect": "Yang ini gampang terlewat. Ada orang yang menempel kode QR-nya di atas kode asli warung. Selalu baca nama merchant sebelum membayar.",
-				merchant: "Berkah Jaya Store",
+				merchant: "Warung Ibu Sary",
 				avatar: "B",
 				"merchant-id": "ID10XXXXXXXXXXX",
 				qrSeed: 10100,
@@ -374,9 +372,9 @@ export const scenarios = [
 					"Hii, I finally finished our project",
 					{
 						type: "document",
-						name: "FINISHED-PROJECT.pdf",
+						name: "FINISHED-PROJECT.pdf.scr",
 						size: "4 MB",
-						filetype: "EXE",
+						filetype: "SCR",
 						caption: "Here's the final version"
 					},
 					"Open it on your laptop, it doesn't work on phones",
@@ -409,9 +407,9 @@ export const scenarios = [
 				"Hai, akhirnya tugas kita selesai juga",
 				{
 					type: "document",
-					name: "FINISHED-PROJECT.pdf",
+					name: "FINISHED-PROJECT.pdf.scr",
 					size: "4 MB",
-					filetype: "EXE",
+					filetype: "SCR",
 					caption: "Ini versi finalnya"
 				},
 				"Bukanya di laptop ya, di HP nggak bisa",
@@ -451,8 +449,9 @@ export const scenarios = [
 
 				heading: "",
 				networks: [
-					{ name: "FREE WIFI 5G CAFE", signal: "Strong", secured: false },
-					{ name: "Kopi Senja", signal: "Good", secured: true }
+					{ name: "Kopi Senja 5G Free", signal: "Strong", secured: false },
+					{ name: "Kopi Senja", signal: "Good", secured: true },
+					{ name: "Kopi Senja Guest", signal: "Good", secured: true}
 				]
 			},
 			id: {
@@ -477,8 +476,9 @@ export const scenarios = [
 				"debrief-incorrect": "Kelihatannya praktis, tapi ini bukan Wi-Fi kafe. Bisa saja orang lain yang mengelolanya, jadi tanyakan jaringan yang benar ke pegawai.",
 				heading: "",
 				networks: [
-					{ name: "FREE WIFI 5G CAFE", signal: "Kuat", secured: false },
-					{ name: "Kopi Senja", signal: "Baik", secured: true }
+					{ name: "Kopi Senja 5G Gratis", signal: "Kuat", secured: false },
+					{ name: "Kopi Senja", signal: "Baik", secured: true },
+					{ name: "Kopi Senja Tamu", signal: "Baik", secured: true}
 				]
 			}
 		}
@@ -515,7 +515,8 @@ export const scenarios = [
 				avatar: "C",
 				messages: [
 					"Hii, thanks for saving me at lunch today!",
-					"I want to pay you back the $25.00. What's your payment handle or account number, and which app or bank?"
+					"I want to pay you back the $25.00. What's your payment handle or account number, and which app or bank?",
+					"Can you send your account number now? I want to transfer before I forget 😭 It's for the fried rice!"
 				]
 			},
 			id: {
@@ -541,7 +542,8 @@ export const scenarios = [
 				avatar: "C",
 				messages: [
 					"Haii, makasih ya udah nyelamatin aku pas makan siang tadi!",
-					"Aku mau ganti yang Rp25.000. Nomor rekeningmu berapa, bank apa?"
+					"Aku mau ganti yang Rp25.000. Nomor rekeningmu berapa, bank apa?",
+					"Bisa tolong kirim sekarang ga? Mau kirim sebelum saya lupa 😭 Untuk nasi goreng tadi!"
 				]
 			}
 		}

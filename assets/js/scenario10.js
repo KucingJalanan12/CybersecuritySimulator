@@ -1,7 +1,7 @@
 (function () {
   const openButtons = document.querySelectorAll(".scenario10-report-target, .scenario10-report");
   if (!openButtons.length) return;
-  const panels = document.querySelectorAll(".home-edge-panel");
+  const panels = document.querySelectorAll(".home-edge-panel, .scenario-grid-ad");
   const currentId = window.location.pathname.includes("/id/")
     ? "id"
     : "en";
