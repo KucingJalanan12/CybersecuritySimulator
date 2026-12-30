@@ -6,7 +6,7 @@ export const scenarios = [
 		content: {
 			en: {
 				title: "Package Delivery",
-				setup: "Three days ago you ordered a phone case from an online shop and paid for it in the app. This morning the app shows it's out for delivery with a courier named Budi. Around noon, a number you haven't saved messages you. Your house has a green gate.",
+				setup: "Three days ago you ordered a phone case from an online shop with cash on delivery, meaning you pay when the package arrives. This morning the app shows it's out for delivery with a courier named Budi. Around noon, a number you haven't saved messages you. Your house has a green gate.",
 				prompt: "Review the WhatsApp message alongside your order details. Decide whether the sender should be trusted and what you would do next.",
 				redFlags: [
 					"You're expecting this package today.",
@@ -36,7 +36,7 @@ export const scenarios = [
 			},
 			id: {
 				title: "Pengantaran Paket",
-				setup: "Tiga hari lalu kamu memesan casing HP dari toko online, dan sudah bayar lewat aplikasi. Pagi ini, aplikasi menunjukkan paketmu sedang diantar oleh kurir bernama Budi. Sekitar tengah hari, ada pesan dari nomor yang belum disimpan. Rumahmu berpagar hijau.",
+				setup: "Tiga hari lalu kamu memesan casing HP dari toko online dengan COD (cash on delivery), artinya kamu membayar saat paket tiba. Pagi ini, aplikasi menunjukkan paketmu sedang diantar oleh kurir bernama Budi. Sekitar tengah hari, ada pesan dari nomor yang belum disimpan. Rumahmu berpagar hijau.",
 				prompt: "Baca pesan WhatsApp ini dan bandingkan dengan detail pesanan. Tentukan apakah pengirimnya bisa dipercaya dan apa yang akan dilakukan selanjutnya.",
 				redFlags: [
 					"Kamu memang sedang menunggu paket hari ini.",
