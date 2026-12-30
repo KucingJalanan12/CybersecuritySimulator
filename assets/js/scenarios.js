@@ -69,10 +69,10 @@ export const scenarios = [
 		content: {
 			en: {
 				title: "E-Mail from the School",
-				setup: "It's the second week of the school holiday, and teachers are slow to reply. You use the school portal to check grades and announcements at smaharapanbangsa.sch.id. While scrolling through your phone, you get an email from School Administration.",
+				setup: "It's the second week of the school holiday, and teachers are slow to reply. You use the school portal to check grades and announcements at northwood.edu. While scrolling through your phone, you get an email from School Administration.",
 				prompt: "Review the email alongside what you know about your school. Decide whether it should be trusted and what you would do next.",
 				redFlags: [
-					"The address ends in -sch.com, not the school's real .sch.id.",
+					"The address is northwood-school-edu.com, not the school's real northwood.edu.",
 					"\"Log in by Friday or lose access\" rushes you into acting before checking.",
 					"The link asks for your password on a website you don't know."
 				],
@@ -90,12 +90,12 @@ export const scenarios = [
 				"debrief-incorrect": "This one looked official, but it wasn't from your school. The link leads to a lookalike website made to steal your password. Always check the address before you log in.",
 
 				sender: "School Administration",
-				address: "office@smaharapanbangsa-sch.com",
+				address: "office@northwood-school-edu.com",
 				subject: "Our student portal has moved",
 				body: [
 					"Dear student,",
 					"We have moved to a new student portal. Please log in before Friday to keep your access:",
-					"smaharapanbangsa-sch.com/login",
+					"northwood-school-edu.com/login",
 					"Thank you,",
 					"School Administration"
 				]
@@ -210,8 +210,8 @@ export const scenarios = [
 		isScam: true,
 		content: {
 			en: {
-				title: "Driver Chat",
-				setup: "It's 8:30 PM and you're waiting at the station's south entrance. Your app shows your driver, in a blue Toyota Avanza (B 1234 XY). His car has stopped a few streets away. Then you get a WhatsApp message.",
+				title: "Ride-Booking Driver Chat",
+				setup: "It's 8:30 PM and you're waiting at the station's south entrance. Your ride app shows your driver, in a blue sedan (ABC 1234). His car has stopped a few streets away. Then you get a WhatsApp message.",
 				prompt: "Review the WhatsApp conversation alongside the official booking context. Decide whether the sender should be trusted and what you would do next.",
 				redFlags: [
 					"A driver never needs your account verification code.",
@@ -232,7 +232,7 @@ export const scenarios = [
 				sender: "Driver",
 				avatar: "D",
 				messages: [
-					"Good evening, this is your driver. Blue Avanza, B 1234 XY 🙏",
+					"Good evening, this is your driver. Blue sedan, ABC 1234 🙏",
 					"Sorry, my app is acting up and I can't see your pickup point.",
 					"You should get a 6-digit code by SMS. Can you send it to me so I can reload your booking? I'm nearly at the south entrance."
 				]
@@ -272,11 +272,11 @@ export const scenarios = [
 		isScam: true,
 		content: {
 			en: {
-				title: "Paying with QRIS",
-				setup: "It's lunchtime and you've just finished a meal at Warung Bu Sari, a small food stall near your school. The owner is busy serving a long line of customers. You scan the QRIS code taped to the counter, and this screen appears.",
+				title: "Paying with a QR Code",
+				setup: "It's lunchtime and you've just finished a meal at Green Café, a small café near your school. The owner is busy serving a long line of customers. You scan the QR code taped to the counter, and this screen appears.",
 				prompt: "Check the payment screen against where you are. Decide whether it's safe to pay and what you would do next.",
 				redFlags: [
-					"The merchant name doesn't match the stall you're paying.",
+					"The merchant name doesn't match the café you're paying.",
 					"Anyone can stick their own QR code over the real one.",
 					"\"Secure payment\" on screen doesn't prove the money goes to the right person."
 				],
@@ -292,14 +292,14 @@ export const scenarios = [
 				},
 				correctReasoning: [],
 				misconceptions: [],
-				"debrief-correct": "Sharp eyes! Someone had stuck their own QR code over the stall's real one, so your money would have gone to them.",
-				"debrief-incorrect": "This one is easy to miss. Someone had stuck their own QR code over the stall's real one. Always read the merchant name before you pay.",
+				"debrief-correct": "Sharp eyes! Someone had stuck their own QR code over the café's real one, so your money would have gone to them.",
+				"debrief-incorrect": "This one is easy to miss. Someone had stuck their own QR code over the café's real one. Always read the merchant name before you pay.",
 
-				merchant: "Berkah Jaya Store",
+				merchant: "Sunny Market",
 				avatar: "B",
-				"merchant-id": "ID10XXXXXXXXXXX",
+				"merchant-id": "ACC10XXXXXXXXXXX",
 				qrSeed: 10100,
-				amount: "Rp26.000",
+				amount: "$26.00",
 				"amount-label": "",
 				status: "",
 				note: "",
@@ -490,32 +490,32 @@ export const scenarios = [
 		content: {
 			en: {
 				title: "Paying You Back",
-				setup: "At lunch today, your classmate Charissa forgot her wallet, so you paid Rp25.000 for her meal. She promised to pay you back tonight. Her number is saved in your contacts, and you've been chatting there all year. After school, she messages you.",
+				setup: "At lunch today, your classmate Charissa forgot her wallet, so you paid $25.00 for her meal. She promised to pay you back tonight. Her number is saved in your contacts, and you've been chatting there all year. After school, she messages you.",
 				prompt: "Review the WhatsApp conversation alongside what happened at lunch. Decide whether it's safe to reply with what she asks for.",
 				redFlags: [
 					"The message comes from Charissa's saved number, in your usual chat.",
 					"It matches something that really happened at lunch.",
-					"An account number is for receiving money. She isn't asking for a PIN, password or code."
+					"A payment handle or account number is used to receive money. She isn't asking for a PIN, password or code."
 				],
 
 				safeActions: [
-					"Send your account number, then check in your banking app that the money arrived.",
+					"Send your payment handle or account number, then check in your banking app that the money arrived.",
 					"Never share your PIN, password or SMS code, even with friends."
 				],
 				whyDidThisWork: {
 					summary: "Why might this look suspicious?",
-					text: "It's about money and bank details, so it can feel risky. But sharing an account number to get paid is normal. If something didn't match, like a new number or a story you don't remember, check with her first."
+					text: "It's about money and payment details, so it can feel risky. But sharing a payment handle or account number to get paid is normal. If something didn't match, like a new number or a story you don't remember, check with her first."
 				},
 				correctReasoning: [],
 				misconceptions: [],
-				"debrief-correct": "Well judged! You knew the sender and the reason, and an account number is fine to share here.",
-				"debrief-incorrect": "Being careful is good, but this one was safe. It was Charissa's usual number, the lunch really happened, and she only needed your account number to pay you.",
+				"debrief-correct": "Well judged! You knew the sender and the reason, and a payment handle or account number is fine to share here.",
+				"debrief-incorrect": "Being careful is good, but this one was safe. It was Charissa's usual number, the lunch really happened, and she only needed your payment handle or account number to pay you.",
 
 				sender: "issa",
 				avatar: "C",
 				messages: [
 					"Hii, thanks for saving me at lunch today!",
-					"I want to pay you back the Rp25.000. What's your account number and which bank?"
+					"I want to pay you back the $25.00. What's your payment handle or account number, and which app or bank?"
 				]
 			},
 			id: {

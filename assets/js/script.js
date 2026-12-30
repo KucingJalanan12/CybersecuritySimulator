@@ -268,11 +268,11 @@ window.updateScenarioProgress = updateScenarioProgress;
 window.updateCurrentScore = updateCurrentScore;
 
 const scenariosEn = [
-  { id: 1, title: "Driver Chat"},
+  { id: 1, title: "Ride-Booking Driver Chat"},
   { id: 2, title: "E-mail from School"},
   { id: 3, title: "Password Reset"},
   { id: 4, title: "Package Delivery"},
-  { id: 5, title: "Paying with QRIS"},
+  { id: 5, title: "Paying with a QR Code"},
   { id: 6, title: "Document Message on WhatsApp"},
   { id: 7, title: "Free Cafe Wi-Fi"},
   { id: 8, title: "A Friend's Payment"},
