@@ -119,7 +119,9 @@
   }
 
   function maybeShowScenario9() {
-    if (completedCount() >= 1) {
+    const done = window.getScenarioProgress()
+      .find((item) => item.id === 9)?.completed;
+    if (!done && completedCount() >= 1) {
       showOverlay();
     }
   }

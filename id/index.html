@@ -43,15 +43,32 @@
 		<main class="app-container">
 			<section class="card view active">
 				<div class="badge">🛡️ Simulasi Keamanan Siber KucingJalanan</div>
-				<h1>Seberapa Kemampuan Kamu Menghindari Penipuan Online?</h1>
+				<h1>Seberapa Baik Kemampuan Kamu Menghindari Penipuan Online?</h1>
 				<p class="subtitle">
 					Uji kemampuanmu menghadapi 10 situasi digital sehari-hari, dari chat WhatsApp, QRIS, hingga email mencurigakan.
 				</p>
-				<label class="consent-label">
-					<input type="checkbox" id="data-consent" />
-					Opsional: bagikan penilaian diri dan skor. Nama dan email tidak dicatat. Data tidak
-					bisa dihapus setelah dikirim.
-				</label>
+				<aside class="simulation-notice" aria-label="Informasi simulasi">
+					<strong>Simulasi ini mungkin terasa mendesak atau nyata</strong>
+					<p>
+						Skenario 9 dan 10 menggunakan pop-up dan iklan tiruan. Semuanya adalah bagian dari permainan: tidak ada verifikasi, unduhan, atau pengiriman data sungguhan. Kamu boleh berhenti kapan saja.
+					</p>
+				</aside>
+				<fieldset class="consent-choice" aria-describedby="consent-description">
+					<legend>Bagikan penilaian dan skor kamu?</legend>
+					<p id="consent-description">
+						Nama dan email tidak dicatat. Data tidak bisa dihapus setelah dikirim.
+					</p>
+					<div class="consent-options">
+						<label class="consent-option">
+							<input type="radio" name="data-consent" value="yes" />
+							<span>Ya, bagikan</span>
+						</label>
+						<label class="consent-option">
+							<input type="radio" name="data-consent" value="no" />
+							<span>Tidak</span>
+						</label>
+					</div>
+				</fieldset>
 				<button id="btn-start" class="btn-primary">Mulai Simulasi →</button>
 				<button id="lang-change" class="btn-language">Bahasa Inggris</button>
 			</section>

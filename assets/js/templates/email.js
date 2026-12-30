@@ -64,7 +64,9 @@ export function renderEmail(container, content = {}) {
 		const metadata = document.createElement("small");
 		metadata.textContent = typeof attachment === "object" && attachment.size
 			? `${extension} · ${attachment.size}`
-			: `${extension} attachment`;
+			: currentLanguage === "id"
+				? `${extension} lampiran`
+				: `${extension} attachment`;
 		details.appendChild(metadata);
 		element.appendChild(details);
 		attachments.appendChild(element);

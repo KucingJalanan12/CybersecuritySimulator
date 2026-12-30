@@ -109,3 +109,7 @@
   outline: 3px solid #aeb8dd;
   outline-offset: 3px;
 }
+
+@media (max-width: 639px) {
+  .scenario9-close { top: -36px; right: 0; }
+}

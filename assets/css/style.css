@@ -159,30 +159,94 @@ h2 {
   margin-bottom: 1.75rem;
 }
 
-.consent-checkbox {
-  display: block;
-  margin: 0 auto 1.75rem;
-}
-
-.consent-label {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  margin: 0 0 1.5rem;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.5;
+.simulation-notice {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 38%, var(--grey-border));
+  border-left: 4px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 7%, var(--card-bg));
   text-align: left;
-  cursor: pointer;
 }
 
-.consent-label input[type="checkbox"] {
-  width: 1.1rem;
-  height: 1.1rem;
-  flex: 0 0 auto;
-  margin: 0.2rem 0 0;
+.simulation-notice strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+  font-size: 0.92rem;
+}
+
+.simulation-notice p {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.consent-choice {
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--grey-border);
+  background: var(--grey-background);
+  text-align: left;
+}
+
+.consent-choice legend {
+  padding: 0 0.35rem;
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.consent-choice p {
+  margin: 0 0 0.85rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.consent-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.consent-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  gap: 0.55rem;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid var(--grey-border);
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.consent-option:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.consent-option:has(input:checked) {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, var(--card-bg));
+}
+
+.consent-option input[type="radio"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
   accent-color: var(--primary);
   cursor: pointer;
+}
+
+.consent-option:focus-within {
+  outline: 3px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  outline-offset: 2px;
 }
 
 /* Keep the card's lead copy left-aligned while centered items remain centered. */

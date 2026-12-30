@@ -147,29 +147,82 @@ if (!scenario) {
 		pageLanguage === "id" ? "Skenario tidak ditemukan." : "Scenario not found.";
 	decision.hidden = true;
 } else {
-	scenarioTitle.textContent = scenario.content.en.title;
 	const currentLanguage = window.location.pathname.includes("/en/")
 		? "en"
 		: "id";
-	const localizedContent = scenario.content[currentLanguage] || scenario.content.en;
-	scenarioSetup.textContent = localizedContent.setup || scenario.setup || "";
-	scenarioPrompt.textContent = localizedContent.prompt || scenario.prompt || "";
+	const englishContent = scenario.content.en || {};
+	const languageContent = scenario.content[currentLanguage] || {};
+	const localizedContent = { ...englishContent, ...languageContent };
+
+	Object.keys(englishContent).forEach((key) => {
+		const englishValue = englishContent[key];
+		const localizedValue = languageContent[key];
+
+		if (Array.isArray(englishValue)) {
+			localizedContent[key] =
+				Array.isArray(localizedValue) && localizedValue.length
+					? localizedValue
+					: englishValue;
+		} else if (
+			typeof englishValue === "object" &&
+			englishValue !== null &&
+			!Array.isArray(englishValue)
+		) {
+			const mergedObject = { ...englishValue, ...(
+				typeof localizedValue === "object" && localizedValue !== null
+					? localizedValue
+					: {}
+			) };
+			Object.keys(englishValue).forEach((nestedKey) => {
+				if (
+					(typeof mergedObject[nestedKey] !== "string" ||
+						!mergedObject[nestedKey].trim()) &&
+					englishValue[nestedKey] != null
+				) {
+					mergedObject[nestedKey] = englishValue[nestedKey];
+				}
+			});
+			localizedContent[key] = mergedObject;
+		} else if (
+			typeof englishValue === "string" &&
+			(typeof localizedValue !== "string" || !localizedValue.trim())
+		) {
+			localizedContent[key] = englishValue;
+		} else if (
+			typeof englishValue === "number" &&
+			(typeof localizedValue !== "number" || !Number.isFinite(localizedValue))
+		) {
+			localizedContent[key] = englishValue;
+		} else if (
+			typeof englishValue === "boolean" &&
+			typeof localizedValue !== "boolean"
+		) {
+			localizedContent[key] = englishValue;
+		}
+	});
+
+	scenarioTitle.textContent =
+		localizedContent.title || englishContent.title || "";
+	scenarioSetup.textContent =
+		localizedContent.setup || englishContent.setup || "";
+	scenarioPrompt.textContent =
+		localizedContent.prompt || englishContent.prompt || "";
 	loadTemplate(scenario.template)
 		.then(() => {
 			if (!scenario.template) return;
 			if (scenario.template === "email") {
-				renderEmail(templateContainer, scenario.content.en);
+				renderEmail(templateContainer, localizedContent);
 				return;
 			}
 			else if (scenario.template === "qris") {
-				renderQris(templateContainer, scenario.content.en);
+				renderQris(templateContainer, localizedContent);
 				return;
 			}
 			else if (scenario.template === "wifi") {
-				renderWifi(templateContainer, scenario.content.en);
+				renderWifi(templateContainer, localizedContent);
 				return;
 			}
-			renderWhatsApp(templateContainer, scenario.content.en);
+			renderWhatsApp(templateContainer, localizedContent);
 		})
 		.catch((error) => {
 			templateContainer.textContent = error.message;

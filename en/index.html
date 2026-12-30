@@ -47,11 +47,28 @@
 				<p class="subtitle">
 					Test your ability with 10 day-to-day situations, from WhatsApp chats, QRIS, to suspicious e-mails.
 				</p>
-				<label class="consent-label">
-					<input type="checkbox" id="data-consent" />
-					Optional: share my self-rating and actual score. No name or email is recorded. 
-					It can't be removed after sending.
-				</label>
+				<aside class="simulation-notice" aria-label="Simulation information">
+					<strong>This simulation may feel urgent or realistic</strong>
+					<p>
+						Scenarios 9 and 10 use simulated pop-ups and ads. They are all part of the game: no real verification, downloads, or data submissions take place. You may stop at any time.
+					</p>
+				</aside>
+				<fieldset class="consent-choice" aria-describedby="consent-description">
+					<legend>Share your self-rating and score?</legend>
+					<p id="consent-description">
+						No name or email is recorded. Data can't be removed after sending.
+					</p>
+					<div class="consent-options">
+						<label class="consent-option">
+							<input type="radio" name="data-consent" value="yes" />
+							<span>Yes, share</span>
+						</label>
+						<label class="consent-option">
+							<input type="radio" name="data-consent" value="no" />
+							<span>No</span>
+						</label>
+					</div>
+				</fieldset>
 				<button id="btn-start" class="btn-primary">Start Simulation →</button>
 				<button id="lang-change" class="btn-language">Bahasa Indonesia</button>
 			</section>

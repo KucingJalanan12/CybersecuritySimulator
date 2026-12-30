@@ -35,22 +35,30 @@ export const scenarios = [
 				]
 			},
 			id: {
-				title: "",
-				setup: "",
-				prompt: "",
-				redFlags: [],
-
-				safeActions: [],
+				title: "Pengantaran Paket",
+				setup: "Tiga hari lalu kamu memesan casing HP dari toko online, dan sudah bayar lewat aplikasi. Pagi ini, aplikasi menunjukkan paketmu sedang diantar oleh kurir bernama Budi. Sekitar tengah hari, ada pesan dari nomor yang belum disimpan. Rumahmu berpagar hijau.",
+				prompt: "Baca pesan WhatsApp ini dan bandingkan dengan detail pesanan. Tentukan apakah pengirimnya bisa dipercaya dan apa yang akan dilakukan selanjutnya.",
+				redFlags: [
+					"Kamu memang sedang menunggu paket hari ini.",
+					"Nama kurirnya sama dengan yang tertera di aplikasi.",
+					"Dia tidak meminta uang, kode, tautan, atau file lain."
+				],
+				safeActions: [
+					"Temui kurirnya atau beri tahu di mana paketnya bisa ditinggal, lalu konfirmasi di aplikasi.",
+					"Kalau kurir meminta bayaran tambahan, kode, atau menyuruh pasang aplikasi, berhenti dan tanyakan ke tokonya."
+				],
 				whyDidThisWork: {
-					summary: "",
-					text: ""
+					"summary": "Kenapa ini bisa terlihat mencurigakan?",
+					"text": "Pesannya dari nomor tak dikenal, dan ada penipu yang pura-pura jadi kurir. Di sini, detailnya cocok dengan pesanan dan tidak ada permintaan yang berisiko."
 				},
-				"debrief-correct": "",
-				"debrief-incorrect": "",
-
-				sender: "",
-				avatar: "",
-				messages: []
+				"debrief-correct": "Benar! Ini cocok dengan pesanan yang ditunggu, dan kurir hanya perlu menyerahkannya.",
+				"debrief-incorrect": "Berhati-hati itu bagus, tapi yang ini aman. Kamu memang menunggu paket, nama kurirnya cocok, dan tidak ada permintaan yang berisiko.",
+				sender: "+62 8XX-XXXX-XXXX",
+				avatar: "?",
+				messages: [
+					"Selamat siang, saya Budi, kurir yang antar paketnya 📦",
+					"Saya sudah di depan rumah pagar hijau. Betul yang ini Kak, atau saya titip ke tetangga?"
+				]
 			}
 		}
 	},
@@ -93,23 +101,35 @@ export const scenarios = [
 				]
 			},
 			id: {
-				title: "",
-				setup: "",
-				prompt: "",
-				redFlags: [],
-
-				safeActions: [],
+				title: "Email dari Sekolah",
+				setup: "Ini minggu kedua libur sekolah, dan guru-guru lambat membalas pesan. Kamu biasa memakai portal sekolah di smaharapanbangsa.sch.id untuk melihat nilai dan pengumuman. Saat sedang main HP, masuk email dari Tata Usaha Sekolah.",
+				prompt: "Baca email ini dan bandingkan dengan yang kamu tahu tentang sekolahmu. Tentukan apakah email ini bisa dipercaya dan apa yang akan kamu lakukan selanjutnya.",
+				redFlags: [
+					"Alamatnya berakhiran -sch.com, bukan .sch.id milik sekolah yang asli.",
+					"\"Login sebelum Jumat atau kehilangan akses\" membuatmu terburu-buru sebelum mengecek.",
+					"Tautannya meminta kata sandimu di situs yang tidak kamu kenal."
+				],
+				safeActions: [
+					"Jangan klik tautannya. Ketik sendiri alamat asli sekolah dan cari pengumumannya.",
+					"Tidak ada? Cek media sosial resmi sekolah atau tanya di grup kelas.",
+					"Sudah login lewat tautan itu? Segera ganti kata sandimu dan beri tahu pihak sekolah."
+				],
 				whyDidThisWork: {
-					summary: "",
-					text: ""
+					"summary": "Kenapa cara ini berhasil?",
+					"text": "Email itu seolah-olah dari sekolahmu, dan siswa terbiasa mengikuti apa kata sekolah. Email itu juga datang saat libur, ketika lebih sulit bertanya ke guru sebelum tenggat."
 				},
-				"debrief-correct": "",
-				"debrief-incorrect": "",
-
-				sender: "",
-				address: "",
-				subject: "",
-				body: []
+				"debrief-correct": "Teliti sekali! Email ini bukan dari sekolahmu. Tautannya menuju situs tiruan yang dibuat untuk mencuri kata sandimu.",
+				"debrief-incorrect": "Kelihatannya resmi, tapi ini bukan dari sekolahmu. Tautannya menuju situs tiruan yang dibuat untuk mencuri kata sandimu. Selalu cek alamatnya sebelum login.",
+				sender: "Tata Usaha Sekolah",
+				address: "office@smaharapanbangsa-sch.com",
+				subject: "Portal siswa kita sudah pindah",
+				body: [
+					"Yth. Siswa/Siswi,",
+					"Kami telah pindah ke portal siswa yang baru. Silakan login sebelum hari Jumat agar aksesmu tetap aktif:",
+					"smaharapanbangsa-sch.com/login",
+					"Terima kasih,",
+					"Tata Usaha Sekolah"
+				]
 			}
 		}
 	},
@@ -153,24 +173,34 @@ export const scenarios = [
 				]
 			},
 			id: {
-				title: "",
-				setup: "",
-				prompt: "",
-				redFlags: [],
-
-				safeActions: [],
+				title: "Atur Ulang Kata Sandi",
+				setup: "Kamu mau masuk ke BelajarKu, aplikasi belajar yang kamu pakai untuk mengerjakan PR, tapi kamu lupa kata sandinya. Situs aplikasinya adalah belajarku.id. Kamu menekan \"Lupa kata sandi\", dan sekitar satu menit kemudian email ini masuk.",
+				prompt: "Baca email ini dan ingat apa yang baru saja kamu lakukan. Tentukan apakah email ini bisa dipercaya dan apa yang akan kamu lakukan selanjutnya.",
+				redFlags: [
+					"Kamu sendiri yang meminta email ini, baru semenit yang lalu.",
+					"Pengirim dan tautannya sama-sama memakai belajarku.id, situs asli aplikasinya.",
+					"Email ini hanya memintamu membuat kata sandi baru, bukan mengirimkan sesuatu."
+				],
+				safeActions: [
+					"Pakai tautannya untuk membuat kata sandi baru yang kuat.",
+					"Kalau ada email atur ulang yang tidak kamu minta, jangan diklik. Cek akunmu lewat aplikasi."
+				],
 				whyDidThisWork: {
-					summary: "",
-					text: ""
+					"summary": "Kenapa ini bisa terlihat mencurigakan?",
+					"text": "Ada tautan dan batas waktu, yang juga sering dipakai penipu. Bedanya, kamu sendiri yang memulainya, dan alamatnya asli."
 				},
-				"debrief-correct": "",
-				"debrief-incorrect": "",
-
-				sender: "",
-				address: "",
-				subject: "",
-				body: "",
-				attachments: []
+				"debrief-correct": "Penilaianmu tepat! Kamu yang meminta email ini, dan pengirimnya alamat asli aplikasi.",
+				"debrief-incorrect": "Berhati-hati itu bagus, tapi yang ini aman. Kamu yang memintanya, dan pengirim serta tautannya cocok dengan situs asli aplikasi.",
+				sender: "BelajarKu",
+				address: "no-reply@belajarku.id",
+				subject: "Atur ulang kata sandimu",
+				body: [
+					"Halo,",
+					"Kami menerima permintaan untuk mengatur ulang kata sandi akun BelajarKu kamu. Gunakan tautan ini dalam 30 menit:",
+					"belajarku.id/reset-password",
+					"Kalau kamu tidak memintanya, abaikan saja email ini. Kata sandimu tidak akan berubah.",
+					"Tim BelajarKu"
+				]
 			}
 		}
 	},
@@ -208,22 +238,31 @@ export const scenarios = [
 				]
 			},
 			id: {
-				title: "",
-				setup: "",
-				prompt: "",
-				redFlags: [],
-
-				safeActions: [],
+				title: "Chat dari Driver",
+				setup: "Pukul 20.30, kamu sedang menunggu di pintu selatan stasiun. Aplikasimu menunjukkan driver dengan Toyota Avanza biru (B 1234 XY). Mobilnya berhenti beberapa jalan dari tempatmu. Lalu masuk pesan WhatsApp.",
+				prompt: "Baca percakapan WhatsApp ini dan bandingkan dengan informasi pemesanan resmimu. Tentukan apakah pengirimnya bisa dipercaya dan apa yang akan kamu lakukan selanjutnya.",
+				redFlags: [
+					"Driver tidak pernah butuh kode verifikasi akunmu.",
+					"Data mobil yang benar bukan bukti bahwa permintaannya aman.",
+					"Mobil yang berhenti dan waktu yang mepet mendorongmu untuk cepat membalas."
+				],
+				safeActions: [
+					"Jangan kirim kodenya. Batalkan pesanan dan laporkan driver lewat aplikasi.",
+					"Sudah terlanjur kirim? Amankan akunmu dan cek apakah ada perjalanan atau tagihan yang tidak kamu kenal."
+				],
 				whyDidThisWork: {
-					summary: "Mengapa ini berhasil?",
-					text: "Penipu menciptakan masalah kecil yang mendesak dan menawarkan cara cepat untuk memperbaikinya. Saat menunggu kendaraan, Anda ingin membantu, sehingga bertindak sebelum berpikir. Berhentilah sejenak dan tanyakan: mengapa mereka membutuhkan ini dari saya?"
+					"summary": "Kenapa cara ini berhasil?",
+					"text": "Penipu membuat masalah kecil yang mendesak, lalu menawarkan cara cepat untuk menyelesaikannya. Saat menunggu jemputan, kamu ingin membantu, jadi kamu bertindak sebelum berpikir. Berhenti sebentar dan tanyakan: kenapa dia butuh ini dariku?"
 				},
-				"debrief-correct": "",
-				"debrief-incorrect": "",
-
-				sender: "",
-				avatar: "",
-				messages: []
+				"debrief-correct": "Jeli! Ini memang driver aslimu yang pura-pura tidak bisa menemukanmu. Dengan nomor HP-mu dan kode itu, dia bisa masuk ke akunmu. Data mobil yang benar tidak pernah membuktikan bahwa permintaannya aman.",
+				"debrief-incorrect": "Yang ini memang menjebak. Ini driver aslimu yang pura-pura tidak bisa menemukanmu. Dengan nomor HP-mu dan kode itu, dia bisa masuk ke akunmu. Data mobil yang benar tidak membuat permintaannya aman, jadi jangan pernah bagikan kode verifikasi.",
+				sender: "Driver",
+				avatar: "D",
+				messages: [
+					"Selamat malam, saya drivernya. Avanza biru, B 1234 XY 🙏",
+					"Maaf, aplikasi saya lagi error, titik jemputnya tidak kelihatan.",
+					"Nanti ada kode 6 angka masuk lewat SMS. Boleh kirim ke saya biar pesanannya bisa saya muat ulang? Saya sudah dekat pintu selatan."
+				]
 			}
 		}
 	},
@@ -268,29 +307,35 @@ export const scenarios = [
 				"qr-code": "B"
 			},
 			id: {
-				title: "",
-				setup: "",
-				prompt: "",
-				redFlags: [],
-
-				safeActions: [],
+				title: "Bayar Pakai QRIS",
+				setup: "Jam makan siang, kamu baru selesai makan di Warung Bu Sari, warung kecil dekat sekolahmu. Pemiliknya sedang sibuk melayani antrean panjang. Kamu memindai kode QRIS yang ditempel di meja kasir, lalu muncul layar ini.",
+				prompt: "Cocokkan layar pembayaran ini dengan tempatmu berada. Tentukan apakah aman untuk membayar dan apa yang akan kamu lakukan selanjutnya.",
+				redFlags: [
+					"Nama merchant tidak cocok dengan warung yang kamu bayar.",
+					"Siapa saja bisa menempel kode QR miliknya di atas kode yang asli.",
+					"Tulisan \"Secure payment\" di layar tidak membuktikan uangmu sampai ke orang yang benar."
+				],
+				safeActions: [
+					"Jangan bayar dulu. Tunjukkan nama merchant ke pemilik warung dan tanyakan apakah itu miliknya.",
+					"Kalau bukan, minta pemiliknya mengecek kode QR-nya, dan bayar dengan cara lain.",
+					"Sudah terlanjur bayar? Simpan bukti transaksi, beri tahu pemilik warung, dan hubungi bank atau e-wallet kamu."
+				],
 				whyDidThisWork: {
-					summary: "",
-					text: ""
+					"summary": "Kenapa cara ini berhasil?",
+					"text": "Di mata kita, semua kode QR terlihat sama, siapa pun pemiliknya. Saat ada antrean di belakangmu, gampang sekali memindai dan membayar tanpa membaca namanya."
 				},
-				"debrief-correct": "",
-				"debrief-incorrect": "",
-
-				merchant: "",
-				avatar: "",
-				"merchant-id": "",
-				qrSeed: "",
-				amount: "",
-				"amount-label": "",
-				status: "",
+				"debrief-correct": "Matamu tajam! Ada orang yang menempel kode QR-nya di atas kode asli warung, jadi uangmu akan masuk ke dia.",
+				"debrief-incorrect": "Yang ini gampang terlewat. Ada orang yang menempel kode QR-nya di atas kode asli warung. Selalu baca nama merchant sebelum membayar.",
+				merchant: "Berkah Jaya Store",
+				avatar: "B",
+				"merchant-id": "ID10XXXXXXXXXXX",
+				qrSeed: 10100,
+				amount: "Rp26.000",
+				"amount-label": "Jumlah",
+				status: "QR Pembayaran",
 				note: "",
-				footer: "",
-				"qr-code": ""
+				footer: "Pindai untuk Membayar",
+				"qr-code": "B"
 			}
 		}
 	},
@@ -304,7 +349,7 @@ export const scenarios = [
 				setup: "You and Muni are working on a school group project that's due this week. She's saved in your contacts, and you usually chat about your tasks there. This evening, she sends you a file.",
 				prompt: "Review the message and look closely at the file she sent. Decide whether it's safe to open and what you would do next.",
 				redFlags: [
-					"The file ends in .exe, so it's a program and not a PDF.",
+					"The name says PDF, but the file type shown is EXE, so it's a program.",
 					"You're told to open it on a computer, where the program can run.",
 					"You're asked to forward it to everyone, which would spread it further."
 				],
@@ -339,23 +384,40 @@ export const scenarios = [
 				]
 			},
 			id: {
-				title: "",
-				setup: "",
-				prompt: "",
-				redFlags: [],
-
-				safeActions: [],
-				whyDidThisWork: {
-					summary: "",
-					text: ""
+			title: "Kiriman Dokumen",
+			setup: "Kamu dan Muni sedang mengerjakan tugas kelompok yang harus dikumpulkan minggu ini. Nomornya tersimpan di kontakmu, dan kalian biasa membahas tugas di situ. Sore ini, dia mengirim sebuah file.",
+			prompt: "Baca pesannya dan perhatikan baik-baik file yang dia kirim. Tentukan apakah aman untuk dibuka dan apa yang akan kamu lakukan selanjutnya.",
+			redFlags: [
+				"Namanya PDF, tapi jenis file yang tertera adalah EXE, artinya itu sebuah program.",
+				"Kamu disuruh membukanya di komputer, tempat program itu bisa berjalan.",
+				"Kamu diminta meneruskannya ke semua orang, sehingga file itu makin menyebar."
+			],
+			safeActions: [
+				"Jangan buka atau teruskan file itu.",
+				"Telepon Muni atau tanya langsung. Bisa jadi akunnya diretas.",
+				"Sudah terlanjur dibuka? Putuskan internet, minta bantuan orang dewasa, dan ganti kata sandimu dari perangkat lain."
+			],
+			whyDidThisWork: {
+				summary: "Kenapa cara ini berhasil?",
+				text: "File itu datang dari nomor asli teman sekelompok, soal tugas yang memang kamu tunggu. Karena percaya pada pengirimnya, kamu mungkin tidak memperhatikan filenya."
+			},
+			"debrief-correct": "Hebat! Akun Muni sudah diambil alih, dan \"PDF\" itu ternyata program yang bisa merusak komputermu.",
+			"debrief-incorrect": "Yang ini licik. Akun Muni sudah diambil alih, dan \"PDF\" itu ternyata sebuah program. Cek jenis filenya, meskipun kamu percaya pengirimnya.",
+			sender: "Muni",
+			avatar: "M",
+			messages: [
+				"Hai, akhirnya tugas kita selesai juga",
+				{
+					type: "document",
+					name: "FINISHED-PROJECT.pdf",
+					size: "4 MB",
+					filetype: "EXE",
+					caption: "Ini versi finalnya"
 				},
-				"debrief-correct": "",
-				"debrief-incorrect": "",
-
-				sender: "",
-				avatar: "",
-				messages: []
-			}
+				"Bukanya di laptop ya, di HP nggak bisa",
+				"Abis itu kirim ke yang lain biar mereka cek juga"
+			]
+		}
 		}
 	},
 	{
@@ -394,21 +456,30 @@ export const scenarios = [
 				]
 			},
 			id: {
-				title: "",
-				setup: "",
-				prompt: "",
-				redFlags: [],
-
-				safeActions: [],
+				title: "Wi-Fi Gratis di Kafe",
+				setup: "Kamu ada di Kopi Senja, kafe dekat sekolahmu, untuk menyelesaikan tugas. Kasir bilang semua pelanggan boleh pakai Wi-Fi, dan kata sandinya tercetak di struk. Kamu membuka pengaturan Wi-Fi dan melihat dua jaringan.",
+				prompt: "Kamu hampir menekan jaringan pertama karena sinyalnya lebih kuat. Tentukan apakah aman untuk tersambung dan apa yang akan kamu lakukan selanjutnya.",
+				redFlags: [
+					"Kafe memberimu kata sandi, tapi jaringan ini tidak memintanya.",
+					"Siapa saja bisa menamai hotspot \"FREE WIFI\" atau meniru nama kafe.",
+					"Sinyal kuat cuma berarti jaraknya dekat, bukan berarti bisa dipercaya."
+				],
+				safeActions: [
+					"Sambungkan ke jaringan yang cocok dengan nama dan kata sandi kafe. Kalau ragu, tanya pegawainya.",
+					"Sudah terlanjur tersambung ke yang satunya? Putuskan dan lupakan jaringan itu.",
+					"Sempat mengetik kata sandi saat tersambung? Ganti lewat koneksi yang kamu percaya."
+				],
 				whyDidThisWork: {
-					summary: "",
-					text: ""
+					summary: "Kenapa cara ini berhasil?",
+					text: "Kata \"Free\", \"5G\", dan sinyal yang kuat membuatnya terlihat seperti pilihan terbaik, apalagi tidak perlu mengetik kata sandi. Tidak semua jaringan terbuka berbahaya, tapi kalau ada yang tepercaya, seperti milik kafe, pilih yang itu."
 				},
-				"debrief-correct": "",
-				"debrief-incorrect": "",
-
+				"debrief-correct": "Bagus! Wi-Fi kafe pakai kata sandi, jadi jaringan terbuka ini bukan yang mereka tawarkan.",
+				"debrief-incorrect": "Kelihatannya praktis, tapi ini bukan Wi-Fi kafe. Bisa saja orang lain yang mengelolanya, jadi tanyakan jaringan yang benar ke pegawai.",
 				heading: "",
-				networks: []
+				networks: [
+					{ name: "FREE WIFI 5G CAFE", signal: "Kuat", secured: false },
+					{ name: "Kopi Senja", signal: "Baik", secured: true }
+				]
 			}
 		}
 	},
@@ -448,22 +519,30 @@ export const scenarios = [
 				]
 			},
 			id: {
-				title: "",
-				setup: "",
-				prompt: "",
-				redFlags: [],
-
-				safeActions: [],
+				title: "Bayar Utang",
+				setup: "Waktu makan siang tadi, teman sekelasmu, Charissa, lupa bawa dompet, jadi kamu membayari makanannya Rp25.000. Dia janji akan menggantinya malam ini. Nomornya tersimpan di kontakmu, dan kalian sudah sering chat di situ sepanjang tahun. Sepulang sekolah, dia mengirim pesan.",
+				prompt: "Baca percakapan WhatsApp ini dan ingat apa yang terjadi saat makan siang. Tentukan apakah aman untuk memberikan apa yang dia minta.",
+				redFlags: [
+					"Pesannya dari nomor Charissa yang tersimpan, di chat yang biasa kalian pakai.",
+					"Isinya cocok dengan kejadian nyata saat makan siang.",
+					"Nomor rekening dipakai untuk menerima uang. Dia tidak meminta PIN, kata sandi, atau kode."
+				],
+				safeActions: [
+					"Kirim nomor rekeningmu, lalu cek di aplikasi bank apakah uangnya sudah masuk.",
+					"Jangan pernah bagikan PIN, kata sandi, atau kode SMS, bahkan ke teman."
+				],
 				whyDidThisWork: {
-					summary: "",
-					text: ""
+					summary: "Kenapa ini bisa terlihat mencurigakan?",
+					text: "Ini soal uang dan data rekening, jadi wajar terasa berisiko. Tapi memberi nomor rekening supaya dibayar itu hal biasa. Kalau ada yang tidak cocok, misalnya nomor baru atau cerita yang tidak kamu ingat, pastikan dulu ke orangnya."
 				},
-				"debrief-correct": "",
-				"debrief-incorrect": "",
-				
-				sender: "",
-				avatar: "",
-				messages: []
+				"debrief-correct": "Penilaianmu tepat! Kamu kenal pengirim dan alasannya, dan nomor rekening aman dibagikan di sini.",
+				"debrief-incorrect": "Berhati-hati itu bagus, tapi yang ini aman. Ini nomor Charissa yang biasa, makan siangnya memang terjadi, dan dia cuma butuh nomor rekeningmu untuk membayar.",
+				sender: "issa",
+				avatar: "C",
+				messages: [
+					"Haii, makasih ya udah nyelamatin aku pas makan siang tadi!",
+					"Aku mau ganti yang Rp25.000. Nomor rekeningmu berapa, bank apa?"
+				]
 			}
 		}
 	},
@@ -496,17 +575,23 @@ export const scenarios = [
 			},
 			id: {
 				title: "Verifikasi Halaman Web",
-				setup: "",
-				prompt: "",
-				redFlags: [],
-
-				safeActions: [],
+				setup: "Saat kamu memakai situs ini, tiba-tiba sebuah kotak menutupi halaman. Isinya bilang verifikasimu gagal dan memintamu menekan tombol agar bisa terus memakai situs. Padahal kamu tidak memulai verifikasi apa pun.",
+				prompt: "Ingat lagi apa yang kamu lakukan saat kotak itu muncul, dan apa yang akan kamu lakukan kalau ini terjadi di situs yang tidak kamu kenal.",
+				redFlags: [
+					"Muncul kesalahan verifikasi untuk sesuatu yang tidak pernah kamu mulai.",
+					"Halamannya ditutup supaya kamu terdorong menekan tombol.",
+					"Tidak dijelaskan siapa yang memverifikasimu, atau untuk apa."
+				],
+				safeActions: [
+					"Jangan tekan tombolnya. Di dunia nyata, tutup seluruh tab, karena tombol X palsu juga bisa jadi jebakan.",
+					"Jangan pernah ikuti pop-up yang menyuruhmu mengunduh, mengetik perintah, atau memasukkan kata sandi."
+				],
 				whyDidThisWork: {
-					summary: "",
-					text: ""
+					summary: "Kenapa cara ini berhasil?",
+					text: "Cek verifikasi sudah biasa ditemui, jadi orang mengkliknya karena kebiasaan. Saat halaman tertutup, menekan tombol terasa seperti satu-satunya jalan."
 				},
-				"debrief-correct": "",
-				"debrief-incorrect": ""
+				"debrief-correct": "Bagus! Kamu menutupnya, bukan menuruti permintaannya.",
+				"debrief-incorrect": "Tombol itulah jebakannya. Pada pop-up palsu sungguhan, menekannya bisa membawamu ke halaman atau unduhan berbahaya."
 			}
 		}
 	},
@@ -540,18 +625,24 @@ export const scenarios = [
 			},
 			id: {
 				title: "Iklan Online",
-				setup: "",
-				prompt: "",
-				redFlags: [],
-
-				safeActions: [],
+				setup: "Saat kamu menjelajahi situs ini, muncul panel di tepi halaman. Tampilannya seperti iklan biasa, masing-masing dengan tombol informasi kecil di sudutnya. Panel itu gampang tertekan, sengaja maupun tidak.",
+				prompt: "Ingat lagi bagaimana kamu menghadapi panel itu, dan bagaimana kamu akan menyikapi iklan seperti ini di situs yang tidak kamu kenal.",
+				redFlags: [
+					"Sebagian besar panel adalah tautan ke tempat yang tidak bisa kamu cek dulu.",
+					"Iklan bisa dibuat menyerupai bagian dari situs.",
+					"Iklannya menjanjikan hadiah kejutan atau menampilkan peringatan menakutkan supaya kamu mengklik."
+				],
+				safeActions: [
+					"Jangan klik iklan mencurigakan. Laporkan kalau ada cara yang tepercaya.",
+					"Sudah terlanjur diklik? Tutup tabnya, dan jangan unduh atau isi apa pun."
+				],
 				whyDidThisWork: {
-					summary: "",
-					text: ""
+					summary: "Kenapa cara ini berhasil?",
+					text: "Iklan ada di mana-mana, jadi kita berhenti memperhatikannya. Cukup satu ketukan karena penasaran atau tidak sengaja."
 				},
-				"debrief-correct": "",
+				"debrief-correct": "Mantap! Kamu melaporkan iklannya, bukan mengkliknya.",
 				"debrief-correct-ignored": "Bagus! Kamu mengabaikan iklan tersebut, alih-alih mengkliknya.",
-				"debrief-incorrect": ""
+				"debrief-incorrect": "Menekan panel dihitung sebagai mengklik iklan. Sebagian iklan mengarah ke halaman palsu atau berbahaya, jadi lihat dulu sebelum menekan."
 			}
 		}
 	}

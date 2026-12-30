@@ -13,25 +13,28 @@ const appState = {
     : 5
 };
 
-const consentCheckbox = document.getElementById("data-consent");
+const consentChoices = document.querySelectorAll('input[name="data-consent"]');
 
-if (consentCheckbox) {
+if (consentChoices.length) {
+  let savedConsent = null;
+
   try {
-    consentCheckbox.checked = localStorage.getItem("dataConsent") === "yes";
+    savedConsent = localStorage.getItem("dataConsent");
   } catch {
-    consentCheckbox.checked = false;
+    // Consent can only enable submission when browser storage is available.
   }
 
-  consentCheckbox.addEventListener("change", () => {
-    try {
-      if (consentCheckbox.checked) {
-        localStorage.setItem("dataConsent", "yes");
-      } else {
-        localStorage.removeItem("dataConsent");
+  consentChoices.forEach((choice) => {
+    choice.checked = choice.value === savedConsent;
+    choice.addEventListener("change", () => {
+      if (!choice.checked) return;
+
+      try {
+        localStorage.setItem("dataConsent", choice.value);
+      } catch {
+        // Consent can only enable submission when browser storage is available.
       }
-    } catch {
-      // Consent can only enable submission when browser storage is available.
-    }
+    });
   });
 }
 
