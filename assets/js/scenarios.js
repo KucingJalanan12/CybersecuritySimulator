@@ -519,7 +519,7 @@ export const scenarios = [
 				]
 			},
 			id: {
-				title: "Bayar Utang",
+				title: "Pembayaran dari Teman",
 				setup: "Waktu makan siang tadi, teman sekelasmu, Charissa, lupa bawa dompet, jadi kamu membayari makanannya Rp25.000. Dia janji akan menggantinya malam ini. Nomornya tersimpan di kontakmu, dan kalian sudah sering chat di situ sepanjang tahun. Sepulang sekolah, dia mengirim pesan.",
 				prompt: "Baca percakapan WhatsApp ini dan ingat apa yang terjadi saat makan siang. Tentukan apakah aman untuk memberikan apa yang dia minta.",
 				redFlags: [

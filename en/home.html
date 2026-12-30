@@ -6,6 +6,7 @@
 		<meta name="color-scheme" content="light dark" />
 		<title>Home - Cybersecurity Simulator</title>
 		<script>
+			if (!localStorage.getItem("userConfidence")) location.replace("index.html");
 			(() => {
 				let theme;
 
@@ -70,7 +71,6 @@
 					Decide which scenarios are <strong>safe</strong> and which are <strong>scams</strong>. Your personal rating: <strong id="display-user-rating">5</strong>
 				</p>
 				<p class="current-score">Your current score: <strong id="display-current-score">0/0</strong></p>
-				<button type="button" id="reset-progress" class="reset-progress">Reset progress</button>
 				<div id="scenario-grid" class="scenario-grid">
 					<!-- 10 cards will render here next -->
 				</div>

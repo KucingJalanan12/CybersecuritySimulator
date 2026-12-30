@@ -233,28 +233,6 @@ function updateScenarioProgress(id, correct) {
   return true;
 }
 
-/* ADDED CODE */
-
-function resetScenarioProgress() {
-  const progress = getScenarioProgress();
-  progress.forEach((item) => {
-    item.completed = false;
-    item.correct = false;
-  });
-
-  localStorage.setItem("scenarioProgress", JSON.stringify(progress));
-
-  try {
-    sessionStorage.removeItem("scenario9Shown");
-  } catch {
-    // Progress reset still works if session storage is unavailable.
-  }
-
-  updateCurrentScore();
-  renderScenarioGrid();
-  updateFinishSimulationButton();
-}
-
 function updateCurrentScore() {
   const scoreElement = document.getElementById("display-current-score");
   if (!scoreElement) return;
@@ -273,7 +251,6 @@ function updateCurrentScore() {
 window.getScenarioProgress = getScenarioProgress;
 window.updateScenarioProgress = updateScenarioProgress;
 window.updateCurrentScore = updateCurrentScore;
-window.resetScenarioProgress = resetScenarioProgress;
 
 const scenariosEn = [
   { id: 1, title: "Driver Chat"},
@@ -401,11 +378,6 @@ finishSimulationButton?.addEventListener("click", () => {
 updateFinishSimulationButton();
 window.addEventListener("scenarioProgressUpdated", updateFinishSimulationButton);
 window.addEventListener("pageshow", updateFinishSimulationButton);
-
-const resetProgressButton = document.getElementById("reset-progress");
-if (resetProgressButton) {
-  resetProgressButton.addEventListener("click", resetScenarioProgress);
-}
 
 /*html id="typing:" */
 const typing=document.getElementById("typing");

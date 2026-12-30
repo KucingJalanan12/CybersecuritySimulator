@@ -6,6 +6,7 @@
 		<meta name="color-scheme" content="light dark" />
 		<title>Pilih Skenario - Simulator Keamanan Siber</title>
 		<script>
+			if (!localStorage.getItem("userConfidence")) location.replace("index.html");
 			(() => {
 				let theme;
 
@@ -37,12 +38,22 @@
 			<img id="theme-toggle-icon" src="../assets/images/moon.svg" alt="" />
 		</button>
 		<aside class="home-edge-panel home-edge-panel--left" role="button" tabindex="0" aria-label="Panel sisi kiri">
-			<img src="../assets/images/sun.svg" alt="Ikon matahari" />
+			<div class="fake-ad fake-ad--prize">
+				<span>🎁</span>
+				<strong>SELAMAT!</strong>
+				<p>Kamu menang HP baru!</p>
+				<em>KLAIM</em>
+			</div>
 			<button class="scenario10-report" aria-label="Informasi panel">i</button>
 			<button class="scenario10-report-target" aria-label="Informasi panel"></button>
 		</aside>
 		<aside class="home-edge-panel home-edge-panel--right" role="button" tabindex="0" aria-label="Panel sisi kanan">
-			<img src="../assets/images/moon.svg" alt="Ikon bulan" />
+			<div class="fake-ad fake-ad--virus">
+				<span>⚠️</span>
+				<strong>PERINGATAN!</strong>
+				<p>5 virus ditemukan di perangkatmu!</p>
+				<em>BERSIHKAN</em>
+			</div>
 			<button class="scenario10-report" aria-label="Informasi panel">i</button>
 			<button class="scenario10-report-target" aria-label="Informasi panel"></button>
 		</aside>
@@ -57,10 +68,9 @@
 			<section id="view-hub" class="card">
 				<h2>Pilih Skenario untuk Diuji</h2>
 				<p class="subtitle">
-					Temukan mana yang aman dan mana yang <strong>penipuan</strong>. Penilaian pribadi awalmu: <strong id="display-user-rating">5</strong>/10.
+					Temukan mana yang aman dan mana yang <strong>penipuan</strong>. Penilaian pribadi awalmu: <strong id="display-user-rating">5</strong>.
 				</p>
 				<p class="current-score">Skor saat ini: <strong id="display-current-score">0/0</strong></p>
-				<button type="button" id="reset-progress" class="reset-progress">Atur ulang progres</button>
 				<div id="scenario-grid" class="scenario-grid">
 					<!-- 10 cards will render here next -->
 				</div>

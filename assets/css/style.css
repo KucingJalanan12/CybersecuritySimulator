@@ -354,23 +354,6 @@ input[type="range"] {
   text-decoration: underline;
 }
 
-.reset-progress {
-  margin: 0.5rem 0 1rem;
-  border: 1px solid var(--grey-border);
-  border-radius: 999px;
-  background: var(--card-bg);
-  color: var(--text-muted);
-  padding: 0.35rem 0.65rem;
-  font: inherit;
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-
-.reset-progress:hover {
-  color: var(--text-main);
-  border-color: var(--text-muted);
-}
-
 @media (min-width: 640px) {
   .card {
     padding: 2.5rem;

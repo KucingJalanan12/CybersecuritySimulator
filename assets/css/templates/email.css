@@ -227,3 +227,8 @@
 	color: var(--email-muted);
 	font-size: 0.68rem;
 }
+
+.email-sender small { 
+	white-space: normal; 
+	overflow-wrap: anywhere; 
+}
