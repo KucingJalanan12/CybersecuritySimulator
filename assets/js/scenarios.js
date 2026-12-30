@@ -11,21 +11,19 @@ export const scenarios = [
 				redFlags: [
 					"You're expecting this package today.",
 					"The courier's name matches the one shown in your app.",
-					"He doesn't ask for money, codes, links or files."
+					"He asks for payment, which is normal for cash on delivery. He doesn't ask for codes, links or files.",
 				],
 
 				safeActions: [
-					"Meet him or tell him where to leave the package, then confirm it in the app.",
+					"Check the amount in your app, pay that amount, then confirm the delivery.",
 					"If a courier asks for extra payment, a code or an app install, stop and check with the shop."
 				],
 				whyDidThisWork: {
 					summary: "Why might this look suspicious?",
-					text: "It comes from an unknown number, and some scammers pretend to be couriers. Here, the details match your order and nothing risky is asked of you."
+					text: "It comes from an unknown number, asks you to come out and mentions payment. Here, the details match your order, and paying on delivery is what you chose.",
 				},
-				correctReasoning: [],
-				misconceptions: [],
-				"debrief-correct": "Well judged! This matched an order you were expecting, and he only needed to hand it over.",
-				"debrief-incorrect": "Being careful is good, but this one was safe. You were expecting the package, the name matched your app, and nothing risky was asked.",
+				"debrief-correct": "Well judged! This matched an order you were expecting, and paying on delivery was part of it.",
+				"debrief-incorrect": "Being careful is good, but this one was safe. You were expecting the package, the name matched your app, and paying the courier is how cash on delivery works.",
 
 				sender: "+62 8XX-XXXX-XXXX",
 				avatar: "?",
@@ -41,18 +39,18 @@ export const scenarios = [
 				redFlags: [
 					"Kamu memang sedang menunggu paket hari ini.",
 					"Nama kurirnya sama dengan yang tertera di aplikasi.",
-					"Dia tidak meminta uang, kode, tautan, atau file lain."
+					"Dia meminta bayaran, wajar untuk COD. Dia tidak meminta kode, tautan, atau file.",
 				],
 				safeActions: [
-					"Temui kurirnya atau beri tahu di mana paketnya bisa ditinggal, lalu konfirmasi di aplikasi.",
+					"Cek jumlahnya di aplikasi, bayar sesuai jumlah itu, lalu konfirmasi pesanan diterima.",
 					"Kalau kurir meminta bayaran tambahan, kode, atau menyuruh pasang aplikasi, berhenti dan tanyakan ke tokonya."
 				],
 				whyDidThisWork: {
 					"summary": "Kenapa ini bisa terlihat mencurigakan?",
-					"text": "Pesannya dari nomor tak dikenal, dan ada penipu yang pura-pura jadi kurir. Di sini, detailnya cocok dengan pesanan dan tidak ada permintaan yang berisiko."
+					"text": "Pesannya dari nomor tak dikenal, menyuruhmu keluar, dan menyebut pembayaran. Di sini, detailnya cocok dengan pesananmu, dan kamu memang memilih bayar di tempat.",
 				},
-				"debrief-correct": "Benar! Ini cocok dengan pesanan yang ditunggu, dan kurir hanya perlu menyerahkannya.",
-				"debrief-incorrect": "Berhati-hati itu bagus, tapi yang ini aman. Kamu memang menunggu paket, nama kurirnya cocok, dan tidak ada permintaan yang berisiko.",
+				"debrief-correct": "Benar! Ini cocok dengan pesanan yang ditunggu, dan bayar di tempat memang bagian dari pesanannya.",
+				"debrief-incorrect": "Berhati-hati itu bagus, tapi yang ini aman. Kamu memang menunggu paket, nama kurirnya cocok, dan membayar ke kurir memang cara kerja COD.",
 				sender: "+62 8XX-XXXX-XXXX",
 				avatar: "?",
 				messages: [
@@ -83,7 +81,7 @@ export const scenarios = [
 				],
 				whyDidThisWork: {
 					summary: "Why did this work?",
-					text: "The email seems to come from your school, and students are used to following what the school says. It also arrives during the holiday, when it's harder to ask a teacher before the deadline."
+					text: "The email seems to come from your school, and students are used to following what the school says. It sounds calm and routine, and during the holiday it's harder to ask a teacher.",
 				},
 				"debrief-correct": "Well spotted! This email wasn't from your school. The link leads to a lookalike website made to steal your password.",
 				"debrief-incorrect": "This one looked official, but it wasn't from your school. The link leads to a lookalike website made to steal your password. Always check the address before you log in.",
@@ -93,7 +91,7 @@ export const scenarios = [
 				subject: "Our student portal has moved",
 				body: [
 					"Dear student,",
-					"We have moved to a new student portal. Please log when you have a moment to keep your access:",
+					"We have moved to a new student portal. Please log in when you have a moment to keep your access:",
 					"northwood.edu-portal.com/login",
 					"Thank you,",
 					"School Administration"
@@ -114,12 +112,12 @@ export const scenarios = [
 				],
 				whyDidThisWork: {
 					"summary": "Kenapa cara ini berhasil?",
-					"text": "Email itu seolah-olah dari sekolahmu, dan siswa terbiasa mengikuti apa kata sekolah. Email itu juga datang saat libur, ketika lebih sulit bertanya ke guru sebelum tenggat."
+					"text": "Email itu seolah-olah dari sekolahmu, dan siswa terbiasa mengikuti apa kata sekolah. Nadanya santai seperti pengumuman biasa, dan saat libur lebih sulit bertanya ke guru.",
 				},
 				"debrief-correct": "Teliti sekali! Email ini bukan dari sekolahmu. Tautannya menuju situs tiruan yang dibuat untuk mencuri kata sandimu.",
 				"debrief-incorrect": "Kelihatannya resmi, tapi ini bukan dari sekolahmu. Tautannya menuju situs tiruan yang dibuat untuk mencuri kata sandimu. Selalu cek alamatnya sebelum login.",
 				sender: "Tata Usaha Sekolah",
-				address: "smaharapanbangsa.sch-id.com",
+				address: "office@smaharapanbangsa.sch-id.com",
 				subject: "Portal siswa kita sudah pindah",
 				body: [
 					"Yth. Siswa/Siswi,",
@@ -142,7 +140,7 @@ export const scenarios = [
 				prompt: "Review the email alongside what you just did. Decide whether it should be trusted and what you would do next.",
 				redFlags: [
 					"You asked for this email yourself, just a minute ago.",
-					"The sender and the link both use belajarku.id, the app's real website.",
+					"The sender's mail.belajarku.id is part of belajarku.id, the same real website as the link.",
 					"It only lets you choose a new password. It doesn't ask you to send anything back."
 				],
 
@@ -152,7 +150,7 @@ export const scenarios = [
 				],
 				whyDidThisWork: {
 					summary: "Why might this look suspicious?",
-					text: "It has a link and a time limit, which scams often use too. The difference is that you started it, and the address is the real one."
+					text: "It has a link, a short time limit and a security warning, which scams often use too. The difference is that you started it, and the addresses belong to the real website.",
 				},
 				correctReasoning: [],
 				misconceptions: [],
@@ -176,7 +174,7 @@ export const scenarios = [
 				prompt: "Baca email ini dan ingat apa yang baru saja kamu lakukan. Tentukan apakah email ini bisa dipercaya dan apa yang akan kamu lakukan selanjutnya.",
 				redFlags: [
 					"Kamu sendiri yang meminta email ini, baru semenit yang lalu.",
-					"Pengirim dan tautannya sama-sama memakai belajarku.id, situs asli aplikasinya.",
+					"Alamat pengirim mail.belajarku.id adalah bagian dari belajarku.id, situs asli yang sama dengan tautannya.",
 					"Email ini hanya memintamu membuat kata sandi baru, bukan mengirimkan sesuatu."
 				],
 				safeActions: [
@@ -185,7 +183,7 @@ export const scenarios = [
 				],
 				whyDidThisWork: {
 					"summary": "Kenapa ini bisa terlihat mencurigakan?",
-					"text": "Ada tautan dan batas waktu, yang juga sering dipakai penipu. Bedanya, kamu sendiri yang memulainya, dan alamatnya asli."
+					"text": "Ada tautan, batas waktu yang singkat, dan peringatan keamanan, yang juga sering dipakai penipu. Bedanya, kamu sendiri yang memulainya, dan alamatnya milik situs asli.",
 				},
 				"debrief-correct": "Penilaianmu tepat! Kamu yang meminta email ini, dan pengirimnya alamat asli aplikasi.",
 				"debrief-incorrect": "Berhati-hati itu bagus, tapi yang ini aman. Kamu yang memintanya, dan pengirim serta tautannya cocok dengan situs asli aplikasi.",
@@ -274,7 +272,7 @@ export const scenarios = [
 				setup: "It's lunchtime and you've just finished a meal at Green Café, a small café near your school. The owner is busy serving a long line of customers. You scan the QR code taped to the counter, and this screen appears.",
 				prompt: "Check the payment screen against where you are. Decide whether it's safe to pay and what you would do next.",
 				redFlags: [
-					"The merchant name doesn't match the café you're paying.",
+					"The screen says \"Greeen Caffe\", with extra letters. You're paying Green Café.",
 					"Anyone can stick their own QR code over the real one.",
 					"\"Secure payment\" on screen doesn't prove the money goes to the right person."
 				],
@@ -286,7 +284,7 @@ export const scenarios = [
 				],
 				whyDidThisWork: {
 					summary: "Why did this work?",
-					text: "A QR code looks the same to our eyes whoever it belongs to. When there's a line behind you, it's easy to scan and pay without reading the name."
+					text: "A QR code looks the same to our eyes whoever it belongs to. A name that's almost right is easy to accept, especially with a line behind you.",
 				},
 				correctReasoning: [],
 				misconceptions: [],
@@ -309,7 +307,7 @@ export const scenarios = [
 				setup: "Jam makan siang, kamu baru selesai makan di Warung Bu Sari, warung kecil dekat sekolahmu. Pemiliknya sedang sibuk melayani antrean panjang. Kamu memindai kode QRIS yang ditempel di meja kasir, lalu muncul layar ini.",
 				prompt: "Cocokkan layar pembayaran ini dengan tempatmu berada. Tentukan apakah aman untuk membayar dan apa yang akan kamu lakukan selanjutnya.",
 				redFlags: [
-					"Nama merchant tidak cocok dengan warung yang kamu bayar.",
+					"Layarnya menampilkan \"Warung Ibu Sary\", padahal kamu membayar di Warung Bu Sari.",
 					"Siapa saja bisa menempel kode QR miliknya di atas kode yang asli.",
 					"Tulisan \"Secure payment\" di layar tidak membuktikan uangmu sampai ke orang yang benar."
 				],
@@ -320,7 +318,7 @@ export const scenarios = [
 				],
 				whyDidThisWork: {
 					"summary": "Kenapa cara ini berhasil?",
-					"text": "Di mata kita, semua kode QR terlihat sama, siapa pun pemiliknya. Saat ada antrean di belakangmu, gampang sekali memindai dan membayar tanpa membaca namanya."
+					"text": "Di mata kita, semua kode QR terlihat sama, siapa pun pemiliknya. Nama yang hampir benar gampang diterima, apalagi saat ada antrean di belakangmu.",
 				},
 				"debrief-correct": "Matamu tajam! Ada orang yang menempel kode QR-nya di atas kode asli warung, jadi uangmu akan masuk ke dia.",
 				"debrief-incorrect": "Yang ini gampang terlewat. Ada orang yang menempel kode QR-nya di atas kode asli warung. Selalu baca nama merchant sebelum membayar.",
@@ -347,7 +345,7 @@ export const scenarios = [
 				setup: "You and Muni are working on a school group project that's due this week. She's saved in your contacts, and you usually chat about your tasks there. This evening, she sends you a file.",
 				prompt: "Review the message and look closely at the file she sent. Decide whether it's safe to open and what you would do next.",
 				redFlags: [
-					"The name says PDF, but the file type shown is EXE, so it's a program.",
+					"The name includes \".pdf\", but it really ends in .scr, which is a Windows program.",
 					"You're told to open it on a computer, where the program can run.",
 					"You're asked to forward it to everyone, which would spread it further."
 				],
@@ -386,7 +384,7 @@ export const scenarios = [
 			setup: "Kamu dan Muni sedang mengerjakan tugas kelompok yang harus dikumpulkan minggu ini. Nomornya tersimpan di kontakmu, dan kalian biasa membahas tugas di situ. Sore ini, dia mengirim sebuah file.",
 			prompt: "Baca pesannya dan perhatikan baik-baik file yang dia kirim. Tentukan apakah aman untuk dibuka dan apa yang akan kamu lakukan selanjutnya.",
 			redFlags: [
-				"Namanya PDF, tapi jenis file yang tertera adalah EXE, artinya itu sebuah program.",
+				"Namanya mengandung \".pdf\", tapi sebenarnya berakhiran .scr, yaitu program Windows.",
 				"Kamu disuruh membukanya di komputer, tempat program itu bisa berjalan.",
 				"Kamu diminta meneruskannya ke semua orang, sehingga file itu makin menyebar."
 			],
@@ -425,25 +423,23 @@ export const scenarios = [
 		content: {
 			en: {
 				title: "Free Cafe Wi-Fi",
-				setup: "You're at Kopi Senja, a cafe near your school, to finish an assignment. The cashier says every customer can use the Wi-Fi, and the password is printed on your receipt. You open your Wi-Fi settings and see two networks.",
+				setup: "You're at Kopi Senja, a cafe near your school, to finish an assignment. The cashier says every customer can use the Wi-Fi, and the password is printed on your receipt. You open your Wi-Fi settings and see three networks.",
 				prompt: "You're about to tap the first network, since its signal is stronger. Decide whether joining it is safe and what you would do next.",
 				redFlags: [
 					"The cafe gave you a password, but this network doesn't ask for one.",
-					"Anyone can name a hotspot \"FREE WIFI\" or copy a cafe's name.",
+					"Anyone can name a hotspot \"Free\" or copy a cafe's name.",
 					"A strong signal only means it's close, not that it's trustworthy."
 				],
 
 				safeActions: [
-					"Join the network that matches the cafe's name and password. Ask the staff if unsure.",
+					"Check the exact network name with the staff, then join it with the password on your receipt.",
 					"Already joined the other one? Disconnect and forget the network.",
 					"Typed a password while connected? Change it using a connection you trust."
 				],
 				whyDidThisWork: {
 					summary: "Why did this work?",
-					text: "\"Free\", \"5G\" and a strong signal make it look like the best choice, and there's no password to type. Not every open network is dangerous, but when there's a trusted one, like the cafe's own, choose that instead."
+					text: "The cafe's name, \"Free\", \"5G\" and a strong signal make it look like the best choice, and there's no password to type. Not every open network is dangerous, but when there's a trusted one, like the cafe's own, choose that instead.",
 				},
-				correctReasoning: [],
-				misconceptions: [],
 				"debrief-correct": "Well done! The cafe's Wi-Fi has a password, so this open network wasn't the one they offered.",
 				"debrief-incorrect": "It looked convenient, but this wasn't the cafe's Wi-Fi. Someone else could be running it, so ask the staff for the right network.",
 
@@ -456,21 +452,21 @@ export const scenarios = [
 			},
 			id: {
 				title: "Wi-Fi Gratis di Kafe",
-				setup: "Kamu ada di Kopi Senja, kafe dekat sekolahmu, untuk menyelesaikan tugas. Kasir bilang semua pelanggan boleh pakai Wi-Fi, dan kata sandinya tercetak di struk. Kamu membuka pengaturan Wi-Fi dan melihat dua jaringan.",
+				setup: "Kamu ada di Kopi Senja, kafe dekat sekolahmu, untuk menyelesaikan tugas. Kasir bilang semua pelanggan boleh pakai Wi-Fi, dan kata sandinya tercetak di struk. Kamu membuka pengaturan Wi-Fi dan melihat tiga jaringan.",
 				prompt: "Kamu hampir menekan jaringan pertama karena sinyalnya lebih kuat. Tentukan apakah aman untuk tersambung dan apa yang akan kamu lakukan selanjutnya.",
 				redFlags: [
 					"Kafe memberimu kata sandi, tapi jaringan ini tidak memintanya.",
-					"Siapa saja bisa menamai hotspot \"FREE WIFI\" atau meniru nama kafe.",
+					"Siapa saja bisa menamai hotspot \"Gratis\" atau meniru nama kafe.",
 					"Sinyal kuat cuma berarti jaraknya dekat, bukan berarti bisa dipercaya."
 				],
 				safeActions: [
-					"Sambungkan ke jaringan yang cocok dengan nama dan kata sandi kafe. Kalau ragu, tanya pegawainya.",
+					"Tanyakan nama jaringan yang tepat ke pegawai, lalu sambungkan dengan kata sandi di struk.",
 					"Sudah terlanjur tersambung ke yang satunya? Putuskan dan lupakan jaringan itu.",
 					"Sempat mengetik kata sandi saat tersambung? Ganti lewat koneksi yang kamu percaya."
 				],
 				whyDidThisWork: {
 					summary: "Kenapa cara ini berhasil?",
-					text: "Kata \"Free\", \"5G\", dan sinyal yang kuat membuatnya terlihat seperti pilihan terbaik, apalagi tidak perlu mengetik kata sandi. Tidak semua jaringan terbuka berbahaya, tapi kalau ada yang tepercaya, seperti milik kafe, pilih yang itu."
+					text: "Nama kafe, kata \"Gratis\", \"5G\", dan sinyal yang kuat membuatnya terlihat seperti pilihan terbaik, apalagi tidak perlu mengetik kata sandi. Tidak semua jaringan terbuka berbahaya, tapi kalau ada yang tepercaya, seperti milik kafe, pilih yang itu.",
 				},
 				"debrief-correct": "Bagus! Wi-Fi kafe pakai kata sandi, jadi jaringan terbuka ini bukan yang mereka tawarkan.",
 				"debrief-incorrect": "Kelihatannya praktis, tapi ini bukan Wi-Fi kafe. Bisa saja orang lain yang mengelolanya, jadi tanyakan jaringan yang benar ke pegawai.",
@@ -495,7 +491,8 @@ export const scenarios = [
 				redFlags: [
 					"The message comes from Charissa's saved number, in your usual chat.",
 					"It matches something that really happened at lunch.",
-					"A payment handle or account number is used to receive money. She isn't asking for a PIN, password or code."
+					"A payment handle or account number is used to receive money. She isn't asking for a PIN, password or code.",
+					"She's in a hurry, but that alone doesn't make it a scam. Check what she's actually asking for.",
 				],
 
 				safeActions: [
@@ -526,7 +523,8 @@ export const scenarios = [
 				redFlags: [
 					"Pesannya dari nomor Charissa yang tersimpan, di chat yang biasa kalian pakai.",
 					"Isinya cocok dengan kejadian nyata saat makan siang.",
-					"Nomor rekening dipakai untuk menerima uang. Dia tidak meminta PIN, kata sandi, atau kode."
+					"Nomor rekening dipakai untuk menerima uang. Dia tidak meminta PIN, kata sandi, atau kode.",
+					"Dia terburu-buru, tapi itu saja belum berarti penipuan. Perhatikan apa yang sebenarnya dia minta.",
 				],
 				safeActions: [
 					"Kirim nomor rekeningmu, lalu cek di aplikasi bank apakah uangnya sudah masuk.",
@@ -543,7 +541,7 @@ export const scenarios = [
 				messages: [
 					"Haii, makasih ya udah nyelamatin aku pas makan siang tadi!",
 					"Aku mau ganti yang Rp25.000. Nomor rekeningmu berapa, bank apa?",
-					"Bisa tolong kirim sekarang ga? Mau kirim sebelum saya lupa 😭 Untuk nasi goreng tadi!"
+					"Bisa tolong kirim sekarang ga? Mau kirim sebelum aku lupa 😭 Untuk nasi goreng tadi!"
 				]
 			}
 		}

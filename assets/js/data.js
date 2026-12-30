@@ -8,18 +8,25 @@ function submitResults() {
     return;
   }
 
-  // only the first finished attempt on this browser is sent
-  // if (localStorage.getItem("resultsSubmitted")) return;
-
   // read storage directly: appState uses 5 if there's no rating
   const selfRating = Number(localStorage.getItem("userConfidence"));
   const progress = window.getScenarioProgress();
   const allDone = progress.every((item) => item.completed === true);
   if (!selfRating || !allDone) return;
 
+  try {
+    if (localStorage.getItem("resultsSubmitted") === "yes") return;
+  } catch {
+    return;
+  }
+
   const realScoreOutOf10 = progress.filter((item) => item.correct === true).length;
 
-  localStorage.setItem("resultsSubmitted", "yes");
+  try {
+    localStorage.setItem("resultsSubmitted", "yes");
+  } catch {
+    // Submission can still proceed if storage is unavailable.
+  }
 
   fetch(SHEET_URL, {
     method: "POST",
@@ -30,7 +37,9 @@ function submitResults() {
       selfRating: selfRating,
       score: realScoreOutOf10 // "score" matches d.score in Apps Script
     })
-  }).catch(() => localStorage.removeItem("resultsSubmitted"));
+  }).catch(() => {
+    console.error("Could not submit simulation results.");
+  });
 }
 
 window.submitResults = submitResults;

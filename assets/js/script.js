@@ -224,6 +224,7 @@ const defaultScenarioProgressJson =
 
 if (!localStorage.getItem("scenarioProgress")) {
   localStorage.setItem("scenarioProgress", defaultScenarioProgressJson);
+  localStorage.removeItem("resultsSubmitted");
 }
 
 function getScenarioProgress() {
@@ -245,6 +246,7 @@ function updateScenarioProgress(id, correct) {
   window.dispatchEvent(new CustomEvent("scenarioProgressUpdated", {
     detail: { id, progress }
   }));
+  window.submitResults?.();
   return true;
 }
 
@@ -391,6 +393,7 @@ finishSimulationButton?.addEventListener("click", () => {
     && progress.every((item) => item.completed === true);
 
   if (allComplete) {
+    window.submitResults?.();
     navigateWithCardFade("thankyou.html");
     return;
   }
