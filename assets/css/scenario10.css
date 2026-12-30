@@ -91,7 +91,7 @@
   font-weight: 600;
 }
 
-@media (max-width: 7999px) {
+@media (max-width: 799px) {
   body.home-page {
     padding-top: calc(88px + env(safe-area-inset-top));
     padding-bottom: calc(88px + env(safe-area-inset-bottom));
