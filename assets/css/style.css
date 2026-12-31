@@ -265,6 +265,8 @@ h2 {
   display: block;
   margin-left: auto;
   margin-right: auto;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
 }
 
 /* ===========================================================
@@ -352,19 +354,23 @@ input[type="range"] {
 }
 
 .btn-language {
-  background: none;
-  border: none;
+  min-height: 36px;
+  background: color-mix(in srgb, var(--primary) 7%, var(--card-bg));
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--grey-border));
+  border-radius: 999px;
   color: var(--primary);
   cursor: pointer;
   font: inherit;
-  font-weight: 400;
+  font-size: 0.9rem;
+  font-weight: 600;
   margin-top: 0.75rem;
-  padding: 0.75rem 1rem;
+  padding: 0.55rem 1rem;
 }
 
 .btn-language:hover {
-  color: var(--primary-hover);
-  text-decoration: underline;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
 }
 
 @media (min-width: 640px) {

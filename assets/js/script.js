@@ -135,8 +135,11 @@ const languageButton = document.getElementById("lang-change");
 if (languageButton) {
   languageButton.addEventListener("click", () => {
     const targetLanguage = currentLanguage === "en" ? "id" : "en";
+    const pageName = window.location.pathname.endsWith("/home.html")
+      ? "home.html"
+      : "index.html";
 
-    navigateWithCardFade(`../${targetLanguage}/index.html`);
+    navigateWithCardFade(`../${targetLanguage}/${pageName}`);
   });
 }
 
